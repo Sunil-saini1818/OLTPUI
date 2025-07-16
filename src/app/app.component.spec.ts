@@ -14,16 +14,16 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'oltpAngular'`, () => {
+  it(`should have as title 'oltpUI'`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('oltpAngular');
+    expect(app.title).toEqual('oltpUI');
   });
 
   it('should render title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('oltpAngular app is running!');
+    expect(compiled.querySelector('.content span')?.textContent).toContain('oltpUI app is running!');
   });
 });
