@@ -1,0 +1,26 @@
+.error-message {
+  color: red;
+  margin-bottom: 10px;
+}
+form {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.grid-container label {
+  justify-self: end;
+  font-weight: 600;
+}
+
+.grid-container button {
+  width: 100%;
+  grid-column: 2 / 3; /* Span the button under the input */
+}

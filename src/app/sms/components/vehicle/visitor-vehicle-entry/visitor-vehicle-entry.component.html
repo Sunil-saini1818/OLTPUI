@@ -1,0 +1,62 @@
+<mat-card class="form-card">
+  <mat-card-title>Visitor Vehicle Entry</mat-card-title>
+
+  <form [formGroup]="visitorVehicleForm" (ngSubmit)="submitForm()">
+
+    <mat-form-field class="full-width" appearance="outline">
+      <mat-label>Visitor ID</mat-label>
+      <input matInput formControlName="visitorId" />
+      <mat-error *ngIf="visitorVehicleForm.get('visitorId')?.hasError('required')">
+        Visitor ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width" appearance="outline">
+      <mat-label>First Name</mat-label>
+      <input matInput formControlName="firstName" />
+      <mat-error *ngIf="visitorVehicleForm.get('firstName')?.hasError('required')">
+        First Name is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width" appearance="outline">
+      <mat-label>Last Name</mat-label>
+      <input matInput formControlName="lastName" />
+      <mat-error *ngIf="visitorVehicleForm.get('lastName')?.hasError('required')">
+        Last Name is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width" appearance="outline">
+      <mat-label>Address</mat-label>
+      <input matInput formControlName="address" />
+      <mat-error *ngIf="visitorVehicleForm.get('address')?.hasError('required')">
+        Address is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width" appearance="outline">
+      <mat-label>Vehicle Type</mat-label>
+      <mat-select formControlName="vehicleType">
+        <mat-option value="Car">Car</mat-option>
+        <mat-option value="Bike">Bike</mat-option>
+        <mat-option value="Van">Van</mat-option>
+      </mat-select>
+      <mat-error *ngIf="visitorVehicleForm.get('vehicleType')?.hasError('required')">
+        Vehicle Type is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width" appearance="outline">
+      <mat-label>Vehicle Number</mat-label>
+      <input matInput formControlName="vehicleNo" />
+      <mat-error *ngIf="visitorVehicleForm.get('vehicleNo')?.hasError('required')">
+        Vehicle Number is required
+      </mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="visitorVehicleForm.invalid">
+      Submit
+    </button>
+  </form>
+</mat-card>

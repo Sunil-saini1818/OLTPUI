@@ -1,1 +1,94 @@
-<p>sms works!</p>
+<!-- <app-visitor-exit></app-visitor-exit> -->
+<!-- <app-add-schedule></app-add-schedule> -->
+<!-- <app-visitor-entry></app-visitor-entry> -->
+<!-- <app-timings></app-timings> -->
+<!-- <app-submit-report></app-submit-report> -->
+ <!-- <app-edit-report></app-edit-report> -->
+<!-- <app-add-notice></app-add-notice> -->
+ <!-- <app-enter-auth></app-enter-auth> -->
+  <!-- <app-exit-auth></app-exit-auth> -->
+   <!-- <app-navbar></app-navbar> -->
+    <!-- <app-reg-vehicle-entry></app-reg-vehicle-entry> -->
+  <div style="display: flex; height: 100vh;">
+  <!-- Sidebar -->
+  <nav class="Sidebar" style="width: 220px; background: #2c3e50; color: #fff; padding: 15px; overflow-y: auto;height: 100vh;">
+
+    <!-- Unauth Section -->
+    <h4 (click)="toggleSection('unauth')" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: #f39c12;">
+      Unauth <span>{{ isOpen.unauth ? '▼' : '►' }}</span>
+    </h4>
+    <ul *ngIf="isOpen.unauth" style="list-style:none; padding-left: 10px; margin-bottom: 20px;">
+      <li><a routerLink="visitor-entry" routerLinkActive="active-link">Visitor Entry</a></li>
+      <li><a routerLink="visitor-exit" routerLinkActive="active-link">Visitor Exit</a></li>
+    </ul>
+
+    <!-- View Section -->
+    <h4 (click)="toggleSection('view')" style="cursor: pointer; color: #f39c12;">
+      View <span>{{ isOpen.view ? '▼' : '►' }}</span>
+    </h4>
+    <ul *ngIf="isOpen.view" style="list-style:none; padding-left: 10px; margin-bottom: 20px;">
+      <!-- <li><a routerLink="view-staff" routerLinkActive="active-link">View Staff</a></li> -->
+      <li><a routerLink="view-schedule" routerLinkActive="active-link">View Schedule</a></li>
+    </ul>
+
+    <!-- Schedule Section -->
+    <h4 (click)="toggleSection('schedule')" style="cursor: pointer; color: #f39c12;">
+      Schedule <span>{{ isOpen.schedule ? '▼' : '►' }}</span>
+    </h4>
+    <ul *ngIf="isOpen.schedule" style="list-style:none; padding-left: 10px; margin-bottom: 20px;">
+      <li><a routerLink="add-schedule" routerLinkActive="active-link">Add Schedule</a></li>
+      <li><a routerLink="edit-schedule" routerLinkActive="active-link">Edit Schedule</a></li>
+    </ul>
+
+    <!-- Auth Section -->
+    <h4 (click)="toggleSection('auth')" style="cursor: pointer; color: #f39c12;">
+      Auth <span>{{ isOpen.auth ? '▼' : '►' }}</span>
+    </h4>
+    <ul *ngIf="isOpen.auth" style="list-style:none; padding-left: 10px; margin-bottom: 20px;">
+      <li><a routerLink="enter-auth" routerLinkActive="active-link">Entry</a></li>
+      <li><a routerLink="exit-auth" routerLinkActive="active-link">Exit</a></li>
+    </ul>
+
+    <!-- Vehicle Section -->
+    <h4 (click)="toggleSection('vehicle')" style="cursor: pointer; color: #f39c12;">
+      Vehicle <span>{{ isOpen.vehicle ? '▼' : '►' }}</span>
+    </h4>
+    <ul *ngIf="isOpen.vehicle" style="list-style:none; padding-left: 10px; margin-bottom: 20px;">
+      <li><a routerLink="auth-vehicle-entry" routerLinkActive="active-link">Auth Vehicle Entry</a></li>
+      <li><a routerLink="auth-vehicle-exit" routerLinkActive="active-link">Auth Vehicle Exit</a></li>
+    </ul>
+
+    <!-- Report Section -->
+    <h4 (click)="toggleSection('report')" style="cursor: pointer; color: #f39c12;">
+      Report <span>{{ isOpen.report ? '▼' : '►' }}</span>
+    </h4>
+    <ul *ngIf="isOpen.report" style="list-style:none; padding-left: 10px; margin-bottom: 20px;">
+      <li><a routerLink="add-notice" routerLinkActive="active-link">Security Notice</a></li>
+      <li><a routerLink="submit-report" routerLinkActive="active-link">Report to Admin</a></li>
+    </ul>
+
+<h4 (click)="toggleSection('other')" style="cursor: pointer; color: #f39c12;">
+      other<span>{{ isOpen.other ? '▼' : '►' }}</span>
+    </h4>
+      <ul *ngIf="isOpen.other" style="list-style:none; padding-left: 10px; margin-bottom: 20px;">
+      <li><a routerLink="edit-report" routerLinkActive="active-link">Edit Report</a></li>
+    
+
+      <li><a routerLink="reg-vehicle-entry" routerLinkActive="active-link">Reg Vehicle Entry</a></li>
+      <li><a routerLink="reg-vehicle-exit" routerLinkActive="active-link">Reg Vehicle Exit</a></li>
+    
+
+<li><a routerLink="visitor-vehicle-entry" routerLinkActive="active-link">Visitor Vehicle Entry</a></li>
+      <li><a routerLink="visitor-vehicle-exit" routerLinkActive="active-link">Visitor Vehicle Exit</a>
+            <li><a routerLink="timings" routerLinkActive="active-link">Timings</a>
+          </ul>
+                    
+  </nav>
+
+  <!-- Content Area -->
+  <main style="flex: 1; padding: 20px;">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+

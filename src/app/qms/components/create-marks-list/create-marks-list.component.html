@@ -1,0 +1,77 @@
+<form [formGroup]="marksForm" (ngSubmit)="onSubmit()">
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Filename</mat-label>
+    <input matInput formControlName="filename" placeholder="Enter filename" required />
+    <mat-error *ngIf="marksForm.get('filename')?.invalid">Filename is required</mat-error>
+  </mat-form-field>
+
+  <div formArrayName="ls">
+    <label>Entries (ls)</label>
+    <div *ngFor="let entryCtrl of ls.controls; let i = index" [formGroupName]="i" style="display: flex; align-items: center; gap: 10px;">
+      <mat-form-field appearance="fill" class="entry-input">
+        <input matInput [formControl]="getEntryControl(i)" placeholder="Enter entry" required />
+        <mat-error *ngIf="getEntryControl(i).invalid">Entry is required</mat-error>
+      </mat-form-field>
+      <button mat-icon-button color="warn" type="button" (click)="removeEntry(i)" [disabled]="ls.length <= 1" aria-label="Remove Entry">
+        <mat-icon>remove_circle</mat-icon>
+      </button>
+    </div>
+    <button mat-raised-button type="button" color="primary" (click)="addEntry()">Add Entry</button>
+  </div>
+
+  <fieldset formGroupName="university" style="margin-top: 20px;">
+    <legend>University</legend>
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>University UID</mat-label>
+      <input matInput formControlName="uid" required />
+      <mat-error *ngIf="marksForm.get('university.uid')?.invalid">University UID is required</mat-error>
+    </mat-form-field>
+  </fieldset>
+
+  <fieldset formGroupName="college" style="margin-top: 20px;">
+    <legend>College</legend>
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>College ID</mat-label>
+      <input matInput formControlName="collegeId" required />
+      <mat-error *ngIf="marksForm.get('college.collegeId')?.invalid">College ID is required</mat-error>
+    </mat-form-field>
+
+    <div formGroupName="university">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>College University UID</mat-label>
+        <input matInput formControlName="uid" required />
+        <mat-error *ngIf="marksForm.get('college.university.uid')?.invalid">University UID is required</mat-error>
+      </mat-form-field>
+    </div>
+  </fieldset>
+
+  <fieldset formGroupName="result" style="margin-top: 20px;">
+    <legend>Result</legend>
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Result ID</mat-label>
+      <input matInput type="number" formControlName="id" required />
+      <mat-error *ngIf="marksForm.get('result.id')?.invalid">Result ID is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Template Name</mat-label>
+      <input matInput formControlName="templateName" required />
+      <mat-error *ngIf="marksForm.get('result.templateName')?.invalid">Template Name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Document Type</mat-label>
+      <input matInput formControlName="docType" required />
+      <mat-error *ngIf="marksForm.get('result.docType')?.invalid">Document Type is required</mat-error>
+    </mat-form-field>
+  </fieldset>
+
+  <div style="margin-top: 20px;">
+    <button mat-raised-button color="primary" type="submit" [disabled]="marksForm.invalid">Create Marks List</button>
+  </div>
+
+  <div *ngIf="message" [ngClass]="messageClass" style="margin-top: 10px;">
+    {{ message }}
+  </div>
+</form>

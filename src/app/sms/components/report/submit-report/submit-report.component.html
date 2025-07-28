@@ -1,0 +1,36 @@
+<div class="form-wrapper">
+  <form class="report-form" [formGroup]="reportForm" (ngSubmit)="onSubmit()">
+
+    <mat-form-field class="full-width">
+      <mat-label>ID</mat-label>
+      <input matInput formControlName="id" required>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Report For (Type)</mat-label>
+      <mat-select formControlName="type" required>
+        <mat-option value="Student">Student</mat-option>
+        <mat-option value="Staff">Staff</mat-option>
+        <mat-option value="Student Vehicle">Student Vehicle</mat-option>
+        <mat-option value="Staff Vehicle">Staff Vehicle</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Report Title (Sub)</mat-label>
+      <input matInput formControlName="sub" required>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Report Content</mat-label>
+      <textarea matInput rows="4" formControlName="content" required></textarea>
+    </mat-form-field>
+
+    <div class="button-container">
+      <button mat-raised-button color="primary" type="submit" [disabled]="reportForm.invalid">
+        Submit Report
+      </button>
+    </div>
+
+  </form>
+</div>

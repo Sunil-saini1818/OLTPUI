@@ -1,0 +1,47 @@
+<div class="schedule-container">
+  <h2>Schedule List</h2>
+
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Filter schedules</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Search by any field" />
+  </mat-form-field>
+
+  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+
+    <!-- Schedule Id -->
+    <ng-container matColumnDef="scheduleId">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Schedule ID</th>
+      <td mat-cell *matCellDef="let element">{{element.scheduleId}}</td>
+    </ng-container>
+
+    <!-- Schedule Name -->
+    <ng-container matColumnDef="scheduleName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Schedule Name</th>
+      <td mat-cell *matCellDef="let element">{{element.scheduleName}}</td>
+    </ng-container>
+
+    <!-- Schedule Start Time -->
+    <ng-container matColumnDef="scheduleStartTime">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Start Time</th>
+      <td mat-cell *matCellDef="let element">{{element.scheduleStartTime}}</td>
+    </ng-container>
+
+    <!-- Schedule End Time -->
+    <ng-container matColumnDef="scheduleEndTime">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>End Time</th>
+      <td mat-cell *matCellDef="let element">{{element.scheduleEndTime}}</td>
+    </ng-container>
+
+    <!-- Schedule Add Date -->
+    <ng-container matColumnDef="scheduleAddDate">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Schedule Date</th>
+      <td mat-cell *matCellDef="let element">{{element.scheduleAddDate | date:'mediumDate'}}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons></mat-paginator>
+</div>

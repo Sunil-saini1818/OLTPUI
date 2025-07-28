@@ -1,0 +1,97 @@
+<form [formGroup]="gaForm" (ngSubmit)="onSubmit()">
+  <div formArrayName="graduateAttributes">
+    <div
+      *ngFor="let gaGroup of graduateAttributes.controls; let i = index"
+      [formGroupName]="i"
+      class="graduate-attribute-group"
+    >
+      <mat-card class="mat-elevation-z3 mb-3">
+        <mat-card-content>
+          <!-- ID -->
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>ID</mat-label>
+            <input matInput formControlName="id" />
+            <mat-error *ngIf="gaGroup.get('id')?.hasError('required')">
+              ID is required
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Value -->
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Value</mat-label>
+            <input matInput formControlName="value" />
+            <mat-error *ngIf="gaGroup.get('value')?.hasError('required')">
+              Value is required
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Title -->
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title" />
+            <mat-error *ngIf="gaGroup.get('title')?.hasError('required')">
+              Title is required
+            </mat-error>
+          </mat-form-field>
+
+          <!-- GA Number -->
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>GA Number</mat-label>
+            <input matInput type="number" formControlName="ga_no" />
+            <mat-error *ngIf="gaGroup.get('ga_no')?.hasError('required')">
+              GA Number is required
+            </mat-error>
+            <mat-error *ngIf="gaGroup.get('ga_no')?.hasError('min')">
+              GA Number must be greater than 0
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Template ID -->
+          <div formGroupName="template">
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Template ID</mat-label>
+              <input matInput formControlName="id" />
+              <mat-error *ngIf="gaGroup.get('template.id')?.hasError('required')">
+                Template ID is required
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- Remove button -->
+          <button
+            mat-icon-button
+            color="warn"
+            type="button"
+            (click)="removeGraduateAttribute(i)"
+            [disabled]="graduateAttributes.length === 1"
+            aria-label="Remove Graduate Attribute"
+          >
+            <mat-icon>remove_circle</mat-icon>
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Add new GA button -->
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    (click)="addGraduateAttribute()"
+    aria-label="Add Graduate Attribute"
+  >
+    <mat-icon>add_circle</mat-icon> Add Graduate Attribute
+  </button>
+
+  <!-- Submit button -->
+  <button
+    mat-raised-button
+    color="accent"
+    type="submit"
+    [disabled]="submitting"
+    aria-label="Submit Graduate Attributes"
+  >
+    Submit
+  </button>
+</form>

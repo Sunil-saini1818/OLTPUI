@@ -1,0 +1,26 @@
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+  font-family: Arial, sans-serif;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.mat-form-field {
+  display: block;
+}
+
+.btn-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.message {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #1976d2;
+}

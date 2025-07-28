@@ -1,0 +1,95 @@
+<form [formGroup]="addScheduleForm" (ngSubmit)="onSubmit()">
+  <h2>Add Schedule For Staff</h2>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Schedule Id</mat-label>
+    <input matInput formControlName="scheduleId" required type="number" placeholder="Enter schedule ID" />
+    <mat-error *ngIf="addScheduleForm.get('scheduleId')?.hasError('required')">
+      Schedule Id is required
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Schedule Name</mat-label>
+    <input matInput formControlName="scheduleName" required placeholder="Enter schedule name" />
+    <mat-error *ngIf="addScheduleForm.get('scheduleName')?.hasError('required')">
+      Schedule Name is required
+    </mat-error>
+  </mat-form-field>
+
+  <div class="time-container">
+    <mat-form-field appearance="outline" class="time-field">
+      <mat-label>Start Time</mat-label>
+      <input matInput formControlName="startTime" placeholder="e.g. 9:00" required />
+      <mat-error *ngIf="addScheduleForm.get('startTime')?.invalid">
+        Enter valid start time (1:00 - 12:00)
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="am-pm-field">
+      <mat-label>AM/PM</mat-label>
+      <mat-select formControlName="startPeriod" required>
+        <mat-option value="am">AM</mat-option>
+        <mat-option value="pm">PM</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="time-container">
+    <mat-form-field appearance="outline" class="time-field">
+      <mat-label>End Time</mat-label>
+      <input matInput formControlName="endTime" placeholder="e.g. 5:00" required />
+      <mat-error *ngIf="addScheduleForm.get('endTime')?.invalid">
+        Enter valid end time (1:00 - 12:00)
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="am-pm-field">
+      <mat-label>AM/PM</mat-label>
+      <mat-select formControlName="endPeriod" required>
+        <mat-option value="am">AM</mat-option>
+        <mat-option value="pm">PM</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- New fields -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Schedule Add Date</mat-label>
+    <input matInput formControlName="scheduleAddDate" type="date" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Staff ID</mat-label>
+    <input matInput formControlName="staffId" placeholder="Enter staff ID" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Posting Place</mat-label>
+    <input matInput formControlName="postingPlace" placeholder="Enter posting place" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Schedule Type</mat-label>
+    <input matInput formControlName="scheduleType" placeholder="Enter schedule type" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Schedule Status</mat-label>
+    <input matInput formControlName="scheduleStatus" placeholder="Enter schedule status" />
+  </mat-form-field>
+
+  <!-- Submit buttons -->
+  <div class="actions">
+    <button mat-raised-button color="primary" type="submit" [disabled]="addScheduleForm.invalid">
+      Add Schedule
+    </button>
+    <button mat-raised-button color="warn" type="button" (click)="onReset()">
+      Reset Values
+    </button>
+  </div>
+
+  <p class="note">*Enter time between 1:00 - 12:00.</p>
+
+  <mat-error *ngIf="errorMessage">{{ errorMessage }}</mat-error>
+</form>

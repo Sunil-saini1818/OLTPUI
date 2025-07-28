@@ -1,0 +1,44 @@
+<mat-card>
+  <mat-card-title>Add Notice for Security</mat-card-title>
+  <form [formGroup]="noticeForm" (ngSubmit)="onSubmit()">
+
+    <!-- Title -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Title*</mat-label>
+      <input matInput formControlName="title" />
+      <mat-error *ngIf="noticeForm.get('title')?.hasError('required')">Title is required</mat-error>
+      <mat-error *ngIf="noticeForm.get('title')?.hasError('maxlength')">Max 100 characters</mat-error>
+    </mat-form-field>
+
+    <!-- Message -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Message*</mat-label>
+      <textarea matInput formControlName="message" rows="4"></textarea>
+      <mat-error *ngIf="noticeForm.get('message')?.hasError('required')">Message is required</mat-error>
+    </mat-form-field>
+
+    <!-- Type of Access -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Type of Access*</mat-label>
+      <input matInput formControlName="typeOfAccess" />
+      <mat-error *ngIf="noticeForm.get('typeOfAccess')?.hasError('required')">Required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+  <mat-label>College ID</mat-label>
+  <input matInput formControlName="collegeId" placeholder="e.g. SKIT">
+</mat-form-field>
+
+<mat-form-field appearance="fill">
+  <mat-label>Employee ID</mat-label>
+  <input matInput formControlName="empId" placeholder="e.g. EMP101">
+</mat-form-field>
+
+    <!-- Timestamp (auto-filled, hidden) -->
+    <input type="hidden" formControlName="timeStamp" />
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="noticeForm.invalid">
+      Submit
+    </button>
+  </form>
+</mat-card>
