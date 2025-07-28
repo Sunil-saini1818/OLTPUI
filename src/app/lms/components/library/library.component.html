@@ -1,0 +1,80 @@
+<div style="padding: 16px; max-width: 600px; margin: auto;">
+  <h2>Get Library Details</h2>
+
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Enter College ID</mat-label>
+    <input matInput [(ngModel)]="collegeId" placeholder="College ID" />
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="fetchLibraryDetails()">
+    Fetch
+  </button>
+
+  <mat-error *ngIf="errorMessage" style="display: block; margin-top: 12px;">
+    {{ errorMessage }}
+  </mat-error>
+
+  <mat-card *ngIf="libraryDetails" style="margin-top: 20px;">
+    <mat-card-header>
+      <mat-card-title>Library Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table class="details-table" style="width: 100%; border-collapse: collapse;">
+        <tbody>
+          <tr>
+            <td><strong>Library ID:</strong></td>
+            <td>{{ libraryDetails.libId }}</td>
+          </tr>
+          <tr>
+            <td><strong>College ID:</strong></td>
+            <td>{{ libraryDetails.collegeId }}</td>
+          </tr>
+          <tr>
+            <td><strong>Library Name:</strong></td>
+            <td>{{ libraryDetails.libName }}</td>
+          </tr>
+          <tr>
+            <td><strong>Carpet Area:</strong></td>
+            <td>{{ libraryDetails.carpetArea }} sq ft</td>
+          </tr>
+          <tr>
+            <td><strong>Date:</strong></td>
+            <td>{{ libraryDetails.date | date: 'mediumDate' }}</td>
+          </tr>
+          <tr>
+            <td><strong>Accession No:</strong></td>
+            <td>{{ libraryDetails.accessionNo }}</td>
+          </tr>
+          <tr>
+            <td><strong>Number of Students:</strong></td>
+            <td>{{ libraryDetails.noOfStudent }}</td>
+          </tr>
+          <tr>
+            <td><strong>Initial Volume:</strong></td>
+            <td>{{ libraryDetails.initialVolume }}</td>
+          </tr>
+          <tr>
+            <td><strong>Average Added Books:</strong></td>
+            <td>{{ libraryDetails.avgAddBook }}</td>
+          </tr>
+          <tr>
+            <td><strong>Number of Technical Journals:</strong></td>
+            <td>{{ libraryDetails.noOfTechJournals }}</td>
+          </tr>
+          <tr>
+            <td><strong>Number of Sections:</strong></td>
+            <td>{{ libraryDetails.noOfSections }}</td>
+          </tr>
+          <tr>
+            <td><strong>Reading Section:</strong></td>
+            <td>{{ libraryDetails.readingSection }}</td>
+          </tr>
+          <tr>
+            <td><strong>Digital Library:</strong></td>
+            <td>{{ libraryDetails.digitalLibrary }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>

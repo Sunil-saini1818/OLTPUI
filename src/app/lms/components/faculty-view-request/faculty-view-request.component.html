@@ -1,0 +1,52 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="view-request-form mat-elevation-z2" novalidate>
+
+  <h2 class="form-title">View Requests</h2>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Type of Item</mat-label>
+    <mat-select formControlName="typeofitem">
+      <mat-option value="book">Books</mat-option>
+      <mat-option value="other">Others</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Request No</mat-label>
+    <input matInput type="text" formControlName="requestNo" />
+    <mat-error *ngIf="form.get('requestNo')?.touched && form.get('requestNo')?.hasError('required')">
+      Request No is required
+    </mat-error>
+    <mat-error *ngIf="form.get('requestNo')?.touched && form.get('requestNo')?.hasError('pattern')">
+      Request No must be numeric
+    </mat-error>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="loading">
+    View
+    <mat-progress-spinner *ngIf="loading" diameter="20" mode="indeterminate" class="spinner"></mat-progress-spinner>
+  </button>
+
+  <mat-error *ngIf="noRequestNoError" class="error-message">
+    Please Enter a Valid Request No.
+  </mat-error>
+
+</form>
+
+<div *ngIf="bookRequest" class="book-request-details mat-elevation-z2">
+  <h3>Book Request</h3>
+  <table mat-table [dataSource]="bookFields()" class="mat-elevation-z1 request-table">
+
+    <ng-container matColumnDef="field">
+      <th mat-header-cell *matHeaderCellDef>Field</th>
+      <td mat-cell *matCellDef="let field">{{ field.label }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="value">
+      <th mat-header-cell *matHeaderCellDef>Value</th>
+      <td mat-cell *matCellDef="let field">{{ field.value }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['field', 'value']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['field', 'value']"></tr>
+  </table>
+</div>

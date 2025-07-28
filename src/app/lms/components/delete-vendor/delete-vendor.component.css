@@ -1,0 +1,58 @@
+/* Container spacing */
+mat-card {
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 600px;
+}
+
+/* Form elements layout */
+mat-form-field {
+  margin-right: 16px;
+}
+
+/* Button alignment */
+button[type="submit"] {
+  margin-top: 10px;
+}
+
+/* Table styling */
+table.mat-table {
+  width: 90%;
+  margin: 20px auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Header and cell padding */
+.mat-header-cell, .mat-cell {
+  padding: 12px;
+  text-align: left;
+}
+
+/* Header styling */
+.mat-header-cell {
+  font-weight: bold;
+  background-color: #f5f5f5;
+}
+
+/* Action button */
+button.mat-button {
+  margin: 0 5px;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 600px) {
+  table.mat-table {
+    width: 100%;
+  }
+
+  mat-form-field {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  button[type="submit"] {
+    width: 100%;
+  }
+}

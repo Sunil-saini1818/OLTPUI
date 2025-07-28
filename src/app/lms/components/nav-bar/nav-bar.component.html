@@ -1,0 +1,106 @@
+<mat-sidenav-container class="sidenav-container" style="height: 100vh;">
+  <mat-sidenav #drawer mode="side" opened>
+    <mat-toolbar>Menu</mat-toolbar>
+
+    <!-- Accordion container ensures only one main section stays open -->
+    <mat-accordion [multi]="false">
+
+      <!-- Acquisition Section -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Acquisition</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <!-- Nested Accordion for Acquisition subsections -->
+        <mat-accordion [multi]="false">
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>Vendor Detail</mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-nav-list>
+              <a mat-list-item routerLink="/lms/view-vendor-list">View Vendors</a>
+              <a mat-list-item routerLink="/lms/add-new-vendor">Add New Vendor</a>
+              <a mat-list-item routerLink="/lms/Delete-Vendor">Delete Vendors</a>
+            </mat-nav-list>
+          </mat-expansion-panel><br/>
+
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>Request Status</mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-nav-list>
+              <a mat-list-item routerLink="/lms/faculty-request">Request Detail</a>
+              <a mat-list-item routerLink="/lms/faculty-request">Approve Request</a>
+            </mat-nav-list>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </mat-expansion-panel>
+
+      <!-- Library Profile -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Library Profile</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-nav-list>
+          <a mat-list-item routerLink="/lms/view-library">View Library</a>
+          <a mat-list-item routerLink="/lms/update-library">Update Library</a>
+        </mat-nav-list>
+      </mat-expansion-panel>
+
+      <!-- Journals -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Journals</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-nav-list>
+          <a mat-list-item routerLink="/lms/Subscribe-journal">Subscribe New</a>
+          <a mat-list-item routerLink="/lms/View-Journal">View List</a>
+        </mat-nav-list>
+      </mat-expansion-panel>
+
+      <!-- Circulation -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Circulation</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-nav-list>
+          <a mat-list-item routerLink="/lms/View-Circulation">View Circulation Book</a>
+        </mat-nav-list>
+      </mat-expansion-panel>
+
+      <!-- Damage -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Damage</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-nav-list>
+          <a mat-list-item routerLink="/lms/Add-Damage">Add Damage</a>
+          <a mat-list-item routerLink="/lms/View-Damage-books">View Damage</a>
+        </mat-nav-list>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="drawer.toggle()" aria-label="Toggle sidenav">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>Library Management System</span>
+      <span style="flex: 1 1 auto;"></span>
+      <button mat-stroked-button routerLink="/lms">
+        <mat-icon>home</mat-icon> Home
+      </button>
+    </mat-toolbar>
+
+    <div   *ngIf="showWelcome">
+      <h1>Welcome to Library Management</h1>
+      <p>One stop solution for all your library Problems</p>
+    </div>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,41 @@
+.container {
+  max-width: 900px;
+  margin: 32px auto;
+  font-family: Roboto, Arial, sans-serif;
+  padding: 16px;
+}
+
+mat-card {
+  padding: 24px;
+}
+
+mat-card-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.full-width-table {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+}
+
+th.mat-header-cell {
+  background-color: #f5f5f5;
+  font-weight: bold;
+}
+
+.mat-cell, .mat-header-cell {
+  padding: 12px;
+  font-size: 14px;
+}

@@ -1,0 +1,141 @@
+<div class="form-container">
+  <h2 style="color:red; font-size:18px; text-decoration:underline; text-align:center;">
+    UpdateLibrary
+  </h2>
+
+  <form [formGroup]="library1Form" (ngSubmit)="onSubmit()" class="form">
+
+    <!-- Basic Information -->
+    <h3 style="color:green;">Basic Information</h3>
+    <hr />
+
+    <table width="100%">
+      <tbody>
+        <tr height="40">
+          <td>College Id</td>
+          <td colspan="3">
+            <input type="text" formControlName="collegeId" class="inputText" />
+            <div *ngIf="library1Form.get('collegeId')?.invalid && library1Form.get('collegeId')?.touched" style="color:red;">
+              College Id is required.
+            </div>
+          </td>
+        </tr>
+        <tr height="40">
+          <td>Library Id</td>
+          <td>
+            <input type="text" formControlName="libId" class="inputText" />
+            <div *ngIf="library1Form.get('libId')?.invalid && library1Form.get('libId')?.touched" style="color:red;">
+              Library Id is required.
+            </div>
+          </td>
+          <td>Library Name</td>
+          <td>
+            <input type="text" formControlName="libName" class="inputText" />
+            <div *ngIf="library1Form.get('libName')?.invalid && library1Form.get('libName')?.touched" style="color:red;">
+              Library Name is required.
+            </div>
+          </td>
+        </tr>
+        <tr height="40">
+          <td>No of Students</td>
+          <td>
+            <input type="number" formControlName="noOfStudent" class="inputText" />
+          </td>
+          <td>Carpet Area</td>
+          <td>
+            <input type="number" formControlName="carpetArea" class="inputText" />
+            &nbsp; square meter
+            <div *ngIf="library1Form.get('carpetArea')?.invalid && library1Form.get('carpetArea')?.touched" style="color:red;">
+              Carpet Area is required.
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
+
+    <!-- Books Information -->
+    <h3 style="color:green;">Books Information</h3>
+    <hr />
+
+    <table width="100%">
+      <tbody>
+        <tr height="40">
+          <td>Initial Volumes</td>
+          <td>
+            <input type="number" formControlName="initialVolume" class="inputText" />
+            <div *ngIf="library1Form.get('initialVolume')?.invalid && library1Form.get('initialVolume')?.touched" style="color:red;">
+              Initial Volumes is required.
+            </div>
+          </td>
+          <td>Avg Addition of Books</td>
+          <td>
+            <input type="number" formControlName="avgAddBook" class="inputText" />
+            <div *ngIf="library1Form.get('avgAddBook')?.invalid && library1Form.get('avgAddBook')?.touched" style="color:red;">
+              Average Addition of Books is required.
+            </div>
+          </td>
+        </tr>
+        <tr height="40">
+          <td>No of Tech Journals</td>
+          <td>
+            <input type="number" formControlName="noOfTechJournals" class="inputText" />
+            <div *ngIf="library1Form.get('noOfTechJournals')?.invalid && library1Form.get('noOfTechJournals')?.touched" style="color:red;">
+              Number of Tech Journals is required.
+            </div>
+          </td>
+          <td>No of Sections</td>
+          <td>
+            <input type="number" formControlName="noOfSections" class="inputText" />
+            <div *ngIf="library1Form.get('noOfSections')?.invalid && library1Form.get('noOfSections')?.touched" style="color:red;">
+              Number of Sections is required.
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
+
+    <!-- Additional Information -->
+    <h3 style="color:green;">Additional Information</h3>
+    <hr />
+
+    <table>
+      <tbody>
+        <tr height="40">
+          <td>Reading Section</td>
+          <td>
+            <label>
+              <input type="radio" formControlName="readingSection" value="yes" />
+              Yes
+            </label>
+            <label>
+              <input type="radio" formControlName="readingSection" value="no" />
+              No
+            </label>
+          </td>
+        </tr>
+        <tr height="40">
+          <td>Digital Library</td>
+          <td>
+            <label>
+              <input type="radio" formControlName="digitalLibrary" value="yes" />
+              Yes
+            </label>
+            <label>
+              <input type="radio" formControlName="digitalLibrary" value="no" />
+              No
+            </label>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br /><br />
+
+    <button type="submit" [disabled]="library1Form.invalid" class="commandExButton">Submit</button>
+
+  </form>
+</div>

@@ -1,0 +1,222 @@
+/* Modern Journal Subscription Form Styles */
+.form-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1976d2, #42a5f5, #90caf9);
+}
+
+/* Form Field Styling */
+.full-width {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+/* Material Form Field Customization */
+::ng-deep .mat-mdc-form-field {
+  --mdc-outlined-text-field-label-text-color: #546e7a;
+  --mdc-outlined-text-field-input-text-color: #37474f;
+  --mdc-outlined-text-field-outline-color: #e0e0e0;
+  --mdc-outlined-text-field-hover-outline-color: #90a4ae;
+  --mdc-outlined-text-field-focus-outline-color: #1976d2;
+  --mdc-outlined-text-field-container-shape: 12px;
+}
+
+::ng-deep .mat-mdc-form-field-appearance-outline .mat-mdc-form-field-outline {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::ng-deep .mat-mdc-form-field-appearance-outline:hover .mat-mdc-form-field-outline {
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.1);
+}
+
+::ng-deep .mat-mdc-form-field-appearance-outline.mat-focused .mat-mdc-form-field-outline {
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.2);
+}
+
+/* Input Field Styling */
+::ng-deep .mat-mdc-input-element {
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+::ng-deep .mat-mdc-form-field-label {
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Error Messages */
+::ng-deep .mat-mdc-form-field-error {
+  color: #e53e3e;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+::ng-deep .mat-mdc-form-field-error::before {
+  content: '⚠';
+  font-size: 0.875rem;
+}
+
+/* Datepicker Styling */
+::ng-deep .mat-datepicker-toggle {
+  color: #546e7a;
+  transition: color 0.2s ease;
+}
+
+::ng-deep .mat-datepicker-toggle:hover {
+  color: #1976d2;
+}
+
+::ng-deep .mat-mdc-form-field.mat-focused .mat-datepicker-toggle {
+  color: #1976d2;
+}
+
+/* Submit Button */
+.submit-button {
+  text-align: center;
+  margin: 2rem 0 1rem 0;
+}
+
+::ng-deep .submit-button .mat-mdc-raised-button {
+  background: linear-gradient(135deg, #1976d2 0%, #42a5f5 100%);
+  color: white;
+  padding: 0.875rem 2.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 140px;
+}
+
+::ng-deep .submit-button .mat-mdc-raised-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(25, 118, 210, 0.4);
+  background: linear-gradient(135deg, #1565c0 0%, #2196f3 100%);
+}
+
+::ng-deep .submit-button .mat-mdc-raised-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+}
+
+::ng-deep .submit-button .mat-mdc-raised-button:disabled {
+  background: #bdbdbd !important;
+  color: #757575 !important;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Result Message */
+.result-message {
+  background: linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%);
+  color: #2e7d32;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  border-left: 4px solid #4caf50;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.1);
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form Animation */
+.form-container {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus Indicators */
+::ng-deep .mat-mdc-form-field.mat-focused {
+  position: relative;
+}
+
+::ng-deep .mat-mdc-form-field.mat-focused::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: -2px;
+  bottom: -2px;
+  border-radius: 14px;
+  background: linear-gradient(45deg, rgba(25, 118, 210, 0.1), rgba(66, 165, 245, 0.1));
+  z-index: -1;
+  animation: focusGlow 0.3s ease-out;
+}
+
+@keyframes focusGlow {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .form-container {
+    margin: 1rem;
+    padding: 2rem 1.5rem;
+  }
+  
+  .full-width {
+    margin-bottom: 1.25rem;
+  }
+  
+  ::ng-deep .submit-button .mat-mdc-raised-button {
+    width: 100%;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-container {
+    padding: 1.5rem 1rem;
+  }
+}
