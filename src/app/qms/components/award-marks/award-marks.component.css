@@ -1,0 +1,42 @@
+.form-container {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.input-field {
+  flex: 1 1 120px;
+  min-width: 120px;
+}
+
+.full-width {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.row-gap {
+  gap: 12px;
+}
+
+.marks-table {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.submit-row {
+  text-align: right;
+}
+
+.message-card {
+  margin-bottom: 16px;
+  color: green;
+}

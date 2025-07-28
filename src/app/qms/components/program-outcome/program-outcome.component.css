@@ -1,0 +1,23 @@
+.po-container {
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.po-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.po-field {
+  flex: 1;
+}
+
+.mt {
+  margin-top: 30px;
+}

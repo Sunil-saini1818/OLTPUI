@@ -1,0 +1,14 @@
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+}
+
+mat-card {
+  padding: 20px;
+  background: #f9f9f9;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 15px;
+}

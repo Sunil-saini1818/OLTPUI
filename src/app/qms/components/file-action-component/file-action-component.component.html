@@ -1,0 +1,67 @@
+<div class="container">
+  <h2>Perform File Action</h2>
+
+  <form [formGroup]="actionForm" novalidate>
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>College ID</mat-label>
+      <input matInput formControlName="collegeId" />
+      <mat-error *ngIf="actionForm.get('collegeId')?.hasError('required')">
+        College ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Record S.No</mat-label>
+      <input matInput formControlName="sno" type="number" />
+      <mat-error *ngIf="actionForm.get('sno')?.hasError('required')">
+        S.No is required
+      </mat-error>
+      <mat-error *ngIf="actionForm.get('sno')?.hasError('min')">
+        S.No must be ≥ 1
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Author ID</mat-label>
+      <input matInput formControlName="authorId" />
+      <mat-error *ngIf="actionForm.get('authorId')?.hasError('required')">
+        Author ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Reviewer ID</mat-label>
+      <input matInput formControlName="riviewerId" />
+      <mat-error *ngIf="actionForm.get('riviewerId')?.hasError('required')">
+        Reviewer ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Approver ID</mat-label>
+      <input matInput formControlName="approverId" />
+      <mat-error *ngIf="actionForm.get('approverId')?.hasError('required')">
+        Approver ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>File Header</mat-label>
+      <input matInput formControlName="fileHeader" />
+      <mat-error *ngIf="actionForm.get('fileHeader')?.hasError('required')">
+        File Header is required
+      </mat-error>
+    </mat-form-field>
+
+    <div class="btn-group">
+      <button mat-raised-button color="primary"
+              (click)="submit('toApprover')">To Approver</button>
+      <button mat-raised-button color="accent"
+              (click)="submit('toAuthor')">To Author</button>
+      <button mat-raised-button color="warn"
+              (click)="submit('postToReviewer')">To Reviewer</button>
+    </div>
+  </form>
+
+  <div class="message">{{ msg }}</div>
+</div>

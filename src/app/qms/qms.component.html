@@ -1,1 +1,166 @@
-<p>qms works!</p>
+<!-- <app-qms></app-qms> -->
+ <!-- <app-approve-document-view></app-approve-document-view> -->
+<!-- <app-award-marks></app-award-marks> -->
+ <!-- <app-create-marks-list></app-create-marks-list> -->
+  <!-- <app-authoredit></app-authoredit> -->
+  <!-- <app-approver-console></app-approver-console> -->
+   <!-- <app-generate-matrix></app-generate-matrix> -->
+    <!-- <app-program-outcome></app-program-outcome> -->
+     <!-- <app-generate-po-row></app-generate-po-row> -->
+      <!-- <app-assign-po></app-assign-po> -->
+       <!-- <app-status-sar></app-status-sar> -->
+       <!-- <app-addfiletotemplate></app-addfiletotemplate> -->
+<!-- <app-file-action-component></app-file-action-component> -->
+<!-- <app-graduate-attributes></app-graduate-attributes> -->
+ <!-- <app-create-sar></app-create-sar> -->
+<!-- <app-record-manager></app-record-manager> -->
+
+<!-- <mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened fixedInViewport>
+    <mat-nav-list>
+      <a mat-list-item routerLink="addfile" routerLinkActive="active-link">Add File to Template</a>
+      <a mat-list-item routerLink="file-action" routerLinkActive="active-link">File Action</a>
+      <a mat-list-item routerLink="graduate-attributes" routerLinkActive="active-link">Graduate Attributes</a>
+      <a mat-list-item routerLink="create-sar" routerLinkActive="active-link">Create SAR</a>
+      <a mat-list-item routerLink="record-manager" routerLinkActive="active-link">Record Manager</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container> -->
+
+
+<!-- <mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened fixedInViewport>
+    <mat-toolbar color="primary" style="text-align: center;">QMS Menu</mat-toolbar>
+    <mat-nav-list>
+      <mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-panel-title>Create Design</mat-panel-title>
+  </mat-expansion-panel-header>
+  <a mat-list-item routerLink="addfile" routerLinkActive="active-link">Template</a>
+  <a mat-list-item routerLink="record-manager" routerLinkActive="active-link">Delete Template</a>
+</mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Download</mat-panel-title>
+        </mat-expansion-panel-header>
+        <button mat-list-item disabled>Document</button>
+      </mat-expansion-panel>
+
+      <a mat-list-item routerLink="author" routerLinkActive="active-link">Author</a>
+
+      <button mat-list-item disabled>Update Document</button>
+
+      <a mat-list-item routerLink="reviewer" routerLinkActive="active-link">Reviewer</a>
+
+      <button mat-list-item disabled>View Documents</button>
+
+      <a mat-list-item routerLink="approve-document" routerLinkActive="active-link">Approve Document</a>
+
+      <a mat-list-item routerLink="view-status" routerLinkActive="active-link">View Status</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">QMS Module</mat-toolbar>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container> -->
+
+
+
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened fixedInViewport>
+    <mat-toolbar color="primary" style="text-align: center;">QMS Menu</mat-toolbar>
+    <mat-nav-list>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Create Design</mat-panel-title>
+        </mat-expansion-panel-header>
+        <a mat-list-item routerLink="addfile" routerLinkActive="active-link">Template</a>
+        <a mat-list-item routerLink="record-manager" routerLinkActive="active-link">Delete Template</a>
+        <a mat-list-item routerLink="generate-matrix" routerLinkActive="active-link">GenerateMatrix</a>
+         <a mat-list-item routerLink="create-sar" routerLinkActive="active-link">SAR Document</a>
+         <a mat-list-item routerLink="generate-po-row" routerLinkActive="active-link">Generate-PO-Row</a>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Download</mat-panel-title>
+        </mat-expansion-panel-header>
+        <button mat-list-item disabled>Document</button>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Author</mat-panel-title>
+        </mat-expansion-panel-header>
+        <!-- <a mat-list-item routerLink="author" routerLinkActive="active-link">Author Edit</a> -->
+        <a mat-list-item routerLink="program-outcome" routerLinkActive="active-link">Program Outcome</a>
+        <a mat-list-item routerLink="award-marks" routerLinkActive="active-link">Award Marks</a>
+        <a mat-list-item routerLink="create-marks-list" routerLinkActive="active-link">Create Marks List</a>
+        <a mat-list-item routerLink="graduate-attributes" routerLinkActive="active-link">Graduate-Attributes</a>
+      </mat-expansion-panel>
+
+      <!-- <button mat-list-item disabled>Update Document</button> -->
+        <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Update Document</mat-panel-title>
+        </mat-expansion-panel-header>
+      <a mat-list-item routerLink="authoredit" routerLinkActive="active-link">Author Update</a>
+      </mat-expansion-panel>
+
+       
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Reviewer</mat-panel-title>
+        </mat-expansion-panel-header>
+      <a mat-list-item routerLink="reviewer" routerLinkActive="active-link">Reviewer</a>
+      </mat-expansion-panel>
+
+      <!-- <button mat-list-item disabled>View Documents</button> -->
+        <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>View Documents</mat-panel-title>
+        </mat-expansion-panel-header>
+        <button mat-list-item disabled>Document</button>
+      </mat-expansion-panel>
+
+       
+        
+       <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Approve Document View</mat-panel-title>
+        </mat-expansion-panel-header>
+      <a mat-list-item routerLink="approve-document-view" routerLinkActive="active-link">Approved Document</a>
+         </mat-expansion-panel>
+
+         <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>View Status</mat-panel-title>
+        </mat-expansion-panel-header>
+      <a mat-list-item routerLink="view-status" routerLinkActive="active-link">View Status</a>
+      </mat-expansion-panel>
+      
+      
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar >    </mat-toolbar>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

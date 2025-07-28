@@ -1,0 +1,48 @@
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 15px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.full-width {
+  width: 100%;
+}
+
+h2 {
+  margin-top: 0;
+  color: #3f51b5;
+}
+
+.add-file-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+mat-form-field.full-width {
+  margin-bottom: 10px;
+}
+
+button {
+  align-self: flex-start;
+}
+
+.message {
+  margin-top: 15px;
+  font-weight: 600;
+  color: #00796b; /* teal */
+}
+
+table.mat-elevation-z8 {
+  width: 100%;
+  margin-top: 15px;
+}
+
+table th, table td {
+  padding: 8px 12px;
+  text-align: left;
+}
