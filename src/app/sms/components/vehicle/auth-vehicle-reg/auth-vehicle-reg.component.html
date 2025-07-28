@@ -1,0 +1,50 @@
+<div class="container mt-4" style="max-width: 600px; margin: auto;">
+  <h3>Register Vehicle</h3>
+  <form [formGroup]="regVehicleForm" (ngSubmit)="submitEntry()" class="mat-elevation-z8" style="padding: 16px; border-radius: 8px;">
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>User ID</mat-label>
+      <input matInput placeholder="Enter Staff/Student ID" formControlName="id" />
+      <mat-error *ngIf="regVehicleForm.get('id')?.invalid && regVehicleForm.get('id')?.touched">
+        User ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width mt-3">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category" placeholder="Select Category">
+        <mat-option value="">-- Select Category --</mat-option>
+        <mat-option value="Staff">Staff</mat-option>
+        <mat-option value="Student">Student</mat-option>
+      </mat-select>
+      <mat-error *ngIf="regVehicleForm.get('category')?.invalid && regVehicleForm.get('category')?.touched">
+        Category is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width mt-3">
+      <mat-label>Vehicle Number</mat-label>
+      <input matInput placeholder="Enter Vehicle Number" formControlName="vehicleNo" />
+      <mat-error *ngIf="regVehicleForm.get('vehicleNo')?.invalid && regVehicleForm.get('vehicleNo')?.touched">
+        Vehicle Number is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width mt-3">
+      <mat-label>Registration Number</mat-label>
+      <input matInput placeholder="Enter Registration Number" formControlName="regNo" />
+      <mat-error *ngIf="regVehicleForm.get('regNo')?.invalid && regVehicleForm.get('regNo')?.touched">
+        Registration Number is required
+      </mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" class="mt-4" type="submit" [disabled]="regVehicleForm.invalid">
+      Register Vehicle
+    </button>
+
+  </form>
+
+  <div *ngIf="responseMessage" class="mat-body-1" style="margin-top: 16px; color: #1976d2;">
+    {{ responseMessage }}
+  </div>
+</div>

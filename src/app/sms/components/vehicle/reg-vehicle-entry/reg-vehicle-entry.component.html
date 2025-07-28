@@ -1,0 +1,22 @@
+<mat-card class="form-card">
+  <mat-card-title>Registered Vehicle Entry</mat-card-title>
+
+  <form [formGroup]="regVehicleForm" (ngSubmit)="submitEntry()">
+    <mat-form-field class="full-width" appearance="outline">
+      <mat-label>Vehicle Registration Number</mat-label>
+      <input matInput formControlName="vehicleNo" />
+      <mat-error *ngIf="regVehicleForm.get('vehicleNo')?.hasError('required')">
+        Vehicle number is required
+      </mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="regVehicleForm.invalid">
+      Submit Entry
+    </button>
+  </form>
+
+  <div *ngIf="responseMessage" class="response-message">
+    <h3>Server Response:</h3>
+    <p>{{ responseMessage }}</p>
+  </div>
+</mat-card>
