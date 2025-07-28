@@ -1,0 +1,21 @@
+.update-event-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.button-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.text-center {
+  text-align: center;
+}

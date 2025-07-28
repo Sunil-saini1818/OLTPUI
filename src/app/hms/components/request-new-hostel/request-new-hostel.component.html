@@ -1,0 +1,70 @@
+<mat-card class="hostel-request-card">
+  <mat-card-title class="title">Request for Hostel</mat-card-title>
+
+  <form [formGroup]="hostelForm" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+
+      <!-- College Name -->
+      <mat-form-field appearance="outline">
+  <mat-label>College</mat-label>
+  <mat-select formControlName="collegeId" required>
+    <mat-option *ngFor="let college of collegeList" [value]="college">
+      {{ college}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+      <!-- Hostel Name -->
+      <mat-form-field appearance="outline">
+        <mat-label>Hostel Name</mat-label>
+        <input matInput formControlName="hostelName" required />
+      </mat-form-field>
+
+      <!-- Address -->
+      <mat-form-field appearance="outline">
+        <mat-label>Address</mat-label>
+        <input matInput formControlName="address" required />
+      </mat-form-field>
+
+      <!-- Type -->
+      <mat-form-field appearance="outline">
+        <mat-label>Type</mat-label>
+        <mat-select formControlName="type" required>
+          <mat-option value="Male">Boys</mat-option>
+          <mat-option value="Female">Girls</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Total Floors -->
+      <mat-form-field appearance="outline">
+        <mat-label>Total Floors</mat-label>
+        <input matInput type="number" formControlName="floors" required />
+      </mat-form-field>
+
+      <!-- Total Rooms -->
+      <mat-form-field appearance="outline">
+        <mat-label>Total Rooms</mat-label>
+        <input matInput type="number" formControlName="totalRooms" required />
+      </mat-form-field>
+
+      <!-- Room Types -->
+<mat-form-field appearance="outline">
+  <mat-label>Room Types</mat-label>
+  <mat-select formControlName="roomTypes" required>
+    <mat-option value="1">Single/AC</mat-option>
+    <mat-option value="2">Single/Non-AC</mat-option>
+    <mat-option value="3">Double/AC</mat-option>
+    <mat-option value="4">Double/Non-AC</mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+    </div>
+
+    <div class="button-row">
+      <button mat-stroked-button color="warn" type="reset" (click)="onReset()">Reset</button>
+      <button mat-flat-button color="primary" type="submit">Submit</button>
+    </div>
+  </form>
+</mat-card>

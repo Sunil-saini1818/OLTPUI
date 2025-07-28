@@ -1,0 +1,15 @@
+.visitor-form-card {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.submit-section {
+  text-align: right;
+  margin-top: 20px;
+}

@@ -1,0 +1,139 @@
+<div class="approve-room-request-container">
+  <h2>Room Request Approval</h2>
+  
+  <form class="approval-form">
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Request</mat-label>
+        <input matInput [value]="roomRequest?.roomType?.roomTypeName" readonly>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline">
+        <mat-label>Available</mat-label>
+        <input matInput [value]="availableRooms" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name</mat-label>
+        <input matInput [value]="fullName" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Father</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.fathersName" readonly>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline">
+        <mat-label>Father Occupation</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.fathersOccupation" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Mother</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.mothersName" readonly>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline">
+        <mat-label>Mother Occupation</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.mothersOccupation" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Date Of Birth</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.dob | date:'mediumDate'" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.category" readonly>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline">
+        <mat-label>Caste</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.caste" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Religion</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.religion" readonly>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline">
+        <mat-label>Nationality</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.nationality" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Address</mat-label>
+        <textarea matInput rows="3" [value]="roomRequest?.studentRegId?.permanentAddress" readonly></textarea>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>City</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.city" readonly>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline">
+        <mat-label>State</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.state" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mobile No</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.mobileNoSelf" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Institute 12</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.instituteWherePassed12th" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Reg Date</mat-label>
+        <input matInput [value]="roomRequest?.studentRegId?.registrationDate | date:'mediumDate'" readonly>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline">
+        <mat-label>Univ Id</mat-label>
+        <input matInput [value]="roomRequest?.hostelId?.collegeId?.university?.UId" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>College Id</mat-label>
+        <input matInput [value]="roomRequest?.hostelId?.collegeId?.collegeId" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="action-buttons">
+      <button mat-stroked-button (click)="goBack()">Go Back</button>
+      <button mat-raised-button color="primary" (click)="approve()">Approve</button>
+      <button mat-raised-button color="warn" (click)="reject()">Reject</button>
+    </div>
+
+    <p class="status-message" *ngIf="message">{{ message }}</p>
+  </form>
+</div>

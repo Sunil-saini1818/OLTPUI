@@ -1,0 +1,41 @@
+.winner-list-container {
+  padding: 24px;
+  margin: 24px auto;
+  max-width: 1000px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+mat-card-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: #3f51b5;
+}
+
+.full-width-table {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th.mat-header-cell {
+  background-color: #3f51b5;
+  color: white;
+  font-weight: 600;
+}
+
+td.mat-cell {
+  color: #444;
+}
+
+tr.mat-row:hover {
+  background-color: #f1f8ff;
+}
+
+.no-data {
+  font-style: italic;
+  color: #999;
+  padding: 16px;
+}

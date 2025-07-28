@@ -1,0 +1,44 @@
+<mat-card class="update-event-container">
+  <mat-card-title class="text-center">📝 Update Event</mat-card-title>
+
+  <form [formGroup]="eventForm" (ngSubmit)="onUpdate()">
+    <div class="form-grid">
+      <!-- Event Name (readonly) -->
+      <mat-form-field appearance="outline">
+        <mat-label>Event Name</mat-label>
+        <input matInput [value]="event?.eventName" disabled />
+      </mat-form-field>
+
+      <!-- End Date -->
+      <mat-form-field appearance="outline">
+        <mat-label>End Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="endDate" />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <!-- Winner Name -->
+      <mat-form-field appearance="outline">
+        <mat-label>Winner Name</mat-label>
+        <input matInput formControlName="winnerName" />
+      </mat-form-field>
+
+      <!-- College Name -->
+      <mat-form-field appearance="outline">
+        <mat-label>College Name</mat-label>
+        <input matInput formControlName="collegeName" />
+      </mat-form-field>
+
+      <!-- Prize -->
+      <mat-form-field appearance="outline">
+        <mat-label>Prize</mat-label>
+        <input matInput formControlName="prize" />
+      </mat-form-field>
+    </div>
+
+    <div class="button-row">
+      <button mat-flat-button color="primary" type="submit">Update</button>
+      <button mat-flat-button color="warn" type="button" (click)="onCancel()">Cancel Event</button>
+    </div>
+  </form>
+</mat-card>

@@ -1,0 +1,48 @@
+<div class="floor-form-container">
+  <h2 class="text-center">🏢 Create Floor</h2>
+
+  <!-- 🔧 Fix: Only show form if it's initialized -->
+  <form *ngIf="floorForm" [formGroup]="floorForm" (ngSubmit)="onSubmit()">
+
+    <mat-form-field>
+      <mat-label>Hostel</mat-label>
+      <mat-select formControlName="hostelId" (selectionChange)="onHostelChange($event.value)">
+        <mat-option *ngFor="let h of hostels" [value]="h.hostelId">{{ h.name }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="total-rooms">🧮 Total Rooms: {{ totalRooms }}</div>
+
+    <mat-form-field appearance="outline" class="full-width">
+  <mat-label>Floor List</mat-label>
+  <mat-select formControlName="floorId">
+    <mat-option *ngFor="let floor of floors" [value]="floor">{{ floor }}</mat-option>
+    <mat-option *ngIf="floors.length === 0" disabled>No floors available</mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Single AC</mat-label>
+      <input matInput formControlName="singleAc" type="number">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Single Non-AC</mat-label>
+      <input matInput formControlName="singleNonAc" type="number">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Double AC</mat-label>
+      <input matInput formControlName="doubleAc" type="number">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Double Non-AC</mat-label>
+      <input matInput formControlName="doubleNonAc" type="number">
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="floorForm.invalid">Submit</button>
+
+  </form>
+</div>
