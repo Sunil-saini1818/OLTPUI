@@ -1,0 +1,31 @@
+<mat-card class="visitor-exit-card">
+  <mat-card-title>Visitor Exit</mat-card-title>
+
+  <form [formGroup]="visitorExitForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Visitor ID*</mat-label>
+      <input matInput formControlName="visitorId" autocomplete="off" />
+      <mat-error *ngIf="visitorExitForm.get('visitorId')?.hasError('required')">
+        Visitor ID is required.
+      </mat-error>
+      <mat-error *ngIf="visitorExitForm.get('visitorId')?.hasError('pattern')">
+        Visitor ID must be numeric.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Error message from server -->
+    <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <!-- Success message -->
+    <div class="success-message" *ngIf="successMessage">{{ successMessage }}</div>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="loading">
+      Exit
+      <mat-progress-spinner
+        *ngIf="loading"
+        mode="indeterminate"
+        diameter="20"
+        class="button-spinner"
+      ></mat-progress-spinner>
+    </button>
+  </form>
+</mat-card>

@@ -1,0 +1,105 @@
+<form [formGroup]="visitorForm" (ngSubmit)="onSubmit()" class="visitor-form" novalidate>
+  <mat-card>
+    <h1 >Visitor Entry</h1>
+    <mat-card-content>
+
+      <div class="form-field">
+        <mat-form-field appearance="fill">
+          <mat-label>Visitor Id</mat-label>
+          <input matInput formControlName="visitorId" />
+          <mat-error *ngIf="visitorForm.get('visitorId')?.hasError('required')">
+            Value is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-field">
+        <mat-form-field appearance="fill">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="fname" />
+          <mat-error *ngIf="visitorForm.get('fname')?.hasError('required')">
+            Value is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-field">
+        <mat-form-field appearance="fill">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lname" />
+          <mat-error *ngIf="visitorForm.get('lname')?.hasError('required')">
+            Value is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-field">
+        <label>Sex</label>
+        <mat-radio-group formControlName="sex">
+          <mat-radio-button value="Male">Male</mat-radio-button>
+          <mat-radio-button value="Female">Female</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <div class="form-field">
+        <mat-form-field appearance="fill">
+          <mat-label>Contact No</mat-label>
+          <input matInput formControlName="contactNumber" />
+        </mat-form-field>
+      </div>
+
+      <div class="form-field">
+        <mat-form-field appearance="fill">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="emailId" />
+        </mat-form-field>
+      </div>
+
+      <div class="form-field">
+        <mat-form-field appearance="fill">
+          <mat-label>Address</mat-label>
+          <input matInput formControlName="address" />
+          <mat-error *ngIf="visitorForm.get('address')?.hasError('required')">
+            Value is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-field">
+        <mat-form-field appearance="fill">
+          <mat-label>Date Time</mat-label>
+          <input matInput formControlName="dateTime" />
+        </mat-form-field>
+      </div>
+
+      <div class="form-field">
+        <mat-form-field appearance="fill">
+          <mat-label>Purpose</mat-label>
+          <input matInput formControlName="purpose" />
+        </mat-form-field>
+      </div>
+
+      <div class="form-field">
+        <label>Photo</label>
+        <input type="file" (change)="onFileChange($event)" />
+        <mat-error *ngIf="photoError">Photo is required</mat-error>
+      </div>
+
+      <div class="form-field">
+        <label>Vehicle</label>
+        <mat-radio-group formControlName="vehicle">
+          <mat-radio-button value="Yes">Yes</mat-radio-button>
+          <mat-radio-button value="No">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <div class="button-group">
+        <button mat-raised-button color="primary" type="submit" [disabled]="visitorForm.invalid || !photoSelected">
+          Register
+        </button>
+        <button mat-raised-button color="warn" type="button" (click)="onReset()">Reset</button>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+</form>

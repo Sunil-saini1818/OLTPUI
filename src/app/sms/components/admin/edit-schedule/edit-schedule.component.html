@@ -1,0 +1,55 @@
+<mat-card>
+  <mat-card-title>Edit Security Staff Schedule</mat-card-title>
+  <form [formGroup]="scheduleForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Schedule ID</mat-label>
+      <input matInput formControlName="scheduleId" type="number" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Start Time</mat-label>
+      <input matInput formControlName="scheduleStartTime" placeholder="HH:mm" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>End Time</mat-label>
+      <input matInput formControlName="scheduleEndTime" placeholder="HH:mm" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Add Date</mat-label>
+      <input matInput formControlName="scheduleAddDate" type="date" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Staff ID</mat-label>
+      <input matInput formControlName="staffId" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Posting Place</mat-label>
+      <input matInput formControlName="postingPlace" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Schedule Type</mat-label>
+      <input matInput formControlName="scheduleType" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Schedule Status</mat-label>
+      <input matInput formControlName="scheduleStatus" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Schedule Name</mat-label>
+      <input matInput formControlName="scheduleName" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="!scheduleForm.valid">
+      Update Schedule
+    </button>
+  </form>
+
+  <p *ngIf="resultMessage">{{ resultMessage }}</p>
+</mat-card>

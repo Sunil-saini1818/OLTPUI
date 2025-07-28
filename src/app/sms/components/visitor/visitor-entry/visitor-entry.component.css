@@ -1,0 +1,41 @@
+.visitor-form {
+  max-width: 600px;
+  margin: 20px auto;
+  width: 100%;
+    display: flex;
+}
+h1 {
+  text-align: center;
+}
+.form-field {
+  margin-bottom: 16px;
+  width: 100%;
+   flex: 1;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="datetime-local"],
+textarea,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  font-size: 16px;
+}
+
+.mat-form-field-wrapper {
+  width: 100%;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* RouterModule.forRoot([
+    {path:}',component'=app.module.ts
+]) */
+ /* in nav-menu component.html links of path */

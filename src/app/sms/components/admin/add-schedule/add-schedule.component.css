@@ -1,0 +1,30 @@
+.full-width {
+  width: 100%;
+}
+
+.time-container {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.time-field {
+  flex: 1;
+}
+
+.am-pm-field {
+  width: 100px;
+}
+
+.actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.note {
+  font-size: smaller;
+  color: red;
+  margin-top: 10px;
+}
