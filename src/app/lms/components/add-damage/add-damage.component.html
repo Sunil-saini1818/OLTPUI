@@ -1,0 +1,58 @@
+<div class="add-damage-form mat-elevation-z4">
+  <h2>Add Damage</h2>
+
+  <form (ngSubmit)="onSubmit()" #form="ngForm" class="damage-form">
+
+    <!-- Accession No -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Accession No</mat-label>
+      <input
+        matInput
+        type="text"
+        name="accessionNo"
+        [(ngModel)]="damageData.accessionNo"
+        required />
+    </mat-form-field>
+
+    <!-- Type -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Type</mat-label>
+      <mat-select name="itemType" [(ngModel)]="damageData.itemType" required>
+        <mat-option value="">Select type</mat-option>
+        <mat-option value="book">Books</mat-option>
+        <mat-option value="item">Items</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Item No (Conditional) -->
+    <mat-form-field
+      appearance="outline"
+      class="full-width"
+      *ngIf="damageData.itemType === 'item'">
+      <mat-label>Item No</mat-label>
+      <input
+        matInput
+        type="number"
+        name="itomno"
+        [(ngModel)]="damageData.itomno"
+        required />
+    </mat-form-field>
+
+    <!-- Submit Button -->
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="!form.form.valid">
+        Add
+      </button>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div class="message-container">
+      <mat-icon *ngIf="message" color="primary">check_circle</mat-icon>
+      <span class="success" *ngIf="message">{{ message }}</span>
+
+      <mat-icon *ngIf="error" color="warn">error</mat-icon>
+      <span class="error" *ngIf="error">{{ error }}</span>
+    </div>
+
+  </form>
+</div>

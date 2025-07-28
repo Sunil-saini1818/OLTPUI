@@ -1,0 +1,74 @@
+<form [formGroup]="vendorForm" (ngSubmit)="onAddVendor()" class="form-container">
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Vendor ID</mat-label>
+    <input matInput formControlName="vendorId" />
+    <mat-error *ngIf="vendorForm.get('vendorId')?.hasError('required')">Vendor ID is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Organization</mat-label>
+    <input matInput formControlName="organization" />
+    <mat-error *ngIf="vendorForm.get('organization')?.hasError('required')">Organization is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Authorised Person</mat-label>
+    <input matInput formControlName="authorisedPerson" />
+    <mat-error *ngIf="vendorForm.get('authorisedPerson')?.hasError('required')">Authorised Person is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" formControlName="email" />
+    <mat-error *ngIf="vendorForm.get('email')?.hasError('required')">Email is required</mat-error>
+    <mat-error *ngIf="vendorForm.get('email')?.hasError('email')">Invalid email format</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Address</mat-label>
+    <input matInput formControlName="adderess" />
+    <mat-error *ngIf="vendorForm.get('adderess')?.hasError('required')">Address is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Contact No</mat-label>
+    <input matInput formControlName="contactNo" />
+    <mat-error *ngIf="vendorForm.get('contactNo')?.hasError('required')">Contact No is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Office No</mat-label>
+    <input matInput formControlName="officeNo" />
+    <mat-error *ngIf="vendorForm.get('officeNo')?.hasError('required')">Office No is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>TIN No</mat-label>
+    <input matInput formControlName="tinNo" />
+    <mat-error *ngIf="vendorForm.get('tinNo')?.hasError('required')">TIN No is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Status</mat-label>
+    <mat-select formControlName="status">
+      <mat-option value="">-- Select Status --</mat-option>
+      <mat-option value="Active">Active</mat-option>
+      <mat-option value="Inactive">Inactive</mat-option>
+    </mat-select>
+    <mat-error *ngIf="vendorForm.get('status')?.hasError('required')">Status is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>College ID</mat-label>
+    <input matInput formControlName="collegeId" />
+    <mat-error *ngIf="vendorForm.get('collegeId')?.hasError('required')">College ID is required</mat-error>
+  </mat-form-field>
+
+  <div class="submit-button">
+    <button mat-raised-button color="primary" type="submit" [disabled]="vendorForm.invalid">Submit</button>
+  </div>
+
+  <div *ngIf="resultMessage" class="result-message">{{ resultMessage }}</div>
+</form>
+  

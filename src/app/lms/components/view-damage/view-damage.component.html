@@ -1,0 +1,67 @@
+<div class="container">
+  <mat-card>
+    <mat-card-title>Damage Items</mat-card-title>
+
+    <!-- Damage Type Selector -->
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Select Type</mat-label>
+      <mat-select [(value)]="damageType" (selectionChange)="onTypeChange($event)">
+        <mat-option value="select">Select</mat-option>
+        <mat-option value="book">Books</mat-option>
+        <mat-option value="other">Other</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Book Damage Table -->
+    <table mat-table [dataSource]="books" class="mat-elevation-z8 full-width" *ngIf="showBooks">
+      <ng-container matColumnDef="accessionNo">
+        <th mat-header-cell *matHeaderCellDef>Accession No</th>
+        <td mat-cell *matCellDef="let book">{{ book.accessionNo }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="issuable">
+        <th mat-header-cell *matHeaderCellDef>Issuable</th>
+        <td mat-cell *matCellDef="let book">{{ book.issuable }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="isbn">
+        <th mat-header-cell *matHeaderCellDef>ISBN</th>
+        <td mat-cell *matCellDef="let book">{{ book.isbnNo?.isbnNo }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let book">{{ book.isbnNo?.title }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="bookColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: bookColumns;"></tr>
+    </table>
+
+    <!-- Other Damage Items Table -->
+    <table mat-table [dataSource]="items" class="mat-elevation-z8 full-width" *ngIf="showItems">
+      <ng-container matColumnDef="accessionNo">
+        <th mat-header-cell *matHeaderCellDef>Accession No</th>
+        <td mat-cell *matCellDef="let item">{{ item.accessionno?.accessionNo }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="typ">
+        <th mat-header-cell *matHeaderCellDef>Type</th>
+        <td mat-cell *matCellDef="let item">{{ item.accessionno?.typ }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="issuable">
+        <th mat-header-cell *matHeaderCellDef>Issuable</th>
+        <td mat-cell *matCellDef="let item">{{ item.issuable }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let item">{{ item.accessionno?.title }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="itemColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: itemColumns;"></tr>
+    </table>
+  </mat-card>
+</div>
