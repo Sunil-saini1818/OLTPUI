@@ -1,0 +1,8 @@
+<mat-card class="countdown-card">
+  <mat-card-title>Countdown Timer</mat-card-title>
+  <mat-card-content>
+    <div class="timer-display">
+      {{minutes}} : {{seconds < 10 ? '0' + seconds : seconds}}
+    </div>
+  </mat-card-content>
+</mat-card>

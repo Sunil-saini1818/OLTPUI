@@ -1,0 +1,17 @@
+.countdown-card {
+  max-width: 300px;
+  margin: 50px auto;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.timer-display {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #3f51b5; /* Angular Material Indigo */
+  font-family: 'Roboto', sans-serif;
+  margin-top: 10px;
+}

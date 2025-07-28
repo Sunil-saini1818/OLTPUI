@@ -1,0 +1,53 @@
+/* available-survey.component.css */
+:host {
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+  height: 100vh;           /* full viewport height */
+  background: #f5f5f5;     /* optional light background */
+}
+
+.survey-container {
+  width: 600px;            /* fixed width or use max-width */
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  text-align: center;      /* center the h2 and table content */
+}
+
+.clickable {
+  cursor: pointer;
+  color: #3f51b5;
+}
+
+.clickable:hover {
+  background-color: #e8eaf6;
+}
+h2 {
+  display: block; /* make h2 a block element */
+  margin: 30px auto 0 auto; /* top 30px, horizontal auto for center */
+  text-align: center;
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #3f51b5;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding-bottom: 10px;
+  position: relative;
+}
+
+/* Underline effect */
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #ff4081;
+  margin: 8px auto 0; /* auto margin left and right for center */
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(255, 64, 129, 0.5);
+}
+

@@ -1,0 +1,25 @@
+<div class="container">
+  <h2>Survey Approval</h2>
+  <p>List of Surveys to be approved:</p>
+
+  <table *ngIf="surveys.length > 0; else noSurveys">
+    <thead>
+      <tr>
+        <th>Survey Name</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let survey of surveys; let i = index">
+        <td>{{ survey.surveyName }}</td>
+        <td>
+          <button (click)="approveSurvey(survey.surveyId)">Approve</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noSurveys>
+    <p>No surveys pending approval.</p>
+  </ng-template>
+</div>

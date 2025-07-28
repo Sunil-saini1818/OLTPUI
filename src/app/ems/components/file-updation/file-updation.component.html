@@ -1,0 +1,36 @@
+<h2>Upload New File</h2>
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="file-update-form">
+
+  <!-- Survey Dropdown -->
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Select Survey</mat-label>
+    <mat-select formControlName="survey" required>
+      <mat-option *ngFor="let survey of surveys" [value]="survey">
+        {{ survey.surveyId }} - {{ survey.surveyName }}
+      </mat-option>
+    </mat-select>
+    <mat-error *ngIf="form.get('survey')?.hasError('required')">
+      Survey is required
+    </mat-error>
+  </mat-form-field>
+
+  <!-- Show Component ID if survey selected -->
+  <div *ngIf="form.value.survey" class="component-display">
+    <p><strong>Component ID:</strong> {{ form.value.survey?.componentId?.componentId }}</p>
+  </div>
+
+  <!-- File Upload -->
+  <div class="file-input-wrapper">
+    <input type="file" (change)="onFileSelected($event)" required id="fileInput" />
+    <label for="fileInput" class="file-label">Choose File</label>
+  </div>
+  <mat-error *ngIf="form.get('file')?.hasError('required')">
+    File is required
+  </mat-error>
+
+  <!-- Submit Button -->
+  <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid" class="submit-btn">
+    Submit
+  </button>
+
+</form>

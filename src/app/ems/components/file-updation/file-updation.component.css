@@ -1,0 +1,96 @@
+  .file-update-form {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* Make mat-form-field full width */
+  .full-width {
+    width: 100%;
+  }
+
+  /* Component ID display styling */
+  .component-display p {
+    font-size: 1rem;
+    color: #333;
+    margin: 0;
+  }
+
+  /* File input styling */
+  .file-input-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  /* Hide native file input */
+  input[type="file"] {
+    width: 100%;
+    height: 2.5rem;
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    cursor: pointer;
+  }
+
+  /* Custom label for file input */
+  .file-label {
+    display: inline-block;
+    width: 100%;
+    height: 2.5rem;
+    line-height: 2.5rem;
+    background-color: #3f51b5;
+    color: white;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease;
+  }
+
+  .file-label:hover {
+    background-color: #303f9f;
+  }
+
+  /* Submit button full width */
+  .submit-btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1.1rem;
+  }
+h2 {
+  display: block; /* make h2 a block element */
+  margin: 30px auto 0 auto; /* top 30px, horizontal auto for center */
+  text-align: center;
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #3f51b5;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding-bottom: 10px;
+  position: relative;
+}
+
+/* Underline effect */
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #ff4081;
+  margin: 8px auto 0; /* auto margin left and right for center */
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(255, 64, 129, 0.5);
+}
+
