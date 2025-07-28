@@ -1,1 +1,90 @@
-<p>ems works!</p>
+<!-- <app-visitor-registeration></app-visitor-registeration> -->
+
+<!-- <app-add-component></app-add-component> -->
+
+<!-- <app-given-survey></app-given-survey> -->
+
+ <!-- <router-outlet></router-outlet> -->
+
+ <!-- <app-available-surveys></app-available-surveys> -->
+
+ <!-- <app-create-notice></app-create-notice> -->
+
+ <!-- <app-failed-transaction></app-failed-transaction> -->
+
+ <!-- <app-file-updation></app-file-updation> -->
+
+  <!-- <app-approved-paper></app-approved-paper> -->
+
+  <!-- <app-count-down></app-count-down> -->
+
+   <!-- <app-notification></app-notification> -->
+
+    <!-- <app-lauch-survey></app-lauch-survey> -->
+
+     <!-- <app-accept-survey></app-accept-survey> -->
+
+     <!-- <app-survey-panel></app-survey-panel> -->
+
+        <div class="app-container">
+      <mat-sidenav-container class="sidenav-container">
+      
+        <mat-sidenav #sidenav mode="side" opened class="sidenav">
+          <mat-toolbar color="primary" class="toolbar-title">
+            <span>OST</span>
+          </mat-toolbar>
+
+          <mat-nav-list>
+       
+            <mat-accordion multi="false">
+              <mat-expansion-panel [expanded]="isSurveyPanelOpen" (opened)="isSurveyPanelOpen = true" (closed)="isSurveyPanelOpen = false">
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    Survey
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+
+                <nav>
+                      <a mat-button color="primary" class="nav-button"
+                       [routerLink]="['add-component']" routerLinkActive="active">
+                         Add Component
+                       </a>
+                  <a mat-button color="primary" class="nav-button"
+                     [routerLink]="['/ems/add-approved-paper']" routerLinkActive="active">
+                    Approve Survey
+                  </a>
+                  <a mat-button color="primary" class="nav-button"
+                     [routerLink]="['/ems/app-lauch-survey']" routerLinkActive="active">
+                    Launch Survey
+                  </a>
+                  <a mat-button color="primary" class="nav-button"
+                     [routerLink]="['/ems/accept-survey']" routerLinkActive="active">
+                    Accept Survey
+                  </a>
+                  <a mat-button color="primary" class="nav-button"
+                     [routerLink]="['/ems/given-survey']" routerLinkActive="active">
+                    Given Survey
+                  </a>
+                  <a mat-button color="primary" class="nav-button"
+                     [routerLink]="['/ems/create-notice']" routerLinkActive="active">
+                    Create Notice
+                  </a>
+                     <a mat-button color="primary" class="nav-button"
+                     [routerLink]="['/ems/notification']" routerLinkActive="active">
+                    Notification
+                  </a>
+                     <a mat-button color="primary" class="nav-button"
+                     [routerLink]="['/ems/file-updation']" routerLinkActive="active">
+                    File Updation
+                  </a>
+                </nav>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </mat-nav-list>
+        </mat-sidenav>
+
+     <mat-sidenav-content class="content-area">
+  <div class="content-wrapper">
+    <router-outlet></router-outlet>
+  </div>
+</mat-sidenav-content>

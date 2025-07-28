@@ -1,0 +1,116 @@
+/* .survey-container {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.question-text {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.answer-field {
+  width: 100%;
+}
+
+.button-row {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.success-msg {
+  color: green;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.start-container {
+  text-align: center;
+  margin-top: 100px;
+}
+.answer-field {
+  width: 100%;
+  margin-top: 10px;
+}
+.success-msg {
+  color: green;
+} */
+ 
+
+/* Container for start screen */
+.start-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: #fafafa;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.start-container h2 {
+  font-weight: 600;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+/* General form fields only for start screen */
+.start-container mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.start-container .dropdown-field {
+  margin-top: 8px;
+}
+
+/* Button container for start screen */
+.start-container button {
+  margin-top: 20px;
+}
+
+/* Error message style */
+mat-error {
+  color: #d32f2f;
+  font-size: 0.9rem;
+  margin-top: 6px;
+  display: block;
+  text-align: left;
+}
+
+/* Success message */
+.success-msg {
+  color: #2e7d32;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 16px;
+  text-align: center;
+}
+
+/* Loading spinner center */
+mat-spinner {
+  display: block;
+  margin: 60px auto;
+}
+
+/* Responsive adjustments for start screen */
+@media (max-width: 600px) {
+  .start-container {
+    margin: 20px 10px;
+    padding: 16px;
+  }
+}
+
+/* 
+  IMPORTANT:
+  NO CSS rules targeting survey question page
+  i.e., no styles for form, mat-list-item, question-text, answer-field here
+  So survey question inputs will use Angular Material defaults and appear properly
+*/
+
+

@@ -1,0 +1,41 @@
+<h2>Survey Review</h2>
+<table mat-table [dataSource]="dataSource" class="mat-table" matSort>
+
+  <ng-container matColumnDef="qid">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header> Qid </th>
+    <td mat-cell *matCellDef="let element"> {{element.qid}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="question">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header> Question </th>
+    <td mat-cell *matCellDef="let element"> {{element.question}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="option1">
+    <th mat-header-cell *matHeaderCellDef> Option 1 </th>
+    <td mat-cell *matCellDef="let element"> {{element.option1}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="option2">
+    <th mat-header-cell *matHeaderCellDef> Option 2 </th>
+    <td mat-cell *matCellDef="let element"> {{element.option2}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="option3">
+    <th mat-header-cell *matHeaderCellDef> Option 3 </th>
+    <td mat-cell *matCellDef="let element"> {{element.option3}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="option4">
+    <th mat-header-cell *matHeaderCellDef> Option 4 </th>
+    <td mat-cell *matCellDef="let element"> {{element.option4}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="option5">
+    <th mat-header-cell *matHeaderCellDef> Option 5 </th>
+    <td mat-cell *matCellDef="let element"> {{element.option5}} </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>

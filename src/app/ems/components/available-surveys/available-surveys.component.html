@@ -1,0 +1,18 @@
+<!-- available-survey.component.html -->
+<div class="survey-container">
+  <h2>Available Survey</h2>
+
+  <mat-table [dataSource]="surveys" class="mat-elevation-z8">
+
+    <!-- Survey Name Column -->
+    <ng-container matColumnDef="surveyName">
+      <mat-header-cell *matHeaderCellDef> Survey Name </mat-header-cell>
+      <mat-cell *matCellDef="let survey" (click)="onRowClick(survey)" class="clickable">
+        {{ survey.surveyName }}
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
+</div>

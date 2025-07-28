@@ -1,0 +1,75 @@
+<mat-card>
+  <mat-card-title>
+   <h2> Add Notice </h2>
+  </mat-card-title>
+
+  <form [formGroup]="noticeForm" (ngSubmit)="submitNotice()">
+
+    <!-- ID Input Field -->
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>ID</mat-label>
+      <input matInput formControlName="id" placeholder="Enter ID (optional)" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Title</mat-label>
+      <input matInput formControlName="title" maxlength="100" />
+      <mat-error *ngIf="noticeForm.get('title')?.hasError('required')">
+        Please enter title
+      </mat-error>
+    </mat-form-field>
+
+    <!-- College Select Field -->
+    <label for="collegeId">College ID:</label>
+    <input id="collegeId" formControlName="collegeId" placeholder="Enter College ID" />
+    <div *ngIf="collegeDetails">
+      <p>College ID: {{ collegeDetails.collegeId }}</p>
+      <!-- display other college info here -->
+    </div>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Component</mat-label>
+      <mat-select formControlName="componentId" required>
+        <mat-option *ngFor="let c of components" [value]="c.componentId">
+          {{ c.componentName }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="noticeForm.get('componentId')?.hasError('required')">
+        Please select component
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Department</mat-label>
+      <mat-select formControlName="departmentId" required>
+        <mat-option *ngFor="let d of departments" [value]="d.deptId">
+          {{ d.deptName }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="noticeForm.get('departmentId')?.hasError('required')">
+        Please select department
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Message</mat-label>
+      <textarea matInput formControlName="message" rows="6"></textarea>
+      <mat-error *ngIf="noticeForm.get('message')?.hasError('required')">
+        Please enter message
+      </mat-error>
+    </mat-form-field>
+
+    <mat-radio-group formControlName="typeOfAccess" class="margin-top">
+      <mat-radio-button value="Applicants">Applicants</mat-radio-button>
+      <mat-radio-button value="Employee">Employee</mat-radio-button>
+      <mat-radio-button value="Public">Both</mat-radio-button>
+    </mat-radio-group>
+    <mat-error *ngIf="noticeForm.get('typeOfAccess')?.hasError('required')">
+      Please select access type
+    </mat-error>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="noticeForm.invalid">
+      Submit
+    </button>
+  </form>
+</mat-card>

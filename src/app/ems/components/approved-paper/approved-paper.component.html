@@ -1,0 +1,62 @@
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="width: 100%;">
+
+  <!-- Survey ID Column -->
+  <ng-container matColumnDef="surveyId">
+    <th mat-header-cell *matHeaderCellDef> Survey ID </th>
+    <td mat-cell *matCellDef="let element"> {{ element.surveyId }} </td>
+  </ng-container>
+
+  <!-- Conductor ID Column -->
+  <ng-container matColumnDef="conductorId">
+    <th mat-header-cell *matHeaderCellDef> Conductor ID </th>
+    <td mat-cell *matCellDef="let element"> {{ element.conductorId }} </td>
+  </ng-container>
+
+  <!-- Date Of Creation Column -->
+  <ng-container matColumnDef="dateOfCreation">
+    <th mat-header-cell *matHeaderCellDef> Date Of Creation </th>
+    <td mat-cell *matCellDef="let element"> {{ element.dateOfCreation | date:'mediumDate' }} </td>
+  </ng-container>
+
+  <!-- Date Of Approval Column -->
+  <ng-container matColumnDef="dateOfApproval">
+    <th mat-header-cell *matHeaderCellDef> Date Of Approval </th>
+    <td mat-cell *matCellDef="let element"> {{ element.dateOfApproval | date:'mediumDate' }} </td>
+  </ng-container>
+
+  <!-- File Name Column -->
+  <ng-container matColumnDef="fileName">
+    <th mat-header-cell *matHeaderCellDef> File Name </th>
+    <td mat-cell *matCellDef="let element"> {{ element.fileName }} </td>
+  </ng-container>
+
+  <!-- Survey Name Column -->
+  <ng-container matColumnDef="surveyName">
+    <th mat-header-cell *matHeaderCellDef> Survey Name </th>
+    <td mat-cell *matCellDef="let element"> {{ element.surveyName }} </td>
+  </ng-container>
+
+  <!-- Status Column -->
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef> Status </th>
+    <td mat-cell *matCellDef="let element"> {{ element.status }} </td>
+  </ng-container>
+
+  <!-- Component Name Column (nested object) -->
+  <ng-container matColumnDef="componentName">
+    <th mat-header-cell *matHeaderCellDef> Component Name </th>
+    <td mat-cell *matCellDef="let element"> {{ element.componentId?.componentName }} </td>
+  </ng-container>
+
+  <!-- Assign ID Column (nested object) -->
+  <ng-container matColumnDef="assignid">
+    <th mat-header-cell *matHeaderCellDef> Assign ID </th>
+    <td mat-cell *matCellDef="let element"> {{ element.assignid?.assignId }} </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+</table>
+
+

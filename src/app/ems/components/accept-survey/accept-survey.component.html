@@ -1,0 +1,247 @@
+<!-- <div class="survey-container" *ngIf="!loading; else loadingTpl">
+
+  <h2>Survey Questions</h2>
+  <form [formGroup]="surveyForm" (ngSubmit)="onSubmit()">
+
+
+    <mat-list formArrayName="answers">
+      <mat-list-item *ngFor="let question of surveyQuestions; let i = index">
+
+        <div class="question-text">{{ i + 1 }}. {{ question.question }}</div>
+
+        <mat-form-field appearance="fill" class="answer-field">
+        
+          <input matInput placeholder="Your answer" [formControlName]="i" required />
+          <mat-error *ngIf="answers.at(i).hasError('required')">Answer is required</mat-error>
+        </mat-form-field>
+
+      </mat-list-item>
+    </mat-list>
+
+    <div class="button-row">
+      <button mat-raised-button color="primary" type="submit" [disabled]="surveyForm.invalid">Submit Survey</button>
+    </div>
+
+  </form>
+
+  <mat-error *ngIf="error">{{ error }}</mat-error>
+  <mat-hint *ngIf="successMessage" class="success-msg">{{ successMessage }}</mat-hint>
+
+</div>
+
+<ng-template #loadingTpl>
+  <mat-spinner></mat-spinner>
+</ng-template> -->
+
+
+<!-- <div *ngIf="!loading; else loadingTpl">
+
+
+  <div *ngIf="showStartScreen; else surveyFormTpl" class="start-container">
+    <h2>Ok, I am ready to give the Survey</h2>
+    <br />
+    <button mat-raised-button color="primary" (click)="onAcceptAndStart()">Accept and Start</button>
+    <mat-error *ngIf="error">{{ error }}</mat-error>
+  </div>
+
+</div>
+
+
+<ng-template #surveyFormTpl>
+  <h2>Survey Questions</h2>
+  <form [formGroup]="surveyForm" (ngSubmit)="onSubmit()">
+    <mat-list formArrayName="answers">
+      <mat-list-item *ngFor="let question of surveyQuestions; let i = index">
+        <div class="question-text">{{ i + 1 }}. {{ question.question }}</div>
+        <mat-form-field appearance="fill" class="answer-field">
+          <input matInput placeholder="Your answer" [formControlName]="i" required />
+          <mat-error *ngIf="answers.at(i).hasError('required')">Answer is required</mat-error>
+        </mat-form-field>
+      </mat-list-item>
+    </mat-list>
+    <div class="button-row">
+      <button mat-raised-button color="primary" type="submit" [disabled]="surveyForm.invalid">Submit Survey</button>
+    </div>
+    <mat-error *ngIf="error">{{ error }}</mat-error>
+    <mat-hint *ngIf="successMessage" class="success-msg">{{ successMessage }}</mat-hint>
+  </form>
+</ng-template>
+
+<ng-template #loadingTpl>
+  <mat-spinner></mat-spinner>
+</ng-template> -->
+
+<!-- <div *ngIf="!loading; else loadingTpl">
+
+  <div *ngIf="showStartScreen; else surveyFormTpl" class="start-container">
+    <h2>Select User and Survey to Start</h2>
+
+    <mat-form-field appearance="fill" class="dropdown-field">
+      <mat-label>User</mat-label>
+      <mat-select [(value)]="selectedUserId">
+        <mat-option *ngFor="let user of users" [value]="user">{{ user }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="dropdown-field">
+      <mat-label>Survey Paper</mat-label>
+      <mat-select [(value)]="selectedPaperId">
+        <mat-option *ngFor="let paper of surveyPapers" [value]="paper.surveypaperId">
+          {{ paper.surveyName }} (ID: {{ paper.surveypaperId }})
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="onAcceptAndStart()" [disabled]="!selectedUserId || !selectedPaperId">
+      Accept and Start
+    </button>
+
+    <mat-error *ngIf="error">{{ error }}</mat-error>
+  </div>
+
+</div>
+
+<ng-template #surveyFormTpl>
+  <h2>Survey Questions</h2>
+  <form [formGroup]="surveyForm" (ngSubmit)="onSubmit()">
+    <mat-list formArrayName="answers">
+      <mat-list-item *ngFor="let question of surveyQuestions; let i = index">
+        <div class="question-text">{{ i + 1 }}. {{ question.question }}</div>
+        <mat-form-field appearance="fill" class="answer-field">
+          <input matInput placeholder="Your answer" [formControlName]="i" required />
+          <mat-error *ngIf="answers.at(i).hasError('required')">Answer is required</mat-error>
+        </mat-form-field>
+      </mat-list-item>
+    </mat-list>
+    <div class="button-row">
+      <button mat-raised-button color="primary" type="submit" [disabled]="surveyForm.invalid">Submit Survey</button>
+    </div>
+    <mat-error *ngIf="error">{{ error }}</mat-error>
+    <mat-hint *ngIf="successMessage" class="success-msg">{{ successMessage }}</mat-hint>
+  </form>
+</ng-template>
+
+<ng-template #loadingTpl>
+  <mat-spinner></mat-spinner>
+</ng-template> -->
+
+<!-- <div *ngIf="!loading; else loadingTpl">
+
+
+  <div *ngIf="showStartScreen; else surveyFormTpl" class="start-container">
+    <h2>Ok, I am ready to give the Survey</h2>
+    <br />
+
+    <mat-form-field appearance="fill">
+      <mat-label>Enter your Login ID</mat-label>
+      <input matInput [(ngModel)]="loginId" placeholder="Login ID" />
+    </mat-form-field>
+
+ <mat-form-field appearance="fill">
+  <mat-label>Enter your Result ID (leave empty if new survey)</mat-label>
+
+   <input matInput type="number" [(ngModel)]="resultid" placeholder="Result ID" />
+
+</mat-form-field>
+
+      <mat-form-field appearance="fill" class="dropdown-field">
+      <mat-label>Survey Paper</mat-label>
+      <mat-select [(value)]="selectedPaperId">
+        <mat-option *ngFor="let paper of surveyPapers" [value]="paper.surveypaperId">
+          {{ paper.surveyName }} (ID: {{ paper.surveypaperId }})
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="onAcceptAndStart()">Accept and Start</button>
+
+    <mat-error *ngIf="error">{{ error }}</mat-error>
+  </div>
+
+</div>
+
+<ng-template #surveyFormTpl>
+  <h2>Survey Questions</h2>
+  <form [formGroup]="surveyForm" (ngSubmit)="onSubmit()">
+    <mat-list formArrayName="answers">
+      <mat-list-item *ngFor="let question of surveyQuestions; let i = index">
+        <div class="question-text">{{ i + 1 }}. {{ question.question }}</div>
+        <mat-form-field appearance="fill" class="answer-field">
+          <input matInput placeholder="Your answer" [formControlName]="i" required />
+          <mat-error *ngIf="answers.at(i).hasError('required')">Answer is required</mat-error>
+        </mat-form-field>
+      </mat-list-item>
+    </mat-list>
+    <div class="button-row">
+      <button mat-raised-button color="primary" type="submit" [disabled]="surveyForm.invalid">Submit Survey</button>
+    </div>
+    <mat-error *ngIf="error">{{ error }}</mat-error>
+    <mat-hint *ngIf="successMessage" class="success-msg">{{ successMessage }}</mat-hint>
+  </form>
+</ng-template>
+
+<ng-template #loadingTpl>
+  <mat-spinner></mat-spinner>
+</ng-template> -->
+
+
+<div *ngIf="!loading; else loadingTpl">
+
+  <!-- Login Input and Accept button -->
+  <div *ngIf="showStartScreen; else surveyFormTpl" class="start-container" role="form" aria-labelledby="startSurveyTitle">
+    <h2 id="startSurveyTitle">Ok, I am ready to give the Survey</h2>
+    <br />
+
+    <mat-form-field appearance="fill">
+      <mat-label>Enter your Login ID</mat-label>
+      <input matInput [(ngModel)]="loginId" placeholder="Login ID" aria-required="true" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Enter your Result ID (leave empty if new survey)</mat-label>
+      <input matInput type="number" [(ngModel)]="resultid" placeholder="Result ID" aria-required="false" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="dropdown-field">
+      <mat-label>Survey Paper</mat-label>
+      <mat-select [(value)]="selectedPaperId" aria-required="true">
+        <mat-option *ngFor="let paper of surveyPapers" [value]="paper.surveypaperId">
+          {{ paper.surveyName }} (ID: {{ paper.surveypaperId }})
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="onAcceptAndStart()">Accept and Start</button>
+
+    <mat-error *ngIf="error" role="alert">{{ error }}</mat-error>
+  </div>
+
+</div>
+
+<!-- Survey form shown after Accept button -->
+<ng-template #surveyFormTpl>
+  <h2 id="surveyQuestionsTitle">Survey Questions</h2>
+  <form [formGroup]="surveyForm" (ngSubmit)="onSubmit()" aria-labelledby="surveyQuestionsTitle" novalidate>
+    <mat-list formArrayName="answers">
+      <mat-list-item *ngFor="let question of surveyQuestions; let i = index" [attr.aria-label]="'Question ' + (i + 1)">
+      <div *ngIf="showQuestions">{{ i + 1 }}. {{ question.question }}</div>
+    <div *ngIf="showAnswers">
+  <mat-form-field>
+    <input matInput [formControlName]="i" placeholder="Answer here" required />
+  </mat-form-field>
+</div>
+      </mat-list-item>
+    </mat-list>
+
+    <div class="button-row">
+      <button mat-raised-button color="primary" type="submit" [disabled]="surveyForm.invalid">Submit Survey</button>
+    </div>
+
+    <mat-error *ngIf="error" role="alert">{{ error }}</mat-error>
+    <mat-hint *ngIf="successMessage" class="success-msg">{{ successMessage }}</mat-hint>
+  </form>
+</ng-template>
+
+<ng-template #loadingTpl>
+  <mat-spinner aria-label="Loading spinner"></mat-spinner>
+</ng-template>
