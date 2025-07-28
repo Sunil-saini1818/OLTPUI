@@ -1,0 +1,44 @@
+<mat-card>
+  <mat-card-title>🏕️ ORGANIZE EVENT</mat-card-title>
+  <mat-card-content>
+    <form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+
+      <!-- Hostel Dropdown -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Hostel</mat-label>
+        <mat-select formControlName="hostelId" required>
+          <mat-option *ngFor="let hostel of hostels" [value]="hostel.hostelId">
+            {{ hostel.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Event Name -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Event Name</mat-label>
+        <input matInput formControlName="eventName" required />
+      </mat-form-field>
+
+      <!-- Event Type -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Event Type</mat-label>
+        <input matInput formControlName="eventType" required />
+      </mat-form-field>
+
+      <!-- Starting Date -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Starting Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="startingDate" required />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <!-- Submit Button -->
+      <div class="button-group">
+        <button mat-raised-button color="primary" type="submit" [disabled]="eventForm.invalid">
+          ➕ Add Event
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

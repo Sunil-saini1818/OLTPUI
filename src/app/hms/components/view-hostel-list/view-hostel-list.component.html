@@ -1,0 +1,40 @@
+<div class="hostel-list-container">
+  <h2>🏨 HOSTEL MASTER LIST</h2>
+
+  <table class="hostel-table mat-elevation-z8" *ngIf="hostelMasterList.length > 0">
+    <thead>
+      <tr>
+        <th>Hostel ID</th>
+        <th>College ID</th>
+        <th>Hostel Name</th>
+        <th>Address</th>
+        <th>Floors</th>
+        <th>Total Rooms</th>
+        <th>Room Types</th>
+        <th>Hostel Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let hostel of hostelMasterList"
+        (click)="onRowClick(hostel)"
+        class="clickable-row"
+      >
+        <td>{{ hostel.hostelId }}</td>
+        <td>{{ hostel.collegeId?.collegeId }}</td>
+        <td>{{ hostel.name }}</td>
+        <td>{{ hostel.address }}</td>
+        <td>{{ hostel.floors }}</td>
+        <td>{{ hostel.totalRooms }}</td>
+        <td>{{ hostel.roomTypes }}</td>
+        <td>{{ hostel.hostelType }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="hostelMasterList.length === 0">No hostels found.</p>
+</div>
+
+<div>
+  <router-outlet></router-outlet>
+</div>

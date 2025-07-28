@@ -1,0 +1,9 @@
+.leave-status-container {
+  padding: 20px;
+}
+
+.button-group {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}

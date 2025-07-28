@@ -1,0 +1,82 @@
+<div class="layout-container">
+  <div class="sidebar">
+    <mat-toolbar color="primary">🏢 Hostel Admin</mat-toolbar>
+
+    <mat-accordion class="nav-container" [multi]="false">
+
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Manage Hostel</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="button-group">
+          <button mat-button color="accent" (click)="navigateTo('new-hostel')">Request New Hostel</button>
+          <button mat-button color="accent" (click)="navigateTo('hostel-list')">View Hostel Details</button>
+        </div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Create Floor</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="button-group">
+          <button mat-button color="accent" (click)="navigateTo('create-floor')">Create Floors Info</button>
+        </div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Room Allotment</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="button-group">
+          <button mat-button color="accent" (click)="navigateTo('room-requests')">View Requests</button>
+        </div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Visitor Section</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="button-group">
+          <button mat-button color="accent" (click)="navigateTo('visitor-entry')">Visitor Entry</button>
+          <button mat-button color="accent" (click)="navigateTo('visitor-exit')">Visitor Exit</button>
+          <button mat-button color="accent" (click)="navigateTo('visitor-list')">View Visitor List</button>
+        </div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Events</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="button-group">
+          <button mat-button color="accent" (click)="navigateTo('organize-event')">Organize Event</button>
+          <button mat-button color="accent" (click)="navigateTo('event-list')">View Event List</button>
+          <button mat-button color="accent" (click)="navigateTo('winner-list')">View Winner List</button>
+        </div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Leave Action</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="button-group">
+          <button mat-button color="accent" (click)="navigateTo('leave-approval')">Approve/Deny Leave</button>
+        </div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Room Shift Action</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="button-group">
+          <button mat-button color="accent" (click)="navigateTo('room-shift-approval')">Approve/Deny RoomShift Form</button>
+        </div>
+      </mat-expansion-panel>
+
+    </mat-accordion>
+  </div>
+
+  <div class="content-area">
+    <router-outlet></router-outlet>
+  </div>
+</div>

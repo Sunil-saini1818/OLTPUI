@@ -1,0 +1,77 @@
+<div class="event-list-container">
+  <h2>📅 Hostel Event List</h2>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 full-width-table" *ngIf="dataSource.length">
+
+    <!-- Hostel ID -->
+    <ng-container matColumnDef="hostelId">
+      <th mat-header-cell *matHeaderCellDef>Hostel ID</th>
+      <td mat-cell *matCellDef="let element"> {{ element.hostelId?.hostelId }} </td>
+    </ng-container>
+
+    <!-- Event ID -->
+    <ng-container matColumnDef="eventId">
+      <th mat-header-cell *matHeaderCellDef>Event ID</th>
+      <td mat-cell *matCellDef="let element"> {{ element.eventId }} </td>
+    </ng-container>
+
+    <!-- Event Name -->
+    <ng-container matColumnDef="eventName">
+      <th mat-header-cell *matHeaderCellDef>Event Name</th>
+      <td mat-cell *matCellDef="let element"> {{ element.eventName }} </td>
+    </ng-container>
+
+    <!-- Event Type -->
+    <ng-container matColumnDef="eventType">
+      <th mat-header-cell *matHeaderCellDef>Type</th>
+      <td mat-cell *matCellDef="let element"> {{ element.eventType }} </td>
+    </ng-container>
+
+    <!-- Start Date -->
+    <ng-container matColumnDef="startingDate">
+      <th mat-header-cell *matHeaderCellDef>Start Date</th>
+      <td mat-cell *matCellDef="let element"> {{ element.startingDate | date: 'dd-MM-yyyy' }} </td>
+    </ng-container>
+
+    <!-- End Date -->
+    <ng-container matColumnDef="endDate">
+      <th mat-header-cell *matHeaderCellDef>End Date</th>
+      <td mat-cell *matCellDef="let element"> {{ element.endDate | date: 'dd-MM-yyyy' }} </td>
+    </ng-container>
+
+    <!-- Winner -->
+    <ng-container matColumnDef="winnerName">
+      <th mat-header-cell *matHeaderCellDef>Winner</th>
+      <td mat-cell *matCellDef="let element"> {{ element.winnerName }} </td>
+    </ng-container>
+
+    <!-- College Name -->
+    <ng-container matColumnDef="collegeName">
+      <th mat-header-cell *matHeaderCellDef>College</th>
+      <td mat-cell *matCellDef="let element"> {{ element.collegeName }} </td>
+    </ng-container>
+
+    <!-- Prize -->
+    <ng-container matColumnDef="prize">
+      <th mat-header-cell *matHeaderCellDef>Prize</th>
+      <td mat-cell *matCellDef="let element"> {{ element.prize }} </td>
+    </ng-container>
+
+    <!-- Status -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let element"> {{ element.status }} </td>
+    </ng-container>
+
+    <!-- Header and Row -->
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      (click)="onRowClick(row)"
+      class="clickable-row"
+    ></tr>
+  </table>
+
+  <p *ngIf="!dataSource.length" class="no-events">No events found.</p>
+</div>

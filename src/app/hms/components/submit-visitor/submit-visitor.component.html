@@ -1,0 +1,72 @@
+<mat-card class="visitor-form-card">
+  <mat-card-title>Submit Visitor</mat-card-title>
+  <mat-card-content>
+    <form [formGroup]="visitorForm" (ngSubmit)="onSubmit()" class="visitor-form">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Hostel</mat-label>
+        <mat-select formControlName="hostelId">
+          <mat-option *ngFor="let hostel of hostelOptions" [value]="hostel.hostelId">
+            {{ hostel.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Visitor Type</mat-label>
+        <mat-select formControlName="visitorType">
+          <mat-option value="">Select Visitor Type</mat-option>
+          <mat-option value="Parent/Gaurdian">Parent/Guardian</mat-option>
+          <mat-option value="Student">Student</mat-option>
+          <mat-option value="Staff/Faculty">Staff/Faculty</mat-option>
+          <mat-option value="OTHER">OTHER</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <ng-container *ngFor="let field of [
+        {label: 'First Name', name: 'firstName', type: 'text'},
+        {label: 'Last Name', name: 'lastName', type: 'text'},
+        {label: 'ID', name: 'id', type: 'text'},
+        {label: 'ID Type', name: 'idType', type: 'text'},
+        {label: 'Email', name: 'emailid', type: 'email'},
+        {label: 'Address', name: 'address', type: 'text'},
+        {label: 'Contact No', name: 'contactNo', type: 'text'},
+        {label: 'Purpose', name: 'purpose', type: 'text'},
+        {label: 'Room Status', name: 'roomStatus', type: 'text'}
+      ]">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ field.label }}</mat-label>
+          <input matInput [type]="field.type" [formControlName]="field.name" />
+        </mat-form-field>
+      </ng-container>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Sex</mat-label>
+        <mat-select formControlName="sex">
+          <mat-option value="Male">Male</mat-option>
+          <mat-option value="Female">Female</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Room Required</mat-label>
+        <mat-select formControlName="roomRequired">
+          <mat-option value="Yes">Yes</mat-option>
+          <mat-option value="No">No</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="submit-section">
+        <button mat-raised-button color="primary" type="submit" [disabled]="visitorForm.invalid">
+          Submit
+        </button>
+        <button mat-stroked-button type="reset" (click)="visitorForm.reset()">Reset</button>
+      </div>
+
+      <div *ngIf="successMessage" class="message">
+        {{ successMessage }}
+      </div>
+
+    </form>
+  </mat-card-content>
+</mat-card>

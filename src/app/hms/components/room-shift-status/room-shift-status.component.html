@@ -1,0 +1,58 @@
+<div class="room-shift-status-container">
+  <h2>🚪 Room Shift Status of Students</h2>
+
+  <table mat-table [dataSource]="roomShiftList" class="mat-elevation-z8" *ngIf="roomShiftList.length > 0">
+
+    <!-- Student ID -->
+    <ng-container matColumnDef="stuId">
+      <th mat-header-cell *matHeaderCellDef> Student ID </th>
+      <td mat-cell *matCellDef="let row"> {{ row.stuId }} </td>
+    </ng-container>
+
+    <!-- Hostel Registration ID -->
+    <ng-container matColumnDef="hostelRegId">
+      <th mat-header-cell *matHeaderCellDef> Reg ID </th>
+      <td mat-cell *matCellDef="let row"> {{ row.hostelRegId }} </td>
+    </ng-container>
+
+    <!-- Reason -->
+    <ng-container matColumnDef="reason">
+      <th mat-header-cell *matHeaderCellDef> Reason </th>
+      <td mat-cell *matCellDef="let row"> {{ row.reason }} </td>
+    </ng-container>
+
+    <!-- Status -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef> Status </th>
+      <td mat-cell *matCellDef="let row"> {{ row.status }} </td>
+    </ng-container>
+
+    <!-- Room No -->
+    <ng-container matColumnDef="roomNo">
+      <th mat-header-cell *matHeaderCellDef> Room No </th>
+      <td mat-cell *matCellDef="let row"> {{ row.roomNo }} </td>
+    </ng-container>
+
+    <!-- New Room -->
+    <ng-container matColumnDef="newRoom">
+      <th mat-header-cell *matHeaderCellDef> New Room </th>
+      <td mat-cell *matCellDef="let row"> {{ row.newRoom }} </td>
+    </ng-container>
+
+    <!-- Decision (Checkbox) -->
+    <ng-container matColumnDef="select">
+      <th mat-header-cell *matHeaderCellDef> Decision </th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox [(ngModel)]="row.selected" [name]="'select_' + row.shiftId"></mat-checkbox>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <div style="margin-top: 20px;">
+    <button mat-raised-button color="primary" (click)="onApprove()">✅ Accept</button>
+    <button mat-raised-button color="warn" (click)="onReject()">🚫 Reject</button>
+  </div>
+</div>
