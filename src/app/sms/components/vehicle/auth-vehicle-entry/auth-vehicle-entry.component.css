@@ -1,0 +1,40 @@
+.container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h3 {
+  text-align: center;
+  color: #1976d2;
+  margin-bottom: 1.5rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.entry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+button {
+  width: 100%;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.response-message {
+  text-align: center;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.mt-3 {
+  margin-top: 1.5rem;
+}

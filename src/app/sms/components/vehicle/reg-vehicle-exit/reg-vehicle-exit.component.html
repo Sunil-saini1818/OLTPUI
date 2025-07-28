@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  <h3>Vehicle Exit Form</h3>
+  <form [formGroup]="exitForm" (ngSubmit)="submitExit()">
+    <div class="form-group">
+      <label for="vehicleNo">Vehicle Registration Number</label>
+      <input
+        type="text"
+        id="vehicleNo"
+        formControlName="vehicleNo"
+        class="form-control"
+        placeholder="Enter Vehicle Number"
+      />
+<div *ngIf="exitForm.controls['vehicleNo'].invalid && exitForm.controls['vehicleNo'].touched" class="text-danger">
+  Vehicle number is required.
+</div>
+      
+    </div>
+    <button type="submit" class="btn btn-primary mt-2" [disabled]="exitForm.invalid">
+      Submit Exit
+    </button>
+  </form>
+
+  <div *ngIf="responseMessage" class="mt-3 alert alert-info">
+    {{ responseMessage }}
+  </div>
+</div>

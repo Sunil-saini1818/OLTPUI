@@ -20,6 +20,12 @@ import { ViewScheduleComponent } from './components/admin/view-schedule/view-sch
 import { _Schedule } from '@angular/cdk/table';
 import { AddScheduleComponent } from './components/admin/add-schedule/add-schedule.component';
 import { EditScheduleComponent } from './components/admin/edit-schedule/edit-schedule.component';
+import { RegVehicleEntryComponent } from './components/vehicle/reg-vehicle-entry/reg-vehicle-entry.component';
+import { VisitorVehicleEntryComponent } from './components/vehicle/visitor-vehicle-entry/visitor-vehicle-entry.component';
+import { VisitorVehicleExitComponent } from './components/vehicle/visitor-vehicle-exit/visitor-vehicle-exit.component';
+import { RegVehicleExitComponent } from './components/vehicle/reg-vehicle-exit/reg-vehicle-exit.component';
+import { AuthVehicleEntryComponent } from './components/vehicle/auth-vehicle-entry/auth-vehicle-entry.component';
+import { AuthVehicleExitComponent } from './components/vehicle/auth-vehicle-exit/auth-vehicle-exit.component';
 
 const routes: Routes = [
   {
@@ -29,16 +35,16 @@ const routes: Routes = [
       { path: 'visitor-entry', component: VisitorEntryComponent },
       { path: 'visitor-exit', component: VisitorExitComponent },
       { path: 'view-schedule', component: ViewScheduleComponent },
-      // { path: 'auth-vehicle-entry', component: AuthVehicleEntryComponent },
-      // { path: 'auth-vehicle-exit', component: AuthVehicleExitComponent },
+      { path: 'auth-vehicle-entry', component: AuthVehicleEntryComponent },
+      { path: 'auth-vehicle-exit', component: AuthVehicleExitComponent },
       { path: 'add-notice', component: AddNoticeComponent },
       { path: 'enter-auth', component: EnterAuthComponent },
       { path: 'exit-auth', component: ExitAuthComponent },
       {path:'add-notice', component:AddNoticeComponent},
-      //  { path: 'reg-vehicle-entry', component: RegVehicleEntryComponent },
-      //   { path: 'visitor-vehicle-entry', component: VisitorVehicleEntryComponent },
-      //   { path: 'visitor-vehicle-exit', component: VisitorVehicleExitComponent },
-      //    { path: 'reg-vehicle-exit', component: RegVehicleExitComponent },
+       { path: 'reg-vehicle-entry', component: RegVehicleEntryComponent },
+        { path: 'visitor-vehicle-entry', component: VisitorVehicleEntryComponent },
+        { path: 'visitor-vehicle-exit', component: VisitorVehicleExitComponent },
+         { path: 'reg-vehicle-exit', component: RegVehicleExitComponent },
          { path: 'timings', component: TimingsComponent },
          
          { path: 'add-schedule',component: AddScheduleComponent},

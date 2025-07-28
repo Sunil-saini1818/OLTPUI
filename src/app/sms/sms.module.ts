@@ -8,7 +8,6 @@ import { VisitorEntryComponent } from './components/visitor/visitor-entry/visito
 import { NgModule } from '@angular/core';
 
 import { FormsModule } from '@angular/forms'; 
-// import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatExpansionModule } from '@angular/material/expansion';
 
 import {  MatFormFieldModule } from '@angular/material/form-field';
@@ -37,7 +36,6 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 
 
 
-// import { AuthVehicleEntryComponent } from './components/vehicle/auth-vehicle-entry/auth-vehicle-entry.component';
 
 
 import { ExitAuthComponent } from './components/Auth/exit-auth/exit-auth.component';
@@ -46,14 +44,15 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { ViewScheduleComponent } from './components/admin/view-schedule/view-schedule.component';
 import { MatOptionModule } from '@angular/material/core';
 
-// import { RegVehicleExitComponent } from './components/vehicle/reg-vehicle-exit/reg-vehicle-exit.component';
-// import { AuthVehicleExitComponent } from './components/vehicle/auth-vehicle-exit/auth-vehicle-exit.component';
-// import { AuthVehicleRegComponent } from './components/vehicle/auth-vehicle-reg/auth-vehicle-reg.component';
-// import { VisitorVehicleExitComponent } from './components/vehicle/visitor-vehicle-exit/visitor-vehicle-exit.component';
-// import { VisitorVehicleEntryComponent } from './components/vehicle/visitor-vehicle-entry/visitor-vehicle-entry.component';
-// import { RegVehicleEntryComponent } from './components/vehicle/reg-vehicle-entry/reg-vehicle-entry.component';
 import { AddScheduleComponent } from './components/admin/add-schedule/add-schedule.component';
 import { EditScheduleComponent } from './components/admin/edit-schedule/edit-schedule.component';
+import { RegVehicleEntryComponent } from './components/vehicle/reg-vehicle-entry/reg-vehicle-entry.component';
+import { VisitorVehicleEntryComponent } from './components/vehicle/visitor-vehicle-entry/visitor-vehicle-entry.component';
+import { VisitorVehicleExitComponent } from './components/vehicle/visitor-vehicle-exit/visitor-vehicle-exit.component';
+import { RegVehicleExitComponent } from './components/vehicle/reg-vehicle-exit/reg-vehicle-exit.component';
+import { AuthVehicleRegComponent } from './components/vehicle/auth-vehicle-reg/auth-vehicle-reg.component';
+import { AuthVehicleEntryComponent } from './components/vehicle/auth-vehicle-entry/auth-vehicle-entry.component';
+import { AuthVehicleExitComponent } from './components/vehicle/auth-vehicle-exit/auth-vehicle-exit.component';
 
 
 
@@ -73,15 +72,15 @@ import { EditScheduleComponent } from './components/admin/edit-schedule/edit-sch
   EnterAuthComponent,
   ExitAuthComponent,
 ViewScheduleComponent,
-//  RegVehicleExitComponent,
-//  AuthVehicleExitComponent,
-//  AuthVehicleEntryComponent ,
-//  AuthVehicleRegComponent,
-//  VisitorVehicleExitComponent,
-//  VisitorVehicleEntryComponent,
-//  RegVehicleEntryComponent,
  AddScheduleComponent,
- EditScheduleComponent
+ EditScheduleComponent,
+ RegVehicleEntryComponent,
+   VisitorVehicleEntryComponent,
+   VisitorVehicleExitComponent,
+   RegVehicleExitComponent,
+     AuthVehicleRegComponent,
+     AuthVehicleEntryComponent,
+     AuthVehicleExitComponent,
  
    ],
   imports: [

@@ -1,0 +1,26 @@
+<mat-card class="form-card">
+  <mat-card-title>Visitor Vehicle Exit</mat-card-title>
+
+  <form [formGroup]="exitForm" (ngSubmit)="submitExitForm()">
+
+    <mat-form-field class="full-width" appearance="outline">
+      <mat-label>Visitor ID</mat-label>
+      <input matInput formControlName="visitorId" />
+      <mat-error *ngIf="exitForm.get('visitorId')?.hasError('required')">
+        Visitor ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width" appearance="outline">
+      <mat-label>Vehicle Number</mat-label>
+      <input matInput formControlName="vehicleNo" />
+      <mat-error *ngIf="exitForm.get('vehicleNo')?.hasError('required')">
+        Vehicle Number is required
+      </mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="exitForm.invalid">
+      Submit Exit
+    </button>
+  </form>
+</mat-card>
