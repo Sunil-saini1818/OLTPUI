@@ -1,0 +1,66 @@
+<div class="form-wrapper">
+  <form [formGroup]="editForm" (ngSubmit)="onSubmit()" class="edit-report-form">
+    <h2>Edit Report</h2>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Report ID</mat-label>
+      <input matInput formControlName="reportId">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Report Type</mat-label>
+      <input matInput formControlName="reportType">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Report Content</mat-label>
+      <textarea matInput rows="5" formControlName="reportData"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date</mat-label>
+      <input matInput formControlName="date" type="date">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Staff Report ID</mat-label>
+      <input matInput formControlName="staffReportId">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Student Report ID</mat-label>
+      <input matInput formControlName="studentReportId">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Visitor Report ID</mat-label>
+      <input matInput formControlName="visitorReportId">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Registered Vehicle Report ID</mat-label>
+      <input matInput formControlName="regVehicleReportId">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Visitor Vehicle Report ID</mat-label>
+      <input matInput formControlName="visitorVehicleReportId">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Admin Response</mat-label>
+      <textarea matInput rows="3" formControlName="adminResponse"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Auth Type</mat-label>
+      <input matInput formControlName="authType">
+    </mat-form-field>
+
+    <div class="button-container">
+      <button mat-raised-button color="primary" type="submit">
+        Update Report
+      </button>
+    </div>
+  </form>
+</div>
