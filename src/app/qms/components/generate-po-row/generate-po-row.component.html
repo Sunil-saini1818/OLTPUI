@@ -1,0 +1,48 @@
+<form [formGroup]="labelsForm" (ngSubmit)="onSubmit()">
+  <div formArrayName="labelsArray">
+    <div *ngFor="let labelGroup of labelsArray.controls; let i = index" [formGroupName]="i" class="label-row">
+
+      <mat-form-field appearance="fill" class="input-field">
+        <mat-label>ID</mat-label>
+        <input matInput formControlName="id" placeholder="Enter ID" />
+        <mat-error *ngIf="labelGroup.get('id')?.invalid && labelGroup.get('id')?.touched">
+          Valid numeric ID is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="input-field">
+        <mat-label>Matrix ID</mat-label>
+        <input matInput formControlName="matrixId" placeholder="Enter Matrix ID" />
+        <mat-error *ngIf="labelGroup.get('matrixId')?.invalid && labelGroup.get('matrixId')?.touched">
+          Valid numeric Matrix ID is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="input-field">
+        <mat-label>Label</mat-label>
+        <input matInput formControlName="labels" placeholder="Enter Label" />
+        <mat-error *ngIf="labelGroup.get('labels')?.invalid && labelGroup.get('labels')?.touched">
+          Label is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="input-field">
+        <mat-label>Abbreviation</mat-label>
+        <input matInput formControlName="labelabb" placeholder="Enter Abbreviation" />
+        <mat-error *ngIf="labelGroup.get('labelabb')?.invalid && labelGroup.get('labelabb')?.touched">
+          Abbreviation is required
+        </mat-error>
+      </mat-form-field>
+
+      <button mat-icon-button color="warn" (click)="removeLabel(i)" [disabled]="labelsArray.length === 1" aria-label="Remove label">
+        <mat-icon>remove_circle</mat-icon>
+      </button>
+
+    </div>
+  </div>
+
+  <button mat-stroked-button color="primary" type="button" (click)="addLabel()">Add Label</button>
+  <button mat-raised-button color="accent" type="submit">Submit</button>
+</form>
+
+<p class="message">{{message}}</p>

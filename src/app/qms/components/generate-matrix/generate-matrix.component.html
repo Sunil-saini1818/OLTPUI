@@ -1,0 +1,34 @@
+<form [formGroup]="matrixForm" (ngSubmit)="onSubmit()">
+  <mat-form-field appearance="fill">
+    <mat-label>Matrix ID</mat-label>
+    <input matInput type="number" formControlName="matrixId" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Matrix Name</mat-label>
+    <input matInput formControlName="matrixName" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Description</mat-label>
+    <input matInput formControlName="discription" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Label</mat-label>
+    <input matInput formControlName="lebal" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Template ID</mat-label>
+    <input matInput type="number" formControlName="template" />
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="matrixForm.invalid || submitting">
+    {{ submitting ? 'Submitting...' : 'Submit' }}
+  </button>
+
+  <div *ngIf="serverResponse" style="margin-top: 1rem;">
+    {{ serverResponse }}
+  </div>
+</form>

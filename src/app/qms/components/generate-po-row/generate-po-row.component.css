@@ -1,0 +1,95 @@
+/* .message {
+  color: green;
+  font-weight: bold;
+}
+.dataTableEx {
+  width: 80%;
+  margin: auto;
+  border-collapse: collapse;
+}
+.headerClass {
+  background-color: #ddd;
+}
+.rowClass1 {
+  background-color: #f9f9f9;
+}
+.rowClass2 {
+  background-color: #ffffff;
+}
+.inputText {
+  width: 100%;
+}
+.commandExButton {
+  margin-top: 20px;
+}
+.label-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.input-field {
+  flex: 1 1 150px;
+  min-width: 150px;
+}
+
+.message {
+  margin-top: 16px;
+  font-weight: 600;
+  color: green;
+} */
+/* Center the whole form container */
+form {
+  max-width: 800px; /* limit max width */
+  margin: 40px auto; /* center horizontally with some vertical margin */
+  padding: 24px;
+  background: #fafafa;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  font-family: Arial, sans-serif;
+}
+
+/* Make the label rows appear like table rows */
+.label-row {
+  display: grid;
+  grid-template-columns: 80px 120px 1fr 1fr 40px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Style for input fields (mat-form-field) */
+.input-field {
+  width: 100%;
+  min-width: 0; /* avoid overflow */
+}
+
+/* Button styles */
+button[type="submit"], button[type="button"] {
+  margin-top: 20px;
+  margin-right: 16px;
+}
+
+/* Message styling */
+.message {
+  margin-top: 24px;
+  font-weight: 600;
+  color: green;
+  text-align: center;
+}
+
+/* Responsive: stack fields vertically on small screens */
+@media (max-width: 600px) {
+  .label-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  button[type="submit"], button[type="button"] {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 12px;
+  }
+}

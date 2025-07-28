@@ -1,0 +1,38 @@
+<div class="po-container">
+  <mat-card>
+    <mat-card-title>Enter the Number of Program Outcomes (POs)</mat-card-title>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>No. of POs</mat-label>
+      <input matInput type="number" [(ngModel)]="numberOfPOs" min="1" />
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="generatePOs()">Create PO</button>
+  </mat-card>
+
+  <form *ngIf="poList.length > 0" (ngSubmit)="submitPOs()">
+    <mat-card class="mt">
+      <mat-card-title>Enter PO Details</mat-card-title>
+
+      <div *ngFor="let po of poList; let i = index" class="po-item">
+        <!-- ID input -->
+        <mat-form-field appearance="fill" class="po-field">
+          <mat-label>PO ID</mat-label>
+          <input matInput type="number" [(ngModel)]="po.id" name="id-{{ i }}" required />
+        </mat-form-field>
+
+        <!-- PNo display -->
+        <mat-form-field appearance="fill" class="po-field">
+          <mat-label>PO No.</mat-label>
+          <input matInput [value]="po.pNo" disabled />
+        </mat-form-field>
+
+        <!-- Value input -->
+        <mat-form-field appearance="fill" class="po-field">
+          <mat-label>PO Value</mat-label>
+          <textarea matInput [(ngModel)]="po.value" name="value-{{ i }}" required></textarea>
+        </mat-form-field>
+      </div>
+
+      <button mat-raised-button color="accent" type="submit">Submit Details</button>
+    </mat-card>
+  </form>
+</div>

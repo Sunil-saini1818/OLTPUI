@@ -1,0 +1,38 @@
+.full-width {
+  width: 100%;
+}
+
+.ls-container {
+  margin-bottom: 1rem;
+}
+
+.ls-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.entry-input {
+  flex: 1;
+}
+
+.section-fieldset {
+  border: 1px solid #ccc;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.message {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.success-message {
+  color: green;
+}
+
+.error-message {
+  color: red;
+}

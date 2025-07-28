@@ -1,0 +1,52 @@
+<div class="container">
+
+  <h2>Matrix List</h2>
+  <mat-table [dataSource]="matrixList" class="mat-elevation-z8">
+    <ng-container matColumnDef="label">
+      <mat-header-cell *matHeaderCellDef> Title </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.lebal}} </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="['label']"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: ['label'];"></mat-row>
+  </mat-table>
+
+  <h2>Program Outcomes</h2>
+  <mat-table [dataSource]="programOutcomes" class="mat-elevation-z8" multiTemplateDataRows>
+
+    <ng-container matColumnDef="select">
+      <mat-header-cell *matHeaderCellDef></mat-header-cell>
+      <mat-cell *matCellDef="let po">
+        <mat-checkbox [(ngModel)]="po.selected"></mat-checkbox>
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="PNo">
+      <mat-header-cell *matHeaderCellDef> P_no </mat-header-cell>
+      <mat-cell *matCellDef="let po"> {{po.PNo}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="value">
+      <mat-header-cell *matHeaderCellDef> Value </mat-header-cell>
+      <mat-cell *matCellDef="let po"> {{po.value}} </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="['select', 'PNo', 'value']"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: ['select', 'PNo', 'value'];"></mat-row>
+  </mat-table>
+
+  <button mat-raised-button color="primary" (click)="submitAssign()" [disabled]="loading">Assign</button>
+
+  <h3>Create Custom PO</h3>
+  <mat-form-field appearance="fill" class="custom-po-input">
+    <mat-label>Value</mat-label>
+    <input matInput [formControl]="customPOValue" placeholder="Enter custom PO value" />
+  </mat-form-field>
+  <button mat-stroked-button color="accent" (click)="createCustomPO()" [disabled]="loading">Create Custom PO</button>
+
+  <div class="finish-button">
+    <button mat-flat-button color="warn" (click)="finish()" [disabled]="loading">Finish</button>
+  </div>
+
+  <p class="message">{{ message }}</p>
+</div>
