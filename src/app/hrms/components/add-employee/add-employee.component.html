@@ -1,0 +1,71 @@
+<form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="employee-form">
+  <div class="form-row">
+    <label>Employee ID</label>
+    <input type="text" formControlName="empId" />
+  </div>
+
+  <div class="form-row">
+    <label>Salutation</label>
+    <input type="text" formControlName="salutation" />
+  </div>
+
+  <div class="form-row">
+    <label>First Name</label>
+    <input type="text" formControlName="firstName" />
+  </div>
+
+  <div class="form-row">
+    <label>Middle Name</label>
+    <input type="text" formControlName="middleName" />
+  </div>
+
+  <div class="form-row">
+    <label>Last Name</label>
+    <input type="text" formControlName="lastName" />
+  </div>
+
+  <div class="form-row">
+    <label>Date of Birth</label>
+    <input type="date" formControlName="dob" />
+  </div>
+
+  <div class="form-row">
+    <label>Email</label>
+    <input type="email" formControlName="emailId" />
+  </div>
+
+  <div class="form-row">
+    <label>Phone Number</label>
+    <input type="text" formControlName="pNo" />
+  </div>
+
+  <div class="form-row">
+    <label>Nature of Appointment</label>
+    <input type="text" formControlName="natureOfAppointment" />
+  </div>
+
+  
+<div class="form-row">
+  <label>University</label>
+  <input type="text" formControlName="universityId" />
+</div>
+
+<div class="form-row">
+  <label>Department</label>
+  <input type="text" formControlName="empDeptId" />
+</div>
+
+<div class="form-row">
+  <label>Post</label>
+  <input type="text" formControlName="empPostId" />
+</div>
+
+<div class="form-row">
+  <label>College</label>
+  <input type="text" formControlName="collegeId" />
+</div>
+
+<div class="form-row">
+  <button type="submit">Submit</button>
+</div>
+</form>

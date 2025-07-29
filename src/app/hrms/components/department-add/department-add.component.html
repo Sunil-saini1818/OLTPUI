@@ -1,0 +1,48 @@
+<div class="form-container">
+  <h2>Add Department</h2>
+
+  <form [formGroup]="deptForm" (ngSubmit)="onSubmit()">
+    <!-- Department Name -->
+    <div class="form-group">
+      <label>Department Name</label>
+      <input formControlName="deptName" type="text" />
+      <div *ngIf="deptForm.get('deptName')?.touched && deptForm.get('deptName')?.invalid" class="validation-error">
+        Department name is required and must be at least 3 characters.
+      </div>
+    </div>
+
+    <!-- Group ID Dropdown -->
+    <div class="form-group">
+      <label>Group ID</label>
+      <select formControlName="groupId">
+        <option value="" disabled>Select Group ID</option>
+        <option *ngFor="let group of groupList" [value]="group.groupId">
+          {{ group.groupId }} - {{ group.groupName }}
+        </option>
+      </select>
+      <div *ngIf="deptForm.get('groupId')?.touched && deptForm.get('groupId')?.invalid" class="validation-error">
+        Group ID is required.
+      </div>
+    </div>
+
+    <!-- Employee ID -->
+    <div class="form-group">
+      <label>Employee ID</label>
+      <input formControlName="empID" type="text" />
+      <div *ngIf="deptForm.get('empID')?.touched && deptForm.get('empID')?.invalid" class="validation-error">
+        Employee ID is required.
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button [disabled]="isSubmitting" type="submit">
+      <span *ngIf="!isSubmitting">Submit</span>
+      <span *ngIf="isSubmitting">Submitting...</span>
+    </button>
+
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+  </form>
+</div>

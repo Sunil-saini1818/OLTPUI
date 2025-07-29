@@ -1,0 +1,80 @@
+<form [formGroup]="cvForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Name:</label>
+    <input type="text" formControlName="nameOfEmployee" />
+  </div>
+
+  <div>
+    <label>Designation:</label>
+    <input type="text" formControlName="designation" />
+  </div>
+
+  <div>
+    <label>Department:</label>
+    <input type="text" formControlName="departmentName" />
+  </div>
+
+  <div>
+    <label>Date of Birth:</label>
+    <input type="date" formControlName="dateOfBirth" />
+  </div>
+
+  <div>
+    <label>Nature of Appointment:</label>
+    <input type="text" formControlName="natureOfAppointment" />
+  </div>
+
+  <div>
+    <label>Date of Joining:</label>
+    <input type="date" formControlName="dateOfJoiningTheInstitution" />
+  </div>
+
+  <div>
+    <label>Salary:</label>
+    <input type="number" formControlName="salary" />
+  </div>
+
+  <div>
+    <label>PAN Number:</label>
+    <input type="text" formControlName="panNo" />
+  </div>
+
+  <div>
+    <label>Bank Account No:</label>
+    <input type="text" formControlName="bankAccountNo" />
+  </div>
+
+  <div>
+    <label>Unique ID:</label>
+    <input type="text" formControlName="uniqueId" />
+  </div>
+
+  <div>
+    <label>College ID:</label>
+    <input type="text" formControlName="collegeId" />
+  </div>
+
+  <div>
+    <label>Employee ID:</label>
+    <input type="text" formControlName="empId" />
+  </div>
+
+  <div>
+    <label>Upload CV (optional):</label>
+    <input type="file" (change)="onFileChange($event, 'uploadationofcv')" />
+  </div>
+
+  <div>
+    <label>UG Qualification (optional):</label>
+    <input type="file" (change)="onFileChange($event, 'qualificationswithclassgradeUg')" />
+  </div>
+
+  <div>
+    <label>Papers Published (National) (optional):</label>
+    <input type="file" (change)="onFileChange($event, 'papersPublishednationaldocument')" />
+  </div>
+
+  <!-- Add more file inputs like above as needed -->
+
+  <button type="submit">Submit</button>
+</form>
