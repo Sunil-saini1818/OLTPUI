@@ -1,0 +1,35 @@
+.form {
+  position: relative;
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.selectOneMenu {
+  width: 227px;
+  height: 19px;
+  margin: 0 auto;
+  display: block;
+}
+
+.commandExButton {
+  margin: 10px;
+  padding: 5px 15px;
+}
+
+.dataTableEx {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.dataTableEx th,
+.dataTableEx td {
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  text-align: left;
+}

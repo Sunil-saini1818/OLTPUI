@@ -1,0 +1,25 @@
+<div class="card">
+  <h2 class="card-title">Add New Payment Mode</h2>
+
+  <label class="label" for="pmId">Mode ID (max 2 chars):</label>
+  <input
+    id="pmId"
+    type="text"
+    [(ngModel)]="newMode.pmId"
+    maxlength="2"
+    class="input"
+    placeholder="Enter Mode ID"
+  />
+
+  <label class="label" for="pnName">Payment Mode Name (max 25 chars):</label>
+  <input
+    id="pnName"
+    type="text"
+    [(ngModel)]="newMode.pnName"
+    maxlength="25"
+    class="input"
+    placeholder="Enter Mode Name"
+  />
+
+  <button class="btn" (click)="addPaymentMode()">Add Payment Mode</button>
+</div>
