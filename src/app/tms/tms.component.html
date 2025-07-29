@@ -1,1 +1,63 @@
-<p>tms works!</p>
+<div style="display: flex; height: 100vh;">
+
+  <!-- Sidebar -->
+  <nav class="Sidebar" style="
+    width: 250px;        /* Fixed sidebar width */
+    background: #f0f0f0; /* Light background for sidebar */
+    padding: 1rem;
+    box-sizing: border-box;
+    overflow-y: auto;    /* Scroll if content overflows vertically */
+  ">
+    <!-- Registration Section -->
+    <h4 (click)="toggleSection('registration')" style="cursor: pointer;">
+      Registration <span>{{ isOpen.registration ? '▼' : '►' }}</span>
+    </h4>
+    <ul *ngIf="isOpen.registration" style="list-style: none; padding-left: 0;">
+      <li><a routerLink="vehicle-fee-verification" routerLinkActive="active-link">Vehicle Information</a></li>
+      <li><a routerLink="route-detail" routerLinkActive="active-link">Visitor Entry</a></li>
+      <li><a routerLink="staff-detail" routerLinkActive="active-link">Staff Detail Information</a></li>
+      <li><a routerLink="visitor-exit" routerLinkActive="active-link">Visitor Exit</a></li>
+      <li><a routerLink="maintainance-display" routerLinkActive="active-link">Maintenance Information</a></li>
+      <li><a routerLink="staffs" routerLinkActive="active-link">Staffs Information</a></li>
+    </ul>
+
+    <!-- View Section -->
+    <h4 (click)="toggleSection('busmemberverification')" style="cursor: pointer;">
+      busmember verification <span>{{ isOpen.busmemberverification ? '▼' : '►' }}</span>
+    </h4>
+    <ul *ngIf="isOpen.busmemberverification" style="list-style: none; padding-left: 0;">
+      <li><a routerLink="view-staff" routerLinkActive="active-link">View Staff</a></li>
+      <li><a routerLink="view-schedule" routerLinkActive="active-link">View Schedule</a></li>
+    </ul>
+
+    <!-- Vehicle Verification Section -->
+    <h4 (click)="toggleSection('vehicleverification')" style="cursor: pointer;">
+      vehicle verification <span>{{ isOpen.vehicleverification ? '▼' : '►' }}</span>
+    </h4>
+    <ul *ngIf="isOpen.vehicleverification" style="list-style: none; padding-left: 0;">
+      <li><a routerLink="add-schedule" routerLinkActive="active-link">Add Schedule</a></li>
+      <li><a routerLink="edit-schedule" routerLinkActive="active-link">Edit Schedule</a></li>
+    </ul>
+
+    <!-- Other Section -->
+    <h4 (click)="toggleSection('Other')" style="cursor: pointer;">
+      Other <span>{{ isOpen.Other ? '▼' : '►' }}</span>
+    </h4>
+    <ul *ngIf="isOpen.Other" style="list-style: none; padding-left: 0;">
+      <li><a routerLink="add-notice" routerLinkActive="active-link">Security Notice</a></li>
+      <li><a routerLink="submit-report" routerLinkActive="active-link">Report to Admin</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main style="
+    flex-grow: 1;           /* Takes all remaining space */
+    padding: 1.5rem;
+    overflow-y: auto;       /* Scroll if content overflows vertically */
+    background: #fff;
+    box-sizing: border-box;
+  ">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

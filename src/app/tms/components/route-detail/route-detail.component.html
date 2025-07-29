@@ -1,0 +1,60 @@
+<div class="container">
+  <h2 class="heading">Route Detail</h2>
+
+ <form class="form" (ngSubmit)="onSubmit()">
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Route ID</mat-label>
+      <input matInput type="text" [(ngModel)]="routeId" name="routeId" required />
+    </mat-form-field>
+
+    <div class="button-group">
+      <button mat-raised-button color="primary" type="submit">Submit</button>
+<button mat-button color="warn" type="button" (click)="onReset()">Reset</button>
+    </div>
+  </form>
+
+  <div *ngIf="routeDetails?.length" class="table-wrapper">
+    <table mat-table [dataSource]="routeDetails" class="mat-elevation-z8 custom-table">
+
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="routeId">
+        <th mat-header-cell *matHeaderCellDef>Route ID</th>
+        <td mat-cell *matCellDef="let row">{{ row.routeId }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="stops">
+        <th mat-header-cell *matHeaderCellDef>Stops</th>
+        <td mat-cell *matCellDef="let row">{{ row.stops }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="collegeId">
+        <th mat-header-cell *matHeaderCellDef>College ID</th>
+        <td mat-cell *matCellDef="let row">{{ row.collegeId }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="distance">
+        <th mat-header-cell *matHeaderCellDef>Distance</th>
+        <td mat-cell *matCellDef="let row">{{ row.distance }} km</td>
+      </ng-container>
+
+      <ng-container matColumnDef="estimatedtime">
+        <th mat-header-cell *matHeaderCellDef>Estimated Time</th>
+        <td mat-cell *matCellDef="let row">{{ row.estimatedtime }} hrs</td>
+      </ng-container>
+
+      <ng-container matColumnDef="session">
+        <th mat-header-cell *matHeaderCellDef>Session</th>
+        <td mat-cell *matCellDef="let row">{{ row.session }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+  </div>
+</div>

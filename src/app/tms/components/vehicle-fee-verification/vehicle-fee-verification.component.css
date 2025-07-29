@@ -1,0 +1,96 @@
+.container {
+  max-width: 380px;
+  margin: 40px auto;
+  padding: 32px 28px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(60, 72, 100, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.container h2 {
+  margin-bottom: 22px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  margin-bottom: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+}
+
+input[type="text"] {
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color .2s;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: #4379e6;
+  box-shadow: 0 0 0 2px #eaefff;
+}
+
+button[type="submit"] {
+  margin-top: 16px;
+  padding: 10px 0;
+  background: #4379e6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .20s;
+}
+
+button[type="submit"]:hover {
+  background: #2d5ab6;
+}
+
+p {
+  margin: 18px 0 0;
+  color: #177c17;
+  text-align: center;
+  font-size: 1.08rem;
+}
+
+div[ng-reflect-ng-if] h4,
+div[ng-reflect-ng-if] pre {
+  text-align: left;
+  width: 100%;
+}
+
+h4 {
+  margin-top: 22px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 1.07rem;
+  color: #435266;
+}
+
+pre {
+  background: #f7fafc;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: .98rem;
+  word-break: break-all;
+  white-space: pre-wrap;
+  color: #234;
+  box-shadow: 0 2px 4px rgba(68,100,130,0.05);
+}

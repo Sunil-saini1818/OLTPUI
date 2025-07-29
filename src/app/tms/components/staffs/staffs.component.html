@@ -1,0 +1,29 @@
+<div class="staffs-container">
+  <h2>Staff Details</h2>
+
+  <input [(ngModel)]="collegeId" placeholder="Enter College ID" class="input" />
+  <button (click)="fetchStaffs()" class="button">Get Staff Details</button>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <table *ngIf="staffs.length > 0" class="staff-table">
+    <thead>
+      <tr>
+        <th>Staff ID</th>
+        <th>Registration ID</th>
+        <th>College ID</th>
+        <th>License (Preview)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let staff of staffs">
+        <td>{{ staff.staffId }}</td>
+        <td>{{ staff.regId }}</td>
+        <td>{{ staff.collegeId }}</td>
+        <td>
+          <img *ngIf="staff.license" [src]="getLicenseImage(staff.license)" alt="License" width="100" />
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

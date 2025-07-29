@@ -1,0 +1,116 @@
+/* Container uses flex, full viewport height */
+.container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9fafb;
+  color: #333;
+}
+
+/* Sidebar styles */
+nav.Sidebar {
+  width: 250px;                  /* Fixed sidebar width */
+  background-color: #f0f0f0;    /* Light background */
+  color: #333;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow-y: auto;             /* Scroll if content overflows */
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  user-select: none;
+}
+
+/* Sidebar headings */
+nav.Sidebar h4 {
+  cursor: pointer;
+  color: #2c3e50;               /* Dark text */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+nav.Sidebar h4:hover {
+  background-color: #dce6f1;
+}
+
+/* Arrow span style */
+nav.Sidebar h4 span {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Sidebar lists */
+nav.Sidebar ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+}
+
+nav.Sidebar ul li {
+  margin-bottom: 6px;
+}
+
+/* Sidebar links */
+nav.Sidebar a {
+  color: #2c3e50;
+  text-decoration: none;
+  display: block;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+nav.Sidebar a:hover {
+  background-color: #2980b9;
+  color: #fff;
+}
+
+nav.Sidebar a.active-link {
+  background-color: #1abc9c;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Main content area */
+main {
+  flex-grow: 1;                 /* Take remaining space */
+  padding: 1.5rem 2rem;
+  background-color: #fff;
+  box-sizing: border-box;
+  overflow-y: auto;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.03);
+}
+
+/* Scrollbar styling for sidebar and main */
+nav.Sidebar::-webkit-scrollbar,
+main::-webkit-scrollbar {
+  width: 8px;
+}
+
+nav.Sidebar::-webkit-scrollbar-thumb,
+main::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  nav.Sidebar {
+    width: 100%;
+    height: auto;
+    box-shadow: none;
+  }
+
+  main {
+    padding: 1rem;
+  }
+}

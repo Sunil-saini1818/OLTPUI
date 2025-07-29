@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>Vehicle Maintenance Display</h2>
+
+  <div *ngIf="isLoading">Loading...</div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <table *ngIf="vehicles.length && !errorMessage" class="data-table">
+    <thead>
+      <tr>
+        <th>Reg No</th>
+        <th>Coupon No</th>
+        <th>Service Date</th>
+        <th>Kms</th>
+        <th>Servicing Code</th>
+        <th>College ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let v of vehicles">
+        <td>{{ v.regnNo }}</td>
+        <td>{{ v.couponNo }}</td>
+        <td>{{ v.serviceDate | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ v.kms }}</td>
+        <td>{{ v.servicingCode }}</td>
+        <td>{{ v.collegeId }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

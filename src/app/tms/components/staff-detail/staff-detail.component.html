@@ -1,0 +1,18 @@
+<div class="container">
+  <h2>Staff Detail Lookup</h2>
+
+  <div class="input-group">
+    <input [(ngModel)]="staffId" placeholder="Enter Staff ID" />
+    <button (click)="getDetails()">Get Details</button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="staffDetail" class="result-card">
+    <h3>Staff Details</h3>
+    <div class="detail-row" *ngFor="let key of getKeys(staffDetail)">
+      <span class="label">{{ key | titlecase }}:</span>
+      <span class="value">{{ staffDetail[key] }}</span>
+    </div>
+  </div>
+</div>
