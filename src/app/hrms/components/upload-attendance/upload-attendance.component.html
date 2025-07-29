@@ -1,0 +1,43 @@
+<div class="upload-container">
+  <h2>Upload Faculty Attendance</h2>
+
+  <form [formGroup]="attendanceForm" (ngSubmit)="onSubmit()" class="form">
+    <div class="form-group">
+      <label for="empId">Employee ID</label>
+      <input type="text" id="empId" formControlName="empId" />
+    </div>
+
+    <div class="form-group">
+      <label for="dateOfAttendance">Date of Attendance</label>
+      <input type="date" id="dateOfAttendance" formControlName="dateOfAttendance" />
+    </div>
+
+    <div class="form-group">
+      <label for="timeIn">Time In</label>
+      <input type="datetime-local" id="timeIn" formControlName="timeIn" />
+    </div>
+
+    <div class="form-group">
+      <label for="timeOut">Time Out</label>
+      <input type="datetime-local" id="timeOut" formControlName="timeOut" />
+    </div>
+
+    <div class="form-group">
+      <label for="machineId">Machine ID</label>
+      <input type="number" id="machineId" formControlName="machineId" />
+    </div>
+
+    <div class="form-group">
+      <label for="status">Status</label>
+      <select id="status" formControlName="status">
+        <option value="">Select</option>
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="attendanceForm.invalid">Upload Attendance</button>
+  </form>
+
+  <div class="message" *ngIf="message">{{ message }}</div>
+</div>

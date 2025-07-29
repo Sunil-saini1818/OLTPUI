@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <div class="navbar-header">
+   
+    <button class="navbar-toggle" (click)="toggleMenu()">☰</button>
+  </div>
+
+  <ul class="navbar-links" [class.show]="menuOpen">
+    <li (click)="toggleMenu()"><a routerLink="/hrms">Add Group</a></li>
+    <li (click)="toggleMenu()"><a  routerLink="/hrms/employeecv">EmployeeCv</a></li>
+    <li (click)="toggleMenu()"><a routerLink="/hrms/faculty/attendance">Attendance</a></li>
+    <li (click)="toggleMenu()"><a routerLink="/hrms/faculty/attendance/datewise">Attendance Datewise</a></li>
+    <li (click)="toggleMenu()"><a routerLink="/hrms/faculty/attendance/upload">Upload Attendance</a></li>
+    <li (click)="toggleMenu()"><a routerLink="/hrms/employee/add">Add Employee</a></li>
+    <li (click)="toggleMenu()"><a routerLink="/hrms/department/add">Add Department</a></li>
+   
+
+  </ul>
+</nav>

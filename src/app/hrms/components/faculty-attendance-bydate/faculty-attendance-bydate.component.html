@@ -1,0 +1,39 @@
+<div class="attendance-container">
+  <h2>Attendance List by Date</h2>
+
+  <form [formGroup]="dateForm" (ngSubmit)="onSubmit()" class="form">
+    <div class="form-group">
+      <label for="date">Select Date:</label>
+      <input type="date" id="date" formControlName="date" />
+    </div>
+
+    <button type="submit" [disabled]="dateForm.invalid">Fetch Attendance</button>
+  </form>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div class="table-responsive" *ngIf="attendanceList.length > 0">
+    <table class="attendance-table">
+      <thead>
+        <tr>
+          <th>Attendance ID</th>
+          <th>Date</th>
+          <th>Time In</th>
+          <th>Time Out</th>
+          <th>Status</th>
+          <th>Working Hours</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of attendanceList">
+          <td>{{ record.empAttendanceId }}</td> 
+          <td>{{ record.dateOfAttendance | date: 'mediumDate' }}</td>
+          <td>{{ record.timeIn | date: 'shortTime' }}</td>
+          <td>{{ record.timeOut | date: 'shortTime' }}</td>
+          <td>{{ record.status }}</td>
+          <td>{{ record.workinghours }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
