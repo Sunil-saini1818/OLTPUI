@@ -1,0 +1,101 @@
+
+/* Container for nice padding and centering */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+/* Heading style */
+.heading {
+  text-align: center;
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+/* Table styling with black borders */
+.main-table {
+  width: 100%;
+  border-collapse: collapse;           /* collapse borders for crisp edges */
+  border: 2px solid black;             /* black border around the table */
+  border-radius: 8px;
+  overflow: hidden;                    /* clips the border-radius properly */
+  margin-bottom: 20px;
+  background-color: #fff;
+}
+
+/* Table header styling */
+.main-table thead {
+  background-color: #2980b9;
+  color: #ecf0f1;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+/* Black borders and padding for header cells */
+.main-table thead tr th {
+  border: 1px solid black;
+  padding: 14px 20px;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Black borders and padding for body cells */
+.main-table tbody tr td {
+  border: 1px solid black;
+  padding: 14px 20px;
+  color: #34495e;
+}
+
+/* Body rows background & hover */
+.main-table tbody tr {
+  background-color: #f7f9fc;
+  transition: background-color 0.3s ease;
+}
+
+.main-table tbody tr:hover {
+  background-color: #d6eaf8;
+  cursor: pointer;
+  color: #1b4f72;
+}
+
+/* Error message styling */
+.error {
+  color: #c0392b;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* No data message styling */
+.no-data {
+  margin-top: 30px;
+  font-style: italic;
+  color: #7f8c8d;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .container {
+    padding: 15px;
+  }
+  
+  th, td {
+    padding: 10px 8px;
+    font-size: 0.9rem;
+  }
+  
+  .heading {
+    font-size: 1.8rem;
+  }
+}

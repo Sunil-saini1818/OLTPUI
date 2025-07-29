@@ -1,0 +1,139 @@
+<p>complaint-registration works!</p>
+,<!--
+<div class="form-container">
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+    <h2>Complaint Registration</h2>
+
+    <label>Email ID:</label>
+    <input formControlName="emailId" type="email">
+
+    <label>Password:</label>
+    <input formControlName="password" type="password">
+
+    <label>Gender:</label>
+    <select formControlName="gender">
+      <option value="">Select</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label>User Name:</label>
+    <input formControlName="userName" type="text">
+
+    <label>Contact No:</label>
+    <input formControlName="contactNo" type="text">
+
+    <label>User Type:</label>
+    <input formControlName="userType" type="text">
+
+    <button type="submit" >Submit</button>
+    <p>{{ message }}</p>
+  </form>
+</div>
+
+-->
+<!-- 🔐 Complaint Registration Form -->
+<!-- 🔐 Complaint Registration Form -->
+,<!--<div class="container">
+  <form (ngSubmit)="onSubmit()">
+    <h2>User Register</h2>
+
+    <label>User Name:</label>
+    <input type="text" [(ngModel)]="complaintData.userName" name="userName" required>
+    <br>
+
+    <label>Email:</label>
+    <input type="email" [(ngModel)]="complaintData.emailId" name="emailId" required>
+    <br>
+
+    <label>Password:</label>
+    <input type="password" [(ngModel)]="complaintData.password" name="password" required>
+    <br>
+
+    <label>Gender:</label>
+    <div class="radio-group">
+      <label *ngFor="let g of genders">
+        <input type="radio" [(ngModel)]="complaintData.gender" name="gender" [value]="g" required> {{ g }}
+      </label>
+    </div>
+    <br>
+
+    <label>Contact No:</label>
+    <input type="text" [(ngModel)]="complaintData.contactNo" name="contactNo" required>
+    <br>
+
+    <label>User Type:</label>
+    <select [(ngModel)]="complaintData.userType" name="userType" required>
+      <option *ngFor="let type of userTypes" [value]="type">{{ type }}</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Submit</button>
+    <button type="button" (click)="resetForm()">Reset</button>
+  </form>
+</div>
+-->
+<div class="container">
+  <form (ngSubmit)="onSubmit()">
+    <h2>User Register</h2>
+
+    <label>User Name:</label>
+    <input type="text" [(ngModel)]="complaintData.userName" name="userName" required>
+    <br>
+
+    <label>Email:</label>
+    <input type="email" [(ngModel)]="complaintData.emailId" name="emailId" required>
+    <br>
+
+    <label>Password:</label>
+    <input type="password" [(ngModel)]="complaintData.password" name="password" required>
+    <br>
+
+    <label>Gender:</label>
+    <div class="radio-group">
+      <label *ngFor="let g of genders">
+        <input type="radio" [(ngModel)]="complaintData.gender" name="gender" [value]="g" required> {{ g }}
+      </label>
+    </div>
+    <br>
+
+    <label>Contact No:</label>
+    <input type="text" [(ngModel)]="complaintData.contactNo" name="contactNo" required>
+    <br>
+
+    <label>User Type:</label>
+    <select [(ngModel)]="complaintData.userType" name="userType" required>
+      <option *ngFor="let type of userTypes" [value]="type">{{ type }}</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Submit</button>
+    <button type="button" (click)="resetForm()">Reset</button>
+  </form>
+</div>
+
+<!-- Show table only after submit -->
+<div *ngIf="showTable && complaintList.length > 0" class="table-container">
+  <h3>Complaint List</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>User Name</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Contact</th>
+        <th>User Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let complaint of complaintList">
+        <td>{{ complaint.userName }}</td>
+        <td>{{ complaint.emailId }}</td>
+        <td>{{ complaint.gender }}</td>
+        <td>{{ complaint.contactNo }}</td>
+        <td>{{ complaint.userType }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

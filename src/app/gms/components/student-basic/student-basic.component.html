@@ -1,0 +1,19 @@
+<p>student-basic works!</p>
+<div class="container">
+  <h2>Student Basic Details</h2>
+
+  <input [(ngModel)]="userId" placeholder="Enter User ID" />
+  <button (click)="fetchStudentData()">Fetch Student</button>
+
+  <div *ngIf="studentData">
+    <h3>Student Info:</h3>
+    <p><strong>ID:</strong> {{ studentData.studentId }}</p>
+    <p><strong>First Name:</strong> {{ studentData.firstName }}</p>
+    <p><strong>Last Name:</strong> {{ studentData.lastName }}</p>
+    <p><strong>Status:</strong> {{ studentData.status }}</p>
+    <p><strong>Group:</strong> {{ studentData.groupname }}</p>
+    <p><strong>Department:</strong> {{ studentData.departmentId?.deptName }}</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+</div>

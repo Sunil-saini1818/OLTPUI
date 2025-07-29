@@ -1,0 +1,35 @@
+<p>user-page works!</p>
+<div class="container">
+  <h2>Grievance Status Checker</h2>
+
+  <label>Enter Complaint ID:</label>
+  <input [(ngModel)]="cid" placeholder="Enter Cid" />
+  <button (click)="fetchDetails()">Fetch Details</button>
+
+  <div *ngIf="grievance">
+    <h3>Grievance Details</h3>
+    <p><strong>Status:</strong> {{ grievance.status }}</p>
+    <p><strong>Department:</strong> {{ grievance.dept }}</p>
+    <p><strong>Reminder:</strong> {{ grievance.reminder }}</p>
+
+    <h4>Update Reminder</h4>
+    <input [(ngModel)]="newReminder" type="number" placeholder="Enter new reminder" />
+    <button (click)="updateReminderValue()">Update Reminder</button>
+    <p *ngIf="statusMessage">{{ statusMessage }}</p>
+  </div>
+
+  <div *ngIf="descriptions.length">
+    <h3>Descriptions</h3>
+    <ul>
+      <li *ngFor="let desc of descriptions">
+        {{ desc.description }}
+      </li>
+    </ul>
+  </div>
+
+  <div *ngIf="action">
+    <h3>Complaint Action</h3>
+    <p><strong>Action Taken:</strong> {{ action.actionTaken }}</p>
+    <p><strong>Remarks:</strong> {{ action.remarks }}</p>
+  </div>
+</div>

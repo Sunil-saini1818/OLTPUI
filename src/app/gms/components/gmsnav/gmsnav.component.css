@@ -1,0 +1,40 @@
+.example-container {
+  height: 100vh;
+}
+
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+.sidebar {
+  padding: 1rem;
+  width: 250px;
+}
+
+.sidebar h3 {
+  margin-bottom: 0.5rem;
+  color: #3f51b5;
+}
+
+.sidebar ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar li {
+  margin: 4px 0;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: #333;
+}
+
+.sidebar a:hover {
+  color: #1976d2;
+}
+
+.main-content {
+  padding: 1rem;
+}

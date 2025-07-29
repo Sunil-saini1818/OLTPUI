@@ -1,0 +1,50 @@
+.grievance-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background-color: #f9f9f9;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px #ccc;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+select, button {
+  padding: 10px;
+  font-size: 16px;
+}
+
+.grievance-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  margin-top: 20px;
+}
+
+.grievance-table th, .grievance-table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.grievance-table th {
+  background-color: #007acc;
+  color: white;
+}
+
+.count-info {
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: bold;
+}

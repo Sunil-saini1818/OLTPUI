@@ -1,0 +1,59 @@
+<!--
+<div class="container">
+  <h2>Table Primary Keys</h2>
+
+  <button (click)="fetchAllKeys()">Load Data</button>
+
+  
+  <p *ngIf="loading">Loading data, please wait...</p>
+
+  
+  <p *ngIf="errorMsg" class="error">{{ errorMsg }}</p>
+
+  
+  <table *ngIf="!loading && tableList.length > 0">
+    <thead>
+      <tr>
+        <th>Table Name</th>
+        <th>Max Primary Key</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of tableList">
+        <td>{{ row.tableName }}</td>
+        <td>{{ row.maxPrimaryKey }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+-->
+<!-- 🔍 Form to fetch table info -->
+<div class="form-container">
+  <form [formGroup]="getForm" (ngSubmit)="onFetch()">
+    <h3>🔍 Find Table Max Key</h3>
+
+    <label for="tableName">Table Name:</label>
+    <input formControlName="tableName" id="tableName" type="text" placeholder="Enter table name" />
+
+    <button type="submit">Fetch</button>
+  </form>
+</div>
+
+<!-- ✏️ Form to update maxPrimaryKey -->
+<div class="form-container" *ngIf="fetchedData">
+  <form [formGroup]="updateForm" (ngSubmit)="onUpdate()">
+    <h3>✏️ Update Max Primary Key</h3>
+
+    <label for="tableNameDisabled">Table Name:</label>
+    <input formControlName="tableName" id="tableNameDisabled" type="text" />
+
+    <label for="maxPrimaryKey">Max Primary Key:</label>
+    <input formControlName="maxPrimaryKey" id="maxPrimaryKey" type="number" />
+
+    <button type="submit">Update</button>
+  </form>
+</div>
+
+<!-- ✅ Result Message -->
+<p class="success" *ngIf="message">{{ message }}</p>
+<p class="error" *ngIf="error">{{ error }}</p>

@@ -1,0 +1,18 @@
+/* Container for spacing */
+.container {
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  padding: 8px;
+  border: 1px solid #ddd;
+}

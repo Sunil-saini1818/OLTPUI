@@ -1,0 +1,95 @@
+<p>suggestion-user works!</p>
+<!--
+<div class="container">
+  <h2>Suggestion Tracker</h2>
+
+  <div class="input-group">
+    <label>Department:</label>
+    <input type="text" [(ngModel)]="department" placeholder="Enter department">
+    <button (click)="fetchSuggestions()">Get Suggestions</button>
+  </div>
+
+  <div class="stats">
+    <p>Total Grievances: <strong>{{ totalSuggestions }}</strong></p>
+    <p>Active Grievances: <strong>{{ activeSuggestions }}</strong></p>
+    <p>Closed Grievances: <strong>{{ closedSuggestions }}</strong></p>
+  </div>
+
+  <hr>
+
+  <div class="input-group">
+    <label>Suggestion ID:</label>
+    <input type="text" [(ngModel)]="suggestionId" placeholder="Enter suggestion ID">
+
+    <label>Reminder (days):</label>
+    <input type="number" [(ngModel)]="reminder" min="0">
+
+    <button (click)="generateReminder()">Update Reminder</button>
+    <button (click)="getDescription()">Get Description</button>
+  </div>
+
+  <div *ngIf="descriptions.length > 0" class="description-list">
+    <h3>Suggestion Descriptions</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let desc of descriptions; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ desc.description }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+-->
+<div class="container">
+  <h2>📋 Suggestion Tracker</h2>
+
+  <div class="input-group">
+    <label>Department:</label>
+    <input type="text" [(ngModel)]="department" placeholder="Enter department name">
+    <button (click)="fetchSuggestions()">Get Suggestions</button>
+  </div>
+
+  <div class="stats">
+    <p>Total Grievances: <strong>{{ totalSuggestions }}</strong></p>
+    <p>Active Grievances: <strong>{{ activeSuggestions }}</strong></p>
+    <p>Closed Grievances: <strong>{{ closedSuggestions }}</strong></p>
+  </div>
+
+  <hr>
+
+  <div class="input-group">
+    <label>Suggestion ID:</label>
+    <input type="text" [(ngModel)]="suggestionId" placeholder="Enter suggestion ID">
+
+    <label>Reminder (days):</label>
+    <input type="number" [(ngModel)]="reminder" min="0">
+
+    <button (click)="generateReminder()">Update Reminder</button>
+    <button (click)="getDescription()">Get Description</button>
+  </div>
+
+  <div *ngIf="descriptions.length > 0" class="description-list">
+    <h3>📝 Suggestion Descriptions</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let desc of descriptions; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ desc.suggestionDesc }}</td> <!-- ✅ FIXED key -->
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

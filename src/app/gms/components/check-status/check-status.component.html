@@ -1,0 +1,20 @@
+<p>check-status works!</p>
+<div class="container">
+  <h2>Check Complaint Status</h2>
+
+  <div class="form-group">
+    <label>User ID:</label>
+    <input [(ngModel)]="userId" name="userId" class="form-control" placeholder="Enter User ID">
+  </div>
+
+  <div class="form-group">
+    <label>Complaint ID (c_id):</label>
+    <input [(ngModel)]="cId" name="cId" class="form-control" placeholder="Enter Complaint ID">
+  </div>
+
+  <button class="btn btn-primary" (click)="onSubmit()">Submit</button>
+
+  <div *ngIf="message" class="alert alert-info mt-3">
+    {{ message }}
+  </div>
+</div>

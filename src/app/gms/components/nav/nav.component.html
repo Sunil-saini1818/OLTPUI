@@ -1,0 +1,207 @@
+<p>nav works!</p>
+<!--<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <mat-toolbar color="primary">Navigation</mat-toolbar>
+
+    <mat-nav-list>
+      <h4>Main Components</h4>
+      <a mat-list-item routerLink="/gms/complaint-registration" routerLinkActive="active">Complaint Registration</a>
+      <a mat-list-item routerLink="/gms/grievance-display" routerLinkActive="active">Grievance Display</a>
+      <a mat-list-item routerLink="/gms/suggestion-user" routerLinkActive="active">Suggestion User</a>
+      <a mat-list-item routerLink="/gms/suggestion" routerLinkActive="active">Suggestion</a>
+  <a mat-list-item routerLink="/gms/check-suggestion" routerLinkActive="active">Suggestion View</a>
+      <h4 style="margin-top: 16px;">Additional Components</h4>
+      <a mat-list-item routerLink="/gms/login-search" routerLinkActive="active">Login Search</a>
+      <a mat-list-item routerLink="/gms/check-status" routerLinkActive="active">Check STATUS</a>
+      <a mat-list-item routerLink="/gms/student-basic" routerLinkActive="active">Student Basic</a>
+      <a mat-list-item routerLink="/gms/student-personal" routerLinkActive="active">Student Personal</a>
+      <a mat-list-item routerLink="/gms/table-id" routerLinkActive="active">Table ID</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <span>GMS Dashboard</span>
+    </mat-toolbar>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+-->
+<!--
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="drawer.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>GMS User</span>
+</mat-toolbar>
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #drawer mode="side" opened class="sidenav">
+    <mat-nav-list>
+
+      <mat-list-item (click)="toggleGrievance()" class="dropdown-toggle">
+        <mat-icon>expand_more</mat-icon>
+        <span>Grievance</span>
+      </mat-list-item>
+
+      <div *ngIf="grievanceExpanded" class="dropdown-content">
+        <a mat-list-item routerLink="/gms/check-status">Check Status</a>
+        <a mat-list-item routerLink="/gms/user-page">Registration</a>
+      </div>
+
+      <a mat-list-item routerLink="/gms/login-search">Login Search</a>
+      <a mat-list-item routerLink="/gms/student-basic">Student Basic</a>
+      <a mat-list-item routerLink="/gms/student-personal">Student Personal</a>
+      <a mat-list-item routerLink="/gms/table-id">Table ID</a>
+      <a mat-list-item routerLink="/gms/complaint-registration">Complaint Registration</a>
+      <a mat-list-item routerLink="/gms/suggestion">Suggestion</a>
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+-->
+<!--
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="drawer.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>GMS User</span>
+</mat-toolbar>
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #drawer mode="side" opened class="sidenav">
+    <mat-nav-list>
+    -->
+      <!-- Grievance Dropdown -->
+       <!--
+      <mat-list-item (click)="toggleGrievance()" class="dropdown-toggle">
+        <mat-icon>expand_more</mat-icon>
+        <span>Grievance</span>
+      </mat-list-item>
+      <div *ngIf="grievanceExpanded" class="dropdown-content">
+        <a mat-list-item routerLink="/gms/check-status">Check Status</a>
+        <a mat-list-item routerLink="/gms/user-page">Registration</a>
+      </div>
+    -->
+      <!-- Additional Components Dropdown -->
+       <!--
+      <mat-list-item (click)="toggleAdditional()" class="dropdown-toggle">
+        <mat-icon>expand_more</mat-icon>
+        <span>Additional Components</span>
+      </mat-list-item>
+      <div *ngIf="additionalExpanded" class="dropdown-content">
+        <a mat-list-item routerLink="/gms/login-search">Login Search</a>
+        <a mat-list-item routerLink="/gms/student-basic">Student Basic</a>
+        <a mat-list-item routerLink="/gms/student-personal">Student Personal</a>
+        <a mat-list-item routerLink="/gms/table-id">Table ID</a>
+        <a mat-list-item routerLink="/gms/complaint-registration">Complaint Registration</a>
+        <a mat-list-item routerLink="/gms/suggestion">Suggestion</a>
+       <a mat-list-item routerLink="/gms/view-adviser">Adviser Registrations</a>
+      </div>
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+-->
+<div class="dashboard-wrapper">
+  <!-- GMS Dashboard Toolbar with Right-side Dropdown -->
+  <mat-toolbar color="primary">
+    <span>GMS Dashboard</span>
+    <span class="spacer"></span>
+
+    <mat-form-field appearance="fill" class="role-selector">
+      <mat-label>Select Role</mat-label>
+      <mat-select [(value)]="selectedRole">
+        <mat-option value="user">GMS User</mat-option>
+        <mat-option value="admin">GMS Admin</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </mat-toolbar>
+
+  <!-- Admin Layout -->
+  <div *ngIf="selectedRole === 'admin'" class="admin-section">
+    <mat-sidenav-container class="example-container">
+      <mat-sidenav #sidenav mode="over" [(opened)]="showSidebar" class="custom-sidenav">
+        <div class="sidebar">
+          <h3>Grievance</h3>
+          <ul>
+            <li><a routerLink="#">-- View Complain</a></li>
+            <li><a routerLink="/gms/user-page">-- Forward Complain</a></li>
+            <li><a routerLink="/gms/grievance-display">-- MyGrievances</a></li>
+          </ul>
+
+          <h3>Suggestion</h3>
+          <ul>
+            <li><a routerLink="/gms/suggestion-user">-- MySuggestions</a></li>
+            <li><a routerLink="/gms/check-suggestion">-- View Suggestion</a></li>
+          </ul>
+        </div>
+      </mat-sidenav>
+
+      <mat-sidenav-content>
+        <mat-toolbar color="accent">
+          <button mat-icon-button (click)="toggleSidebar()"><mat-icon>menu</mat-icon></button>
+          <span>GMS Admin Panel</span>
+          <span class="example-spacer"></span>
+          <button mat-icon-button><mat-icon>notifications</mat-icon></button>
+          <button mat-icon-button><mat-icon>logout</mat-icon></button>
+        </mat-toolbar>
+
+        <div class="main-content">
+          <router-outlet></router-outlet>
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>
+
+  <!-- User Layout -->
+  <div *ngIf="selectedRole === 'user'" class="user-section">
+    <mat-sidenav-container class="sidenav-container">
+      <mat-sidenav #drawer mode="side" opened class="sidenav">
+        <mat-nav-list>
+          <mat-list-item (click)="toggleGrievance()" class="dropdown-toggle">
+            <mat-icon>expand_more</mat-icon>
+            <span>Grievance</span>
+          </mat-list-item>
+          <div *ngIf="grievanceExpanded" class="dropdown-content">
+            <a mat-list-item routerLink="/gms/check-status">Check Status</a>
+            <a mat-list-item routerLink="/gms/user-page">Registration</a>
+          </div>
+
+          <mat-list-item (click)="toggleAdditional()" class="dropdown-toggle">
+            <mat-icon>expand_more</mat-icon>
+            <span>Additional Components</span>
+          </mat-list-item>
+          <div *ngIf="additionalExpanded" class="dropdown-content">
+            <a mat-list-item routerLink="/gms/login-search">Login Search</a>
+            <a mat-list-item routerLink="/gms/student-basic">Student Basic</a>
+            <a mat-list-item routerLink="/gms/student-personal">Student Personal</a>
+            <a mat-list-item routerLink="/gms/table-id">Table ID</a>
+            <a mat-list-item routerLink="/gms/complaint-registration">Complaint Registration</a>
+            <a mat-list-item routerLink="/gms/suggestion">Suggestion</a>
+            <a mat-list-item routerLink="/gms/view-adviser">Adviser Registrations</a>
+          </div>
+        </mat-nav-list>
+      </mat-sidenav>
+
+      <mat-sidenav-content>
+        <mat-toolbar color="accent">
+          <span>GMS User Panel</span>
+        </mat-toolbar>
+        <div class="content">
+          <router-outlet></router-outlet>
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>
+</div>

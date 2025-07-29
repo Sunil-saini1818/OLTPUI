@@ -1,0 +1,38 @@
+<p>grievance-display works!</p>
+<div class="grievance-container">
+  <h2>Display Grievances</h2>
+
+  <form [formGroup]="grievanceForm">
+    <label for="department">Select Department:</label>
+    <select formControlName="department" id="department">
+      <option value="">-- Select Department --</option>
+      <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+    </select>
+    <button type="button" (click)="loadData()">View Grievances</button>
+  </form>
+
+  <table *ngIf="grievances.length > 0" class="grievance-table">
+    <thead>
+      <tr>
+        <th>Complaint ID</th>
+        <th>Type</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let g of grievances">
+        <td>{{ g.complaintId }}</td>
+        <td>{{ g.complaintType }}</td>
+        <td>{{ g.complaintDate | date: 'mediumDate' }}</td>
+        <td>{{ g.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="grievances.length > 0" class="count-info">
+    <p><strong>Total:</strong> {{ total }}</p>
+    <p><strong>Active:</strong> {{ active }}</p>
+    <p><strong>Closed:</strong> {{ closed }}</p>
+  </div>
+</div>

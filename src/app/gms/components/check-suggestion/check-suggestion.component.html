@@ -1,0 +1,22 @@
+<div class="container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label for="sid">Enter Suggestion ID:</label>
+    <input id="sid" formControlName="sid" />
+    <button type="submit">Check</button>
+  </form>
+
+  <div *ngIf="suggestion">
+    <h3>Suggestion Details</h3>
+    <table border="1">
+      <tr><th>ID</th><td>{{ suggestion.suggestionId }}</td></tr>
+      <tr><th>Title</th><td>{{ suggestion.suggestionTitle }}</td></tr>
+      <tr><th>Date</th><td>{{ suggestion.suggestionDate }}</td></tr>
+      <tr><th>Status</th><td>{{ suggestion.status }}</td></tr>
+      <tr><th>Reminder</th><td>{{ suggestion.reminder }}</td></tr>
+    </table>
+  </div>
+
+  <div *ngIf="notFound" style="color: red;">
+    Suggestion not found for given ID.
+  </div>
+</div>
