@@ -1,0 +1,15 @@
+<div class="budget-card">
+  <h2>Budget Breakdown</h2>
+
+  <table class="budget-table">
+    <tr *ngFor="let item of budgetFields">
+      <td class="label">{{ item.label }}</td>
+      <td class="value">{{ budgetData[item.key] || '—' }}</td>
+    </tr>
+  </table>
+
+  <div class="button-row">
+    <button class="btn approve" (click)="onApprove()">Approve</button>
+    <button class="btn reject" (click)="onReject()">Reject</button>
+  </div>
+</div>

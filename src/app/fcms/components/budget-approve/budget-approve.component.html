@@ -1,0 +1,55 @@
+<div class="form">
+  <p class="title">Department</p>
+
+  <!-- Department Dropdown -->
+  <select class="selectOneMenu" [(ngModel)]="selectedDept" (change)="onDeptChange()">
+    <option disabled value="">-- Select Department --</option>
+    <option value="IT">IT</option>
+    <option value="CSE">CSE</option>
+    <option value="1">1</option>
+  </select>
+
+  <button class="commandExButton" (click)="viewRequests()">VIEW</button>
+
+  <!-- Budget Request Table -->
+  <table class="dataTableEx" *ngIf="budgetRequests.length > 0">
+    <thead>
+      <tr>
+        <th>ReqId</th>
+        <th>Infrastructure</th>
+        <th>Library</th>
+        <th>LabEquip</th>
+        <th>LabConsume</th>
+        <th>Salary</th>
+        <th>Maintenance</th>
+        <th>Research</th>
+        <th>Travel</th>
+        <th>Misc</th>
+        <th>Other</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of budgetRequests">
+        <td>{{ item.reqId }}</td>
+        <td>{{ item.infrastructure }}</td>
+        <td>{{ item.library }}</td>
+        <td>{{ item.labEquip }}</td>
+        <td>{{ item.labConsume }}</td>
+        <td>{{ item.salary }}</td>
+        <td>{{ item.maintenance }}</td>
+        <td>{{ item.research }}</td>
+        <td>{{ item.travel }}</td>
+        <td>{{ item.misc }}</td>
+        <td>{{ item.other }}</td>
+        <td>
+          <button class="commandExButton" (click)="approve(item)">Approve</button>
+          <button class="commandExButton" (click)="reject(item)">Reject</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Approve all -->
+  <button class="commandExButton" (click)="approveAll()" style="left: 250px;">Approve All</button>
+</div>
