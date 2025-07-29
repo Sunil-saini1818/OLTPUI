@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { VehicleFeeVerificationService } from '../../services/VehicleFeeVerification/ehicle-fee-verification.service';
+import { VehicleFeeVerificationService } from '../../services/VehicleFeeVerification/vehicle-fee-verification.service';
 
 @Component({
   selector: 'app-vehicle-fee-verification',

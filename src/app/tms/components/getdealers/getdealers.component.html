@@ -1,0 +1,31 @@
+<div class="dealer-container">
+  <h2>Dealer Verification</h2>
+
+  <label for="collegeId">College ID:</label>
+  <input id="collegeId" [(ngModel)]="collegeId" placeholder="Enter College ID" />
+
+  <button (click)="fetchDealers()">Get Dealers</button>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <table *ngIf="dealers.length > 0">
+    <thead>
+      <tr>
+        <th>Dealer ID</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Contact No</th>
+        <th>College ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let dealer of dealers">
+        <td>{{ dealer.dealerId }}</td>
+        <td>{{ dealer.dealerName }}</td>
+        <td>{{ dealer.address }}</td>
+        <td>{{ dealer.dealerContactNo }}</td>
+        <td>{{ dealer.collegeId }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

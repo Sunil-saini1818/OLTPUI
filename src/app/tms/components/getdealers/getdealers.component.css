@@ -1,0 +1,102 @@
+.dealer-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px 40px;
+  background: #f7f9fc;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  text-align: center;
+}
+
+.dealer-container h2 {
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: #0257b3;
+  letter-spacing: 1.2px;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+input#collegeId {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+input#collegeId:focus {
+  border-color: #0560c2;
+  outline: none;
+}
+
+button {
+  background-color: #0256b1;
+  color: white;
+  font-weight: 600;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  margin-bottom: 25px;
+}
+
+button:hover {
+  background-color: #0455ac;
+}
+
+.error {
+  color: #d9534f;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: #0059b8;
+  color: white;
+  font-weight: 700;
+}
+
+thead th {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+tbody tr {
+  background-color: white;
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f2f6fc;
+}
+
+tbody tr:hover {
+  background-color: #d9eaff;
+}
+
+tbody td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  font-size: 15px;
+}
