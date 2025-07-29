@@ -1,0 +1,133 @@
+/* Ensure full viewport height and center content vertically/horizontally */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #f2f3f7, #e8ebf0);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main container centering and sizing */
+.staffs-container {
+  background-color: #ffffff;
+  padding: 35px 45px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  max-width: 1000px;
+
+  /* Center all children vertically and horizontally */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px; /* space between children */
+}
+
+/* Heading style unchanged */
+.staffs-container h2 {
+  font-size: 28px;
+  margin: 0;
+  color: #37474f;
+}
+
+/* Create a flex container effect for input + button to appear side-by-side and centered */
+.staffs-container input.input,
+.staffs-container button.button {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 8px 0 8px; /* equal horizontal spacing */
+  box-sizing: border-box;
+}
+
+.staffs-container input.input {
+  padding: 10px 15px;
+  width: 250px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.staffs-container input.input:focus {
+  border-color: #64b5f6;
+  box-shadow: 0 0 5px rgba(100, 181, 246, 0.5);
+}
+
+.staffs-container button.button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #64b5f6;
+  color: white;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  height: 44px; /* approximate input height for vertical alignment */
+  line-height: normal;
+}
+
+.staffs-container button.button:hover {
+  background-color: #42a5f5;
+}
+
+/* To center input and button group horizontally inside .staffs-container */
+.staffs-container input.input, 
+.staffs-container button.button {
+  /* Make them inline-block for side-by-side */
+}
+
+.staffs-container .error {
+  color: #e53935;
+  font-weight: bold;
+  margin-top: 15px;
+  width: 100%; /* full width to align below input/button */
+}
+
+/* Table styling */
+.staffs-container table {
+  margin-top: 25px;
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 4px 8px rgba(194, 18, 62, 0.1);
+}
+
+.staffs-container th,
+.staffs-container td {
+  padding: 12px 15px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+}
+
+.staffs-container th {
+  background-color: #e3f2fd;
+  color: #7d27ce8e;
+  font-weight: 600;
+}
+
+.staffs-container td {
+  background-color: #619bb6;
+}
+
+.staffs-container img {
+  border-radius: 8px;
+  max-width: 100px;
+  height: auto;
+  box-shadow: 0 2px 6px rgba(18, 207, 128, 0.13);
+}
+
+/* Responsive tweak: stack input and button on small screens */
+@media (max-width: 600px) {
+  .staffs-container input.input,
+  .staffs-container button.button {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    height: 42px;
+  }
+}

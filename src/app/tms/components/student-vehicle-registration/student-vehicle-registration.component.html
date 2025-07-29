@@ -1,0 +1,35 @@
+<mat-card class="registration-card">
+  <h2>Student Vehicle Registration</h2>
+
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>College ID</mat-label>
+      <input matInput placeholder="Enter College ID" formControlName="collegeId" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Route</mat-label>
+      <mat-select formControlName="route">
+        <mat-option *ngFor="let route of routeList" [value]="route">{{ route }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Stop</mat-label>
+      <mat-select formControlName="stop">
+        <mat-option *ngFor="let stop of stopList" [value]="stop">{{ stop }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Registration ID</mat-label>
+      <mat-select formControlName="regId">
+        <mat-option *ngFor="let reg of regIdList" [value]="reg">{{ reg }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <button mat-raised-button color="primary" type="submit">Submit</button>
+  </form>
+</mat-card>

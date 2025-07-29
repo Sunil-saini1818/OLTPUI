@@ -1,0 +1,40 @@
+<div class="form-container">
+  <h2>Maintenance Display</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline">
+      <input matInput placeholder="Registration Number *" [(ngModel)]="regnNo" name="regnNo" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <input matInput type="number" placeholder="Coupon Number" [(ngModel)]="couponNo" name="couponNo" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <input matInput type="datetime-local" placeholder="Service Date *" [(ngModel)]="serviceDate" name="serviceDate" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <input matInput type="number" placeholder="Kilometers *" [(ngModel)]="kms" name="kms" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <input matInput placeholder="Servicing Code *" [(ngModel)]="servicingCode" name="servicingCode" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <input matInput placeholder="College ID" [(ngModel)]="collegeId" name="collegeId" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">Submit</button>
+  </form>
+
+  <div *ngIf="errorMessage" style="color: red; margin-top: 10px;">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="showResult && result" class="result-box">
+    <h3>Response:</h3>
+    <pre>{{ result }}</pre>
+  </div>
+</div>

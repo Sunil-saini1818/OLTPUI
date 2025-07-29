@@ -1,0 +1,26 @@
+<div class="container">
+  <h2>Vehicle Fee Verification</h2>
+
+  <form (ngSubmit)="verifyVehicleFee()" #vehicleForm="ngForm">
+    <label>Registration No:</label>
+    <input type="text" [(ngModel)]="regNo" name="regNo" required>
+
+    <label>College ID:</label>
+    <input type="text" [(ngModel)]="collegeId" name="collegeId" required>
+
+    <label>Session:</label>
+    <input type="text" [(ngModel)]="session" name="session" required>
+
+    <label>Stop Code:</label>
+    <input type="text" [(ngModel)]="stopCode" name="stopCode" required>
+
+    <button type="submit">Verify</button>
+  </form>
+
+  <p *ngIf="message">{{ message }}</p>
+
+  <div *ngIf="vehicleData">
+    <h4>Vehicle Data:</h4>
+    <pre>{{ vehicleData | json }}</pre>
+  </div>
+</div>

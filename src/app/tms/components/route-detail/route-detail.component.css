@@ -1,0 +1,179 @@
+.container {
+  max-width: 680px;
+  margin: 48px auto;
+  padding: 32px 24px 40px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f0f4ff 85%, #d3defc 100%);
+  box-shadow: 0 8px 32px rgba(56, 91, 223, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  font-family: "Roboto", "Arial", sans-serif;
+  color: #2e3561;
+}
+
+.heading {
+  font-weight: 700;
+  font-size: 2.2rem;
+  letter-spacing: 1.9px;
+  text-align: center;
+  color: #1f2a63;
+  margin: 0;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.full-width {
+  width: 100%;
+  border-radius: 10px;
+  background: #fff !important;
+}
+
+/* Angular Material mat-form-field overrides for clarity */
+mat-form-field.full-width {
+  background: #ffffff !important;
+  border-radius: 10px;
+}
+
+mat-form-field.full-width .mat-form-field-outline {
+  border-color: #bbc9ff;
+  border-width: 2px;
+  border-radius: 10px;
+}
+
+mat-form-field.full-width.mat-focused .mat-form-field-outline-thick {
+  border-color: #3f51b5 !important;
+}
+
+.mat-form-field-label {
+  color: #5c6bc0 !important;
+  font-weight: 500;
+}
+
+/* Button Group */
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+button[mat-raised-button] {
+  padding: 12px 26px;
+  font-weight: 600;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #5c6bc0 75%, #3949ab 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(63, 81, 181, 0.12);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+button[mat-raised-button]:hover,
+button[mat-raised-button]:focus {
+  background: #2f3fbd;
+  box-shadow: 0 6px 22px rgba(63, 81, 181, 0.25);
+  outline: none;
+  cursor: pointer;
+}
+
+button[mat-button][color="warn"] {
+  padding: 10px 24px;
+  color: #bf360c !important;
+  font-weight: 600;
+}
+
+button[mat-button][color="warn"]:hover {
+  background-color: rgba(191, 54, 12, 0.1);
+  cursor: pointer;
+  outline: none;
+}
+
+/* Table styles */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(56, 97, 251, 0.07);
+  background: #fff;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  font-size: 1rem;
+  color: #28304e;
+  min-width: 600px;
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* Header styling */
+.custom-table th {
+  background: #f0f4ff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1a237e;
+  border-bottom: none;
+  user-select: none;
+}
+
+/* Rows with subtle shadow and rounded corners */
+.custom-table tr.mat-row {
+  background: #fcfcfc;
+  box-shadow: 0 2px 8px rgba(43, 53, 87, 0.06);
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+/* Apply border-radius on first and last cell per row */
+.custom-table tr.mat-row td:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.custom-table tr.mat-row td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Row hover effect */
+.custom-table tr.mat-row:hover {
+  background: #e7eefc;
+  box-shadow: 0 6px 22px rgba(56, 97, 251, 0.14);
+  cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 720px) {
+  .container {
+    max-width: 90vw;
+    padding: 24px 16px 32px 16px;
+    border-radius: 10px;
+  }
+
+  .custom-table {
+    font-size: 0.9rem;
+    min-width: unset;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  button[mat-raised-button], button[mat-button] {
+    width: 100%;
+  }
+
+}
