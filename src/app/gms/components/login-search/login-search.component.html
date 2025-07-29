@@ -1,0 +1,22 @@
+<p>login-search works!</p>
+<div class="form-container">
+  <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+    <h2>Search Login Details</h2>
+
+    <label for="userid">User ID:</label>
+    <input formControlName="userid" type="text" placeholder="Enter User ID" />
+
+    <button type="submit">Search</button>
+  </form>
+
+  <div *ngIf="loading">🔄 Loading...</div>
+  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+  <div *ngIf="loginData" class="result-box">
+    <h3>Login Details</h3>
+    <p><strong>Login ID:</strong> {{ loginData.loginId }}</p>
+    <p><strong>Password:</strong> {{ loginData.pasword }}</p>
+    <p><strong>Status:</strong> {{ loginData.status }}</p>
+    <p><strong>ID Type:</strong> {{ loginData.idType }}</p>
+  </div>
+</div>

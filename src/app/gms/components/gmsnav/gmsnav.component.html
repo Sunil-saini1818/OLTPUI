@@ -1,0 +1,44 @@
+<p>gmsnav works!</p>
+<mat-sidenav-container class="example-container">
+  <!-- Sidebar -->
+  <mat-sidenav #sidenav mode="over" [(opened)]="showSidebar" class="custom-sidenav">
+    <div class="sidebar">
+      <h3>Grievance</h3>
+      <ul>
+        <li><a routerLink="#">-- View Complain</a></li>
+        <li><a routerLink="/gms/user-page">-- Forward Complain</a></li>
+        <li><a routerLink="/gms/grievance-display">-- MyGrievances</a></li>
+      </ul>
+
+      <h3>Suggestion</h3>
+      <ul>
+        <li><a routerLink="/gms/suggestion-user">-- MySuggestions</a></li>
+        <li><a routerLink="/gms/check-suggestion">-- View Suggestion</a></li>
+      </ul>
+    </div>
+  </mat-sidenav>
+
+  <!-- Top Toolbar -->
+  <mat-toolbar color="primary">
+    <mat-menu #adminMenu="matMenu">
+      <button mat-menu-item (click)="toggleSidebar()">Open Sidebar</button>
+      <button mat-menu-item routerLink="/gms/mygrievances">MyGrievances</button>
+      <button mat-menu-item routerLink="/gms/suggestion-user">MySuggestions</button>
+      <button mat-menu-item>Logout</button>
+    </mat-menu>
+
+    <button mat-button [matMenuTriggerFor]="adminMenu">
+      GMSadmin <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+
+    <span class="example-spacer"></span>
+
+    <button mat-icon-button><mat-icon>notifications</mat-icon></button>
+    <button mat-icon-button><mat-icon>logout</mat-icon></button>
+  </mat-toolbar>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <router-outlet></router-outlet>
+  </div>
+</mat-sidenav-container>

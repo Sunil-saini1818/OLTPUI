@@ -1,0 +1,28 @@
+<p>student-personal works!</p>
+<div class="student-container">
+  <form [formGroup]="studentForm" (ngSubmit)="fetchStudent()">
+    <h2>Find Student Personal Details</h2>
+    
+    <label for="userid">Student ID:</label>
+    <input formControlName="userid" placeholder="Enter Student ID" />
+
+    <button type="submit">Search</button>
+  </form>
+
+  <div *ngIf="loading">🔄 Loading...</div>
+  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+  <div *ngIf="studentData" class="result">
+    <h3>Student Details</h3>
+    <p><strong>Student ID:</strong> {{ studentData.studentId }}</p>
+    <p><strong>Date of Birth:</strong> {{ studentData.dateOfBirth | date }}</p>
+    <p><strong>Father's Name:</strong> {{ studentData.fatherName }}</p>
+    <p><strong>Mother's Name:</strong> {{ studentData.motherName }}</p>
+    <p><strong>Guardian Name:</strong> {{ studentData.guardianName }}</p>
+    <p><strong>Gender:</strong> {{ studentData.gender }}</p>
+    <p><strong>Permanent Address:</strong> {{ studentData.permanentAddress }}</p>
+    <p><strong>Correspondence Address:</strong> {{ studentData.correspondenceAddress }}</p>
+    <p><strong>Email:</strong> {{ studentData.emailId }}</p>
+    <p><strong>Phone:</strong> {{ studentData.phoneNo }}</p>
+  </div>
+</div>

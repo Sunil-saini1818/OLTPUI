@@ -1,0 +1,39 @@
+<p>suggestion works!</p>
+<div class="container">
+  <h2 style="text-align: center;">Display Suggestions</h2>
+
+  <div style="text-align: center; margin-bottom: 1rem;">
+    <label for="deptSelect"><strong>Select Department:</strong></label>
+    <select id="deptSelect" [(ngModel)]="selectedDept" (change)="onDepartmentChange(selectedDept)">
+      <option value="">-- Select --</option>
+      <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+    </select>
+  </div>
+
+  <div *ngIf="selectedDept">
+    <table border="1" style="width: 100%; text-align: center; background: #f1f2f6;">
+      <thead>
+        <tr style="background-color: #8080c0; color: white;">
+          <th>Suggestion ID</th>
+          <th>Title</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let suggestion of suggestionList">
+          <td>{{ suggestion.suggestionId }}</td>
+          <td>{{ suggestion.suggestionTitle }}</td>
+          <td>{{ suggestion.suggestionDate | date }}</td>
+          <td>{{ suggestion.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 1rem; text-align: center;">
+      <p><strong>Total Suggestions:</strong> {{ suggestionList.length }}</p>
+      <p><strong>open:</strong> {{ activeList.length }}</p>
+      <p><strong>pending:</strong> {{ closedList.length }}</p>
+    </div>
+  </div>
+</div>

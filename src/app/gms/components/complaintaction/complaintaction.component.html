@@ -1,0 +1,29 @@
+<<p>complaintaction works!</p>
+<div class="container">
+  <h3>Get Complaint Actions</h3>
+
+  <input [(ngModel)]="complaintId" placeholder="Enter Complaint ID (e.g. C123)" class="input" />
+  <button (click)="fetchActions()">Fetch</button>
+
+  <div *ngIf="loading" class="info">Loading...</div>
+  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+  <table *ngIf="complaintActions.length > 0" class="action-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Action Taken</th>
+        <th>Action Date</th>
+        <th>Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let action of complaintActions; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ action.actionTaken }}</td>
+        <td>{{ action.actionDate | date: 'short' }}</td>
+        <td>{{ action.remarks }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

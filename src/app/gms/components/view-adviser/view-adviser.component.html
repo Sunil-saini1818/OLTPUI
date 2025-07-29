@@ -1,0 +1,37 @@
+<p>view-adviser works!</p>
+<div class="container">
+  <h1 class="heading">View Adviser Registrations</h1>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <table *ngIf="adviserRegistrations.length > 0; else noData" class="main-table">
+    <thead>
+      <tr>
+        <th>User Name</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Contact No</th>
+        <th>User Type</th>
+        <th>Suggestions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let adviser of adviserRegistrations">
+        <td>{{ adviser.userName }}</td>
+        <td>{{ adviser.emailId }}</td>
+        <td>{{ adviser.gender }}</td>
+        <td>{{ adviser.contactNo }}</td>
+        <td>{{ adviser.userType }}</td>
+        <td>
+          {{ adviser.suggestionregList && adviser.suggestionregList.length > 0 
+            ? adviser.suggestionregList.length + ' suggestion(s)' 
+            : 'N/A' }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noData>
+    <p class="no-data">No adviser registrations found.</p>
+  </ng-template>
+</div>
