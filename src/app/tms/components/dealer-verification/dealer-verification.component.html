@@ -1,0 +1,36 @@
+<div class="container">
+  <h2>Dealer Verification</h2>
+
+  <label for="dealerId">Dealer Id</label><br />
+  <input
+    type="text"
+    id="dealerId"
+    [formControl]="selectedDealerId"
+    placeholder="Enter Dealer Id"
+    required
+  /><br />
+  <div
+    *ngIf="
+      selectedDealerId.invalid &&
+      (selectedDealerId.dirty || selectedDealerId.touched)
+    "
+    style="color: red;"
+  >
+    Please enter a dealer id
+  </div>
+
+  <button (click)="getDealerDetails()" [disabled]="!selectedDealerId.valid">
+    Get Details
+  </button>
+
+  <div *ngIf="errorMsg" style="color: red; margin-top: 10px;">{{ errorMsg }}</div>
+
+  <div *ngIf="dealerDetails" class="dealer-details" style="margin-top: 20px;">
+    <h3>Dealer Details</h3>
+    <p><strong>Dealer Id:</strong> {{ dealerDetails.dealerId }}</p>
+    <p><strong>Name:</strong> {{ dealerDetails.dealerName }}</p>
+    <p><strong>Address:</strong> {{ dealerDetails.address }}</p>
+    <p><strong>Phone:</strong> {{ dealerDetails.dealerContactNo}}</p>
+    <!-- Add more fields as needed -->
+  </div>
+</div>

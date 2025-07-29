@@ -6,6 +6,10 @@ import { StaffDetailComponent } from './components/staff-detail/staff-detail.com
 import { MaintainanceDisplayComponent } from './components/maintainance-display/maintainance-display.component';
 import { StaffsComponent } from './components/staffs/staffs.component';
 import { VehicleFeeVerificationComponent } from './components/vehicle-fee-verification/vehicle-fee-verification.component';
+import { ChangePasswordComponent } from './components/change-password/change-password.component';
+import { DealerRegComponent } from './components/dealer-reg/dealer-reg.component';
+import { DealerVerificationComponent } from './components/dealer-verification/dealer-verification.component';
+import { GetdealersComponent } from './components/getdealers/getdealers.component';
 
 const routes: Routes = [
   {
@@ -18,6 +22,10 @@ const routes: Routes = [
       { path: 'staff-detail', component: StaffDetailComponent },
       { path: 'maintainance-display', component: MaintainanceDisplayComponent },
       { path: 'staffs', component: StaffsComponent },
+      { path: 'change-password', component: ChangePasswordComponent},
+      { path: 'dealer-reg', component: DealerRegComponent},
+      { path: 'dealer-verification', component: DealerVerificationComponent},
+      { path: 'getdealers', component: GetdealersComponent}
     ],
   },
 ];

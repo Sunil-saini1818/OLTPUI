@@ -7,7 +7,7 @@ import baseUrl from '../helper';
   providedIn: 'root'
 })
 export class VehicleFeeVerificationService {
-//  private baseUrl = 'http://localhost:8090/feeReg/getvehiclefee';
+ // private baseUrl = 'http://localhost:8090/feeReg/getvehiclefee';
 
   constructor(private http: HttpClient) {}
 
@@ -16,4 +16,3 @@ export class VehicleFeeVerificationService {
     return this.http.get<any>(url);
   }
 }
-

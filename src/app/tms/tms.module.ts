@@ -19,6 +19,10 @@ import { MaintainanceDisplayComponent } from './components/maintainance-display/
 import { VehicleMaintainanceComponent } from './components/vehicle-maintainance/vehicle-maintainance.component';
 import { RouteDetailComponent } from './components/route-detail/route-detail.component';
 import { VehicleFeeVerificationComponent } from './components/vehicle-fee-verification/vehicle-fee-verification.component';
+import { ChangePasswordComponent } from './components/change-password/change-password.component';
+import { GetdealersComponent } from './components/getdealers/getdealers.component';
+import { DealerRegComponent } from './components/dealer-reg/dealer-reg.component';
+import { DealerVerificationComponent } from './components/dealer-verification/dealer-verification.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +34,10 @@ MaintainanceDisplayComponent,
 VehicleMaintainanceComponent,
 RouteDetailComponent,
 VehicleFeeVerificationComponent,
+DealerVerificationComponent,
+    DealerRegComponent,
+    GetdealersComponent,
+   ChangePasswordComponent
 
 
   ],
