@@ -1,0 +1,79 @@
+/* Container to center everything */
+.form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background: #f7f9fc;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+}
+
+/* Table styling */
+.form table {
+  border-collapse: collapse;
+  width: 600px;
+  max-width: 90vw;
+  background: white;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Header row */
+.form table tr:first-child td {
+  background: #007BFF;
+  color: white;
+  font-size: 1.5rem;
+  padding: 20px 0;
+  font-weight: 700;
+}
+
+/* Cells styling */
+.form table td {
+  padding: 12px 20px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 1rem;
+  color: #333;
+  vertical-align: middle;
+  width: 50%;
+}
+
+/* Left column bold */
+.form table td:first-child {
+  font-weight: 600;
+  color: #555;
+  background: #f9f9f9;
+}
+
+/* Hover effect on rows */
+.form table tr:hover td {
+  background: #f1faff;
+}
+
+/* Buttons container */
+.form table tr:last-child td {
+  text-align: center;
+  padding: 20px;
+  background: #f9f9f9;
+}
+
+/* Buttons styling */
+.form button {
+  background: #007BFF;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  margin: 0 10px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,123,255,0.2);
+}
+
+.form button:hover {
+  background: #0056b3;
+  box-shadow: 0 6px 12px rgba(0,86,179,0.3);
+}

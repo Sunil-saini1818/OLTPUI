@@ -1,0 +1,74 @@
+/* Container centers content vertically and horizontally */
+.form-container {
+  max-width: 400px;
+  margin: 50px auto;         /* center horizontally + some space from top */
+  padding: 30px 25px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;        /* center-align all text inside */
+}
+
+/* Heading style */
+.form-container h3 {
+  margin-bottom: 25px;
+  color: #333;
+  font-weight: 600;
+}
+
+/* Each form group spacing */
+.form-group {
+  margin-bottom: 20px;
+  text-align: left; /* labels and selects aligned left inside container */
+}
+
+/* Label style */
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #555;
+}
+
+/* Select dropdown styling */
+.form-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1.5px solid #ccc;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+/* Focus style for select */
+.form-group select:focus {
+  border-color: #007BFF;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
+
+/* Submit button styling */
+.submit-btn {
+  background-color: #007BFF;
+  border: none;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Hover effect for submit button */
+.submit-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive: smaller width on small screens */
+@media (max-width: 480px) {
+  .form-container {
+    margin: 20px;
+    padding: 20px;
+  }
+}

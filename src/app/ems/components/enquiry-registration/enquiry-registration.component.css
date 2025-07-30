@@ -1,0 +1,128 @@
+/* Center the whole form container */
+form {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 25px 30px;
+  background: #f0f4f8;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Center table and make it full width */
+form table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+
+/* Center all text inside the form */
+form td {
+  padding: 12px 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Style the labels */
+form label {
+  font-weight: 600;
+  color: #333;
+  display: inline-block;
+  width: 140px;
+  text-align: right;
+  padding-right: 10px;
+  font-size: 1rem;
+}
+
+/* Style selects, textarea, input file */
+form select,
+form textarea,
+form input[type="file"] {
+  width: 70%;
+  padding: 8px 10px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+/* Focus effect */
+form select:focus,
+form textarea:focus,
+form input[type="file"]:focus {
+  border-color: #007BFF;
+  outline: none;
+  box-shadow: 0 0 5px #007BFF;
+}
+
+/* Textarea styling */
+form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Style the submit button */
+form button[type="submit"] {
+  background: #007BFF;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+/* Disabled button style */
+form button[disabled] {
+  background: #a0c5f8;
+  cursor: not-allowed;
+}
+
+/* Hover effect for submit button */
+form button[type="submit"]:hover:not([disabled]) {
+  background: #0056b3;
+}
+
+/* Style the back button */
+form button[type="button"] {
+  background: #6c757d; /* Neutral gray */
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-left: 15px; /* Spacing between buttons */
+  margin-top: 10px;
+}
+
+/* Hover effect for back button */
+form button[type="button"]:hover {
+  background: #5a6268;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  form label {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 6px;
+  }
+
+  form select,
+  form textarea,
+  form input[type="file"] {
+    width: 100%;
+  }
+
+  form td {
+    text-align: left;
+    padding: 8px 0;
+  }
+}

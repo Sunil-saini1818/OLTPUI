@@ -1,0 +1,56 @@
+<div class="form" style="text-align: center;">
+  <table style="margin: 0 auto;">
+    <tr>
+      <td colspan="2" align="center" height="78">
+        <p><font size="+2"><b>{{ enquiryBundle.heading2 }}</b></font></p>
+      </td>
+    </tr>
+
+    <tr>
+      <td>{{ enquiryBundle.Eid }}</td>
+      <td>{{ enquiry?.enquiryId }}</td>
+    </tr>
+
+    <tr>
+      <td>{{ enquiryBundle.Etype }}</td>
+      <td>{{ enquiry?.realatedDept }}</td>
+    </tr>
+
+    <tr>
+      <td>{{ enquiryBundle.Edesc }}</td>
+      <td>{{ enquiry?.enquiryDesc }}</td>
+    </tr>
+
+    <tr>
+      <td>{{ enquiryBundle.edate }}</td>
+      <td>{{ enquiry?.enquiryDate }}</td>
+    </tr>
+
+    <tr>
+      <td>{{ enquiryBundle.Eaction }}</td>
+      <td>{{ enquiry?.enquiryAction }}</td>
+    </tr>
+
+    <tr>
+      <td>{{ enquiryBundle.college }}</td>
+      <td>{{ enquiry?.collegeId }}</td>
+    </tr>
+
+    <tr>
+      <td>{{ enquiryBundle.univ }}</td>
+      <td><!-- University not available in EnquiryRecord, maybe omit or add if exists --></td>
+    </tr>
+
+    <tr>
+      <td>{{ enquiryBundle.forward }}</td>
+      <td>{{ enquiry?.forwardTo }}</td>
+    </tr>
+
+    <tr>
+      <td colspan="2" align="center">
+        <button (click)="goHome()">Home</button>
+        <button (click)="goBack()">Back</button>
+      </td>
+    </tr>
+  </table>
+</div>

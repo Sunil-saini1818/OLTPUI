@@ -41,6 +41,13 @@ import { ResultComponent } from './components/result/result.component';
 import { GetAnswerComponent } from './components/get-answer/get-answer.component';
 import { NavComponent } from './components/nav/nav.component';
 import { TakeActionComponent } from './components/take-action/take-action.component';
+import { VisitorRegistrationComponent } from './components/visitor-registration/visitor-registration.component';
+import { VisitorListComponent } from './components/visitor-list/visitor-list.component';
+import { EnqAckComponent } from './components/enq-ack/enq-ack.component';
+import { EnquiryRegistrationComponent } from './components/enquiry-registration/enquiry-registration.component';
+import { EnquiryComponent } from './components/enquiry/enquiry.component';
+import { EnquiryConfirmationComponent } from './components/enquiry-confirmation/enquiry-confirmation.component';
+import { ListOfEnquiryComponent } from './components/list-of-enquiry/list-of-enquiry.component';
 
 
 
@@ -66,7 +73,14 @@ import { TakeActionComponent } from './components/take-action/take-action.compon
     ResultComponent,
     GetAnswerComponent,
     NavComponent,
-    TakeActionComponent
+    TakeActionComponent,
+    VisitorRegistrationComponent,
+    VisitorListComponent,
+    EnqAckComponent,
+    EnquiryRegistrationComponent,
+    EnquiryComponent,
+    EnquiryConfirmationComponent,
+    ListOfEnquiryComponent
   ],
   imports: [
     CommonModule,

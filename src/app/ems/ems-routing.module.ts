@@ -15,6 +15,7 @@ import { AcceptSurveyComponent } from './components/accept-survey/accept-survey.
 import { OldEnquiriesComponent } from './components/old-enquiries/old-enquiries.component';
 import { GetAnswerComponent } from './components/get-answer/get-answer.component';
 import { ResultComponent } from './components/result/result.component';
+import { EnquiryRegistrationComponent } from './components/enquiry-registration/enquiry-registration.component';
 
 // const routes: Routes = [
 //   { path: '', component: EmsComponent },   // default inside EMS
@@ -54,7 +55,8 @@ const routes: Routes = [
       {
         path: 'enquiry-answer/result',
         component: ResultComponent
-      }
+      },
+      { path: 'enquiry-registration', component: EnquiryRegistrationComponent },
     ]
   }
 ];
