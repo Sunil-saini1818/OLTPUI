@@ -1,0 +1,54 @@
+<form [formGroup]="enquiryForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+  <table>
+    <tr>
+      <td><label for="university">University</label></td>
+      <td>
+        <select id="university" formControlName="university" required (change)="onUniversityChange($event)">
+          <option value="" disabled>Select University</option>
+          <option *ngFor="let uni of universities" [value]="uni">{{ uni }}</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr>
+      <td><label for="college">College</label></td>
+      <td>
+        <select id="college" formControlName="college" required [disabled]="colleges.length === 0" (change)="onCollegeChange($event)">
+          <option value="" disabled>Select College</option>
+          <option *ngFor="let col of colleges" [value]="col">{{ col }}</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr>
+      <td><label for="department">Department</label></td>
+      <td>
+        <select id="department" formControlName="department" required [disabled]="departments.length === 0">
+          <option value="" disabled>Select Department</option>
+          <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr>
+      <td><label for="enquiryDescription">Enquiry Description</label></td>
+      <td>
+        <textarea id="enquiryDescription" formControlName="enquiryDescription" rows="4" cols="40" required></textarea>
+      </td>
+    </tr>
+
+    <tr>
+      <td><label for="file">File Upload</label></td>
+      <td>
+        <input type="file" id="file" (change)="onFileSelected($event)" />
+      </td>
+    </tr>
+
+    <tr>
+      <td colspan="2" style="text-align:center;">
+        <button type="submit" [disabled]="enquiryForm.invalid">Submit</button>
+        <button type="button" (click)="onBack()">Back</button>
+      </td>
+    </tr>
+  </table>
+</form>

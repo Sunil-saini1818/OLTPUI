@@ -1,0 +1,34 @@
+<div class="container">
+  <h2>Enquiry List</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Enquiry ID</th>
+        <th>Related Dept</th>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Visitor ID</th>
+        <th>Action</th>
+        <th>Forward To</th>
+        <th>Action Date</th>
+        <th>College ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let enquiry of enquiries">
+        <td>{{ enquiry.enquiryId }}</td>
+        <td>{{ enquiry.realatedDept }}</td>
+        <td>{{ enquiry.enquiryDate | date: 'medium' }}</td>
+        <td>{{ enquiry.enquiryDesc }}</td>
+        <td>{{ enquiry.visitorId }}</td>
+        <td>{{ enquiry.enquiryAction }}</td>
+        <td>{{ enquiry.forwardTo }}</td>
+        <td>{{ enquiry.actionDate | date: 'medium' }}</td>
+        <td>{{ enquiry.collegeId }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button (click)="goBack()">Back</button>
+</div>

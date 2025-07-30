@@ -1,0 +1,35 @@
+<h2>Visitor List</h2>
+
+<div *ngIf="loading">Loading visitors...</div>
+<div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+<table *ngIf="visitors.length > 0; else noVisitors" border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Visitor ID</th>
+      <th>Name</th>
+      <th>Sex</th>
+      <th>Address</th>
+      <th>Email</th>
+      <th>Contact Number</th>
+      <th>Date & Time</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let visitor of visitors">
+      <td>{{ visitor.visitorId }}</td>
+      <td>{{ visitor.firstName }} {{ visitor.lastName }}</td>
+      <td>{{ visitor.sex }}</td>
+      <td>{{ visitor.address }}</td>
+      <td>{{ visitor.emailId }}</td>
+      <td>{{ visitor.contactNumber }}</td>
+      <td>{{ visitor.dateTime | date: 'short' }}</td>
+      <td>{{ visitor.purpose }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #noVisitors>
+  <p>No visitors found.</p>
+</ng-template>

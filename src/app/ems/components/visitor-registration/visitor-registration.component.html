@@ -1,0 +1,69 @@
+<h2>Visitor Registration</h2>
+
+<form [formGroup]="visitorForm" (ngSubmit)="onSubmit()" novalidate>
+  <div>
+    <label for="firstName">First Name *</label><br />
+    <input id="firstName" formControlName="firstName" />
+    <div *ngIf="submitted && visitorForm.get('firstName')?.invalid" class="error">
+      <small *ngIf="visitorForm.get('firstName')?.errors?.['required']">First name is required.</small>
+      <small *ngIf="visitorForm.get('firstName')?.errors?.['pattern']">Only letters allowed.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="lastName">Last Name *</label><br />
+    <input id="lastName" formControlName="lastName" />
+    <div *ngIf="submitted && visitorForm.get('lastName')?.invalid" class="error">
+      <small *ngIf="visitorForm.get('lastName')?.errors?.['required']">Last name is required.</small>
+      <small *ngIf="visitorForm.get('lastName')?.errors?.['pattern']">Only letters allowed.</small>
+    </div>
+  </div>
+
+  <div>
+    <label>Sex</label><br />
+    <label><input type="radio" formControlName="sex" value="male" /> Male</label>
+    <label><input type="radio" formControlName="sex" value="female" /> Female</label>
+  </div>
+
+  <div>
+    <label for="contactNumber">Contact Number *</label><br />
+    <input id="contactNumber" formControlName="contactNumber" />
+    <div *ngIf="submitted && visitorForm.get('contactNumber')?.invalid" class="error">
+      <small *ngIf="visitorForm.get('contactNumber')?.errors?.['required']">Contact number is required.</small>
+      <small *ngIf="visitorForm.get('contactNumber')?.errors?.['pattern']">Only digits allowed.</small>
+      <small *ngIf="visitorForm.get('contactNumber')?.errors?.['minlength']">Minimum 10 digits required.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="emailId">Email *</label><br />
+    <input id="emailId" formControlName="emailId" />
+    <div *ngIf="submitted && visitorForm.get('emailId')?.invalid" class="error">
+      <small *ngIf="visitorForm.get('emailId')?.errors?.['required']">Email is required.</small>
+      <small *ngIf="visitorForm.get('emailId')?.errors?.['email']">Invalid email format.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="address">Address *</label><br />
+    <input id="address" formControlName="address" />
+    <div *ngIf="submitted && visitorForm.get('address')?.invalid" class="error">
+      <small *ngIf="visitorForm.get('address')?.errors?.['required']">Address is required.</small>
+      <small *ngIf="visitorForm.get('address')?.errors?.['pattern']">Only letters and numbers allowed.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="purpose">Purpose</label><br />
+    <input id="purpose" formControlName="purpose" />
+  </div>
+
+  <button type="submit">Submit</button>
+  <button type="button" (click)="onReset()">Reset</button>
+</form>
+
+<!-- ✅ Visitor ID Display Block -->
+<div *ngIf="generatedVisitorId" class="visitor-id-display" style="margin-top: 20px; padding: 10px; border: 1px solid green; color: green;">
+  <p><strong>Visitor registered successfully!</strong></p>
+  <p>Your Visitor ID is: <strong>{{ generatedVisitorId }}</strong></p>
+</div>

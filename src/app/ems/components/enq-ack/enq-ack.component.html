@@ -1,0 +1,21 @@
+<div class="form-container">
+  <h3>{{ reg.heading4 }}</h3>
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>{{ reg.College }}</label>
+      <select [(ngModel)]="selectedCollege" name="college" (change)="onCollegeChange($event)" required>
+        <option *ngFor="let college of collegename" [value]="college">{{ college }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{ reg.Department }}</label>
+      <select [(ngModel)]="selectedDepartment" name="department" required>
+        <option *ngFor="let department of departmentname" [value]="department">{{ department }}</option>
+      </select>
+    </div>
+
+    <button type="submit" class="submit-btn">Submit</button>
+  </form>
+</div>
