@@ -1,0 +1,19 @@
+<div class="oldenquiry-container">
+  <div class="form-group">
+    <label for="college"><b>College:</b></label>
+    <mat-select [(ngModel)]="selectedCollege" name="clg" id="college" placeholder="Select College">
+      <mat-option *ngFor="let clg of colleges" [value]="clg.value">{{ clg.viewValue }}</mat-option>
+    </mat-select>
+  </div>
+
+  <div class="form-group">
+    <label for="department"><b>Department:</b></label>
+    <mat-select [(ngModel)]="selectedDepartment" name="dept" id="department" placeholder="Select Department">
+      <mat-option *ngFor="let dept of departments" [value]="dept.value">{{ dept.viewValue }}</mat-option>
+    </mat-select>
+  </div>
+
+  <div class="submit-button">
+    <button mat-button color="primary">Submit</button>
+  </div>
+</div>

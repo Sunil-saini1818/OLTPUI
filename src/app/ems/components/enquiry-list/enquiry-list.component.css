@@ -1,0 +1,13 @@
+.container,
+section {
+  display: flex;
+  justify-content: center; /* centers horizontally */
+  align-items: center;     /* centers vertically if height is set */
+  flex-direction: column;  /* stack children vertically */
+  text-align: center;      /* center text inside */
+  margin-top: 20px;        /* some spacing from top */
+}
+
+.back-button {
+  margin-top: 20px; /* space above the button */
+}

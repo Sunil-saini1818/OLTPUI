@@ -1,0 +1,34 @@
+.result-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.title-row h3 {
+  margin: 0;
+}
+
+.result-text {
+  font-weight: bold;
+  color: #007bff;
+}
+  
+.button-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}

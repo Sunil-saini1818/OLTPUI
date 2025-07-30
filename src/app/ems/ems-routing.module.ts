@@ -12,6 +12,9 @@ import { FileUpdationComponent } from './components/file-updation/file-updation.
 import { GivenSurveyComponent } from './components/given-survey/given-survey.component';
 import { NotificationComponent } from './components/notification/notification.component';
 import { AcceptSurveyComponent } from './components/accept-survey/accept-survey.component';
+import { OldEnquiriesComponent } from './components/old-enquiries/old-enquiries.component';
+import { GetAnswerComponent } from './components/get-answer/get-answer.component';
+import { ResultComponent } from './components/result/result.component';
 
 // const routes: Routes = [
 //   { path: '', component: EmsComponent },   // default inside EMS
@@ -39,7 +42,19 @@ const routes: Routes = [
          { path: 'file-updation', component: FileUpdationComponent },
           { path: 'given-survey', component: GivenSurveyComponent },
           { path: 'notification', component: NotificationComponent},
-             { path: 'accept-survey', component:AcceptSurveyComponent}
+             { path: 'accept-survey', component:AcceptSurveyComponent},
+             {
+        path: 'view-enquiries',
+        component: OldEnquiriesComponent
+      },
+      {
+        path: 'enquiry-answer',
+        component: GetAnswerComponent
+      },
+      {
+        path: 'enquiry-answer/result',
+        component: ResultComponent
+      }
     ]
   }
 ];
