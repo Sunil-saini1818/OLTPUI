@@ -1,0 +1,61 @@
+/* Sidebar Styles */
+.sidebar {
+  width: 240px;
+  background: #ffffff;
+  padding: 1.5rem 1.2rem;
+  height: 100vh;
+  box-shadow: 3px 0 15px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10; /* Make sure it stays on top of content */
+}
+
+.sidebar h3 {
+  margin: 0 0 1rem 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #222;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 0.4rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.sidebar ul li {
+  margin-bottom: 0.8rem;
+}
+
+.sidebar ul li a {
+  display: block;
+  color: #4a4a4a;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: inset 0 0 0 0 transparent;
+}
+
+.sidebar ul li a:hover {
+  background-color: #e6f0ff;
+  color: #0056b3;
+  box-shadow: inset 3px 0 0 0 #007bff;
+  font-weight: 600;
+}
+
+.sidebar ul li a.active {
+  color: #004080;
+  background-color: #cce0ff;
+  box-shadow: inset 3px 0 0 0 #007bff;
+  font-weight: 700;
+}

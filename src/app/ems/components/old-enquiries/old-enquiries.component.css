@@ -1,0 +1,87 @@
+/* Container centers content vertically and horizontally */
+.oldenquiry-container {
+  max-width: 400px;
+  margin: 50px auto;         /* center horizontally + some space from top */
+  padding: 30px 25px;
+  background: #f9f9f9;       /* light gray background */
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;        /* center-align all text inside */
+}
+
+/* Form heading if you add one */
+.oldenquiry-container h3 {
+  margin-bottom: 25px;
+  color: #333;
+  font-weight: 600;
+}
+
+/* Each form group spacing and left-align label + select */
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;          /* left align inside container */
+}
+
+/* Label style */
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #555;
+}
+
+/* Angular Material mat-select overrides */
+mat-select {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1.5px solid #ccc;
+  font-size: 16px;
+  background-color: #fff;    /* white background for dropdown */
+  color: #222;               /* dark text */
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+mat-select:hover {
+  border-color: #007BFF;     /* blue border on hover */
+}
+
+mat-select.mat-focused {
+  border-color: #007BFF;
+  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
+
+/* Dropdown panel and option overrides */
+::ng-deep .mat-select-panel {
+  background-color: #fff !important;
+  color: #222 !important;
+}
+
+::ng-deep .mat-option {
+  font-size: 16px;
+  color: #222;
+}
+
+::ng-deep .mat-option:hover {
+  background-color: #e6f0ff !important; /* subtle light blue hover */
+}
+
+/* Selected text inside the mat-select */
+.mat-select-value-text {
+  color: #222 !important;
+}
+
+/* Placeholder style */
+.mat-select-placeholder {
+  color: #999;
+}
+
+/* Responsive: smaller width on small screens */
+@media (max-width: 480px) {
+  .oldenquiry-container {
+    margin: 20px;
+    padding: 20px;
+  }
+}

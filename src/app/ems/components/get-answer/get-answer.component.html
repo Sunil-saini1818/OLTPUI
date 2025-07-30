@@ -1,0 +1,22 @@
+<div class="result-container">
+  <div class="form-container">
+    <form class="id-form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="enquiryId"><b>Enter your Enquiry Id:</b></label>
+        <mat-form-field class="id" appearance="fill">
+          <mat-label>Enquiry Id</mat-label>
+          <input matInput [(ngModel)]="enquiryId" name="enquiryId" required />
+        </mat-form-field>
+      </div>
+
+      <div *ngIf="errorMessage" style="color:red; margin-bottom:10px;">
+        {{ errorMessage }}
+      </div>
+
+      <div class="button-group">
+        <button mat-raised-button color="primary" type="submit">Get Answer</button>
+        <button mat-raised-button color="primary" type="button" (click)="router.navigate([''])">Back</button>
+      </div>
+    </form>
+  </div>
+</div>

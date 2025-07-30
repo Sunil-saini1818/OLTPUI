@@ -34,6 +34,13 @@ import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { SuccessfulltransactionComponent } from './components/successfulltransaction/successfulltransaction.component';
+import { EnquiryListComponent } from './components/enquiry-list/enquiry-list.component';
+import { SuccessComponent } from './components/success/success.component';
+import { OldEnquiriesComponent } from './components/old-enquiries/old-enquiries.component';
+import { ResultComponent } from './components/result/result.component';
+import { GetAnswerComponent } from './components/get-answer/get-answer.component';
+import { NavComponent } from './components/nav/nav.component';
+import { TakeActionComponent } from './components/take-action/take-action.component';
 
 
 
@@ -52,7 +59,14 @@ import { SuccessfulltransactionComponent } from './components/successfulltransac
     CountDownComponent,
     NotificationComponent,
     AcceptSurveyComponent,
-    SuccessfulltransactionComponent
+    SuccessfulltransactionComponent,
+    EnquiryListComponent,
+    SuccessComponent,
+    OldEnquiriesComponent,
+    ResultComponent,
+    GetAnswerComponent,
+    NavComponent,
+    TakeActionComponent
   ],
   imports: [
     CommonModule,

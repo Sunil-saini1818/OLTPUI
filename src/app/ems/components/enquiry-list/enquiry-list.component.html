@@ -1,0 +1,47 @@
+<div class="container">
+  <h1>Enquiry List</h1>
+</div>
+
+<table mat-table [dataSource]="dataSource" class="enqlist" matSort>
+
+  <!-- EnquiryId Column -->
+  <ng-container matColumnDef="enqid">
+    <th mat-header-cell *matHeaderCellDef> Enquiry ID </th>
+    <td mat-cell *matCellDef="let enquiry"> {{enquiry.id}} </td>
+  </ng-container>
+
+  <!-- EnquiryDescription Column -->
+  <ng-container matColumnDef="enqdescrip">
+    <th mat-header-cell *matHeaderCellDef> Description </th>
+    <td mat-cell *matCellDef="let enquiry"> {{enquiry.description}} </td>
+  </ng-container>
+
+  <!-- EnquiryDate Column -->
+  <ng-container matColumnDef="enqdate">
+    <th mat-header-cell *matHeaderCellDef> Date </th>
+    <td mat-cell *matCellDef="let enquiry"> {{enquiry.date | date:'short'}} </td>
+  </ng-container>
+
+  <!-- EnquiryAction Column -->
+  <ng-container matColumnDef="enqact">
+    <th mat-header-cell *matHeaderCellDef> Action </th>
+    <td mat-cell *matCellDef="let enquiry"> {{enquiry.action}} </td>
+  </ng-container>
+
+  <!-- VisitorId Column -->
+  <ng-container matColumnDef="enqvist">
+    <th mat-header-cell *matHeaderCellDef> Visitor ID </th>
+    <td mat-cell *matCellDef="let enquiry"> {{enquiry.visitorId}} </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-divider></mat-divider>
+
+<section>
+  <div class="back-button">
+    <button mat-button color="primary">Back</button>
+  </div>
+</section>
