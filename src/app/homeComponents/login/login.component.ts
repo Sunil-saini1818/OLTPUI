@@ -33,7 +33,10 @@ export class LoginComponent {
         next: (session: UserSession) => {
           if (session) {
             this.authService.setUserSession(session);
-            this.router.navigate(['/homeMainConsole']);
+             this.router.navigate(['/homeMainConsole']).then(() => {
+            // Reload the page to reset state, prevent back button issues
+            window.location.reload();
+          });
           } else {
             this.errorMessage = 'Invalid username or password';
           }
