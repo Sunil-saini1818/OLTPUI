@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeMainConsoleComponent } from './homeComponents/home-main-console/home-main-console.component';
 import { LoginComponent } from './homeComponents/login/login.component';
+import { LoginGuard } from './homeGuards/login.guard';
 const routes: Routes = [
   // { path: 'visitor-entry', component: VisitorEntryComponent },
   // { path: '', redirectTo: '/visitor-entry', pathMatch: 'full' },
@@ -11,7 +12,7 @@ const routes: Routes = [
     path: 'homeMainConsole',
     component: HomeMainConsoleComponent
   },
-  { path: 'login', component: LoginComponent },
+  { path: 'login', component: LoginComponent ,canActivate: [LoginGuard]},
   // other routes
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: '**', redirectTo: 'login' }

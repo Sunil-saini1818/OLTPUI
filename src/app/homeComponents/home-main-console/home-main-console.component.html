@@ -1,1 +1,30 @@
-<p>home-main-console works!</p>
+<div class="main-container">
+  <aside class="sidebar">
+    <h3>Welcome, {{ session?.userid }}</h3>
+    
+    <ul>
+      <li *ngIf="session?.Admin">
+        <a routerLink="/admin-dashboard">Admin Dashboard</a>
+      </li>
+      <li *ngIf="session?.Student">
+        <a routerLink="/student-portal">Student Portal</a>
+      </li>
+      <li *ngIf="session?.Faculty">
+        <a routerLink="/faculty-dashboard">Faculty Dashboard</a>
+      </li>
+      <li *ngIf="session?.SMSAdmin">
+        <a routerLink="/sms">SMS Module</a>
+      </li>
+      <li *ngIf="session?.LMSAdmin">
+        <a routerLink="/lms">LMS Module</a>
+      </li>
+      <!-- Add more menu items as needed -->
+    </ul>
+
+    <button (click)="logout()">Logout</button>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
