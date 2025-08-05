@@ -9,8 +9,10 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HomeMainConsoleComponent } from './homeComponents/home-main-console/home-main-console.component';
+import { StartCollegeComponent } from './homeComponents/start-college/start-college.component';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 
 
@@ -20,6 +22,7 @@ import { HomeMainConsoleComponent } from './homeComponents/home-main-console/hom
     AppComponent,
     LoginComponent,
     HomeMainConsoleComponent,
+    StartCollegeComponent,
   ],
   imports: [
     BrowserModule,
@@ -30,7 +33,9 @@ import { HomeMainConsoleComponent } from './homeComponents/home-main-console/hom
     MatCardModule,
     MatFormFieldModule,
       HttpClientModule,
-      ReactiveFormsModule
+      ReactiveFormsModule,
+      MatSnackBarModule,
+      FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

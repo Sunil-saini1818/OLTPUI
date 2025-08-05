@@ -1,4 +1,7 @@
+import { College } from "./College"
+
 export interface UserSession{
+    message : String
     userid : String
     // uid : University
     // note : Notice
@@ -31,7 +34,7 @@ export interface UserSession{
     COETree : boolean
     ExtStudent : boolean
     // AssignId : int
-    // cuid : College
+    cuid : College
     collegename : String
     // roleAssignment : RoleAssignment
     HODTree : boolean

@@ -27,24 +27,35 @@ export class LoginComponent {
   }
 
   onLogin() {
-    if (this.loginForm.valid) {
-      const { username, password } = this.loginForm.value;
-      this.loginService.checkPassword(username, password).subscribe({
-        next: (session: UserSession) => {
-          if (session) {
-            this.authService.setUserSession(session);
-             this.router.navigate(['/homeMainConsole']).then(() => {
-            // Reload the page to reset state, prevent back button issues
-            window.location.reload();
-          });
-          } else {
-            this.errorMessage = 'Invalid username or password';
-          }
-        },
-        error: () => {
-          this.errorMessage = 'Login failed due to server error';
+  if (this.loginForm.valid) {
+    const { username, password } = this.loginForm.value;
+
+    this.loginService.checkPassword(username, password).subscribe({
+      next: (session: UserSession) => {
+        if (!session) {
+          this.errorMessage = 'Invalid username or password';
+          return;
         }
-      });
-    }
+
+        // 1) Special role
+        if (session.message === 'DIRECTOR ACADEMIC') {
+          this.authService.setUserSession(session);
+          this.router.navigate(['/startCollege']).then(() => {
+            window.location.reload();  // Force reload to ensure component loads
+          });
+          return;                     // stop here
+        }
+
+        // 2) All other valid sessions
+        this.authService.setUserSession(session);
+        this.router.navigate(['/homeMainConsole']).then(() => {
+          window.location.reload();   // if you really want the reload
+        });
+      },
+      error: () => {
+        this.errorMessage = 'Login failed due to server error';
+      }
+    });
   }
+}
 }

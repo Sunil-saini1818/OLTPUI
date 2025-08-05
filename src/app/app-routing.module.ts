@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomeMainConsoleComponent } from './homeComponents/home-main-console/home-main-console.component';
 import { LoginComponent } from './homeComponents/login/login.component';
 import { LoginGuard } from './homeGuards/login.guard';
+import { StartCollegeComponent } from './homeComponents/start-college/start-college.component';
 const routes: Routes = [
   // { path: 'visitor-entry', component: VisitorEntryComponent },
   // { path: '', redirectTo: '/visitor-entry', pathMatch: 'full' },
@@ -12,10 +13,14 @@ const routes: Routes = [
     path: 'homeMainConsole',
     component: HomeMainConsoleComponent
   },
+  {
+    path: 'startCollege',
+    component: StartCollegeComponent
+  },
   { path: 'login', component: LoginComponent ,canActivate: [LoginGuard]},
   // other routes
   { path: '', redirectTo: 'login', pathMatch: 'full' },
-  { path: '**', redirectTo: 'login' }
+  { path: '**', redirectTo: 'login' },
 ];
 
 @NgModule({
