@@ -9,8 +9,8 @@ import baseUrl from './helper';
 export class StartCollegeService {
   constructor(private http: HttpClient) {}
 
-  startCollege(collegeId: string): Observable<any> {
-  const params = new HttpParams().set('collegeId', collegeId);
+  startCollege(collegeId: String): Observable<any> {
+  const params = new HttpParams().set('collegeId', collegeId.toString());
   return this.http.post(`${baseUrl}/login/startCollege`, null, { params,responseType: 'text' });
 }
 }

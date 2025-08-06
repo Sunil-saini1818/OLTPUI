@@ -11,7 +11,7 @@ export interface UserSession{
     ExamUser : boolean
     UniversityAdmin : boolean
     CollegeStudent : boolean
-    Admin : boolean
+    admin : boolean
     GMSAdmin : boolean
     GMSUser : boolean
     Universityhr : boolean
