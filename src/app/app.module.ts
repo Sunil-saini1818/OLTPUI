@@ -13,6 +13,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HomeMainConsoleComponent } from './homeComponents/home-main-console/home-main-console.component';
 import { StartCollegeComponent } from './homeComponents/start-college/start-college.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatExpansionModule } from '@angular/material/expansion';
 
 
 
@@ -35,7 +36,8 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
       HttpClientModule,
       ReactiveFormsModule,
       MatSnackBarModule,
-      FormsModule
+      FormsModule,
+      MatExpansionModule,
   ],
   providers: [],
   bootstrap: [AppComponent]
