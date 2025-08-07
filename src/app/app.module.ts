@@ -14,7 +14,7 @@ import { HomeMainConsoleComponent } from './homeComponents/home-main-console/hom
 import { StartCollegeComponent } from './homeComponents/start-college/start-college.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatExpansionModule } from '@angular/material/expansion';
-
+import { MatIconModule } from '@angular/material/icon';
 
 
 
@@ -38,6 +38,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
       MatSnackBarModule,
       FormsModule,
       MatExpansionModule,
+      MatIconModule
   ],
   providers: [],
   bootstrap: [AppComponent]

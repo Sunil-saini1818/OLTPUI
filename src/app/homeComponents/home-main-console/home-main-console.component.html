@@ -1,6 +1,24 @@
 <div class="main-container">
+  <!-- Navbar -->
+  <header class="navbar">
+  <nav>
+    <div class="navbar-content">
+      <img src="assets/images/skit_logo.png" class="skit-logo" alt="SKIT Logo"/>
+      <!-- Add more navbar items here as needed -->
+      <a href="#" class="signout-link" (click)="logout()">Sign out</a>
+    </div>
+  </nav>
+</header>
+
+
   <aside class="sidebar">
     <h3>Welcome, {{ session?.userid }}</h3>
+
+    <div class="user-profile">
+      <img src="assets/images/unknown.jpg" alt="User Avatar" class="user-avatar"/>
+    </div>
+
+    <!-- University Request Panel -->
     <mat-expansion-panel *ngIf="session?.admin">
         <mat-expansion-panel-header>
           <mat-panel-title>University Request</mat-panel-title>
@@ -9,6 +27,8 @@
           <button mat-button color="primary">View request</button>
         </div>
     </mat-expansion-panel>
+
+    <!-- College Request Panel -->
     <mat-expansion-panel *ngIf="session?.admin">
         <mat-expansion-panel-header>
           <mat-panel-title>College Request</mat-panel-title>
@@ -17,6 +37,8 @@
           <button mat-button color="primary">View Request</button>
         </div>
     </mat-expansion-panel>
+
+    <!-- Console Panel -->
     <mat-expansion-panel *ngIf="session?.admin">
         <mat-expansion-panel-header>
           <mat-panel-title>Console</mat-panel-title>
@@ -27,6 +49,8 @@
           <button mat-button color="primary">Assign Properties</button>
         </div>
     </mat-expansion-panel>
+
+    <!-- QMS Panel -->
     <mat-expansion-panel *ngIf="session?.admin">
         <mat-expansion-panel-header>
           <mat-panel-title>QMS</mat-panel-title>
@@ -35,7 +59,8 @@
           <button mat-button color="primary">Create Document</button>
         </div>
     </mat-expansion-panel>
-    <ul>
+
+    <!-- <ul>
       <li *ngIf="session?.admin">
         <a routerLink="/admin-dashboard">Admin Dashboard</a>
       </li>
@@ -51,10 +76,7 @@
       <li *ngIf="session?.LMSAdmin">
         <a routerLink="/lms">LMS Module</a>
       </li>
-      <!-- Add more menu items as needed -->
-    </ul>
-
-    <button (click)="logout()">Logout</button>
+    </ul> -->
   </aside>
 
   <main class="content">
