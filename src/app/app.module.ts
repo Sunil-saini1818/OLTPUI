@@ -15,6 +15,13 @@ import { StartCollegeComponent } from './homeComponents/start-college/start-coll
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
+import { AdminComponent } from './homeComponents/webPages/admin/admin.component';
+import { ProfileComponent } from './homeComponents/webPages/profile/profile.component';
+import { UnivAdminTreeComponent } from './homeComponents/webPages/univ-admin-tree/univ-admin-tree.component';
+import { UnivAcademicTreeComponent } from './homeComponents/webPages/univ-academic-tree/univ-academic-tree.component';
+import { UnivHRTreeComponent } from './homeComponents/webPages/univ-hrtree/univ-hrtree.component';
+import { CollegeAdminTreeComponent } from './homeComponents/webPages/college-admin-tree/college-admin-tree.component';
+import { GMSAdminComponent } from './homeComponents/webPages/gmsadmin/gmsadmin.component';
 
 
 
@@ -24,6 +31,13 @@ import { MatIconModule } from '@angular/material/icon';
     LoginComponent,
     HomeMainConsoleComponent,
     StartCollegeComponent,
+    AdminComponent,
+    ProfileComponent,
+    UnivAdminTreeComponent,
+    UnivAcademicTreeComponent,
+    UnivHRTreeComponent,
+    CollegeAdminTreeComponent,
+    GMSAdminComponent,
   ],
   imports: [
     BrowserModule,

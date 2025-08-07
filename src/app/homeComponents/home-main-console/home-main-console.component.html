@@ -17,66 +17,13 @@
     <div class="user-profile">
       <img src="assets/images/unknown.jpg" alt="User Avatar" class="user-avatar"/>
     </div>
-
-    <!-- University Request Panel -->
-    <mat-expansion-panel *ngIf="session?.admin">
-        <mat-expansion-panel-header>
-          <mat-panel-title>University Request</mat-panel-title>
-        </mat-expansion-panel-header>
-        <div class="button-group">
-          <button mat-button color="primary">View request</button>
-        </div>
-    </mat-expansion-panel>
-
-    <!-- College Request Panel -->
-    <mat-expansion-panel *ngIf="session?.admin">
-        <mat-expansion-panel-header>
-          <mat-panel-title>College Request</mat-panel-title>
-        </mat-expansion-panel-header>
-        <div class="button-group">
-          <button mat-button color="primary">View Request</button>
-        </div>
-    </mat-expansion-panel>
-
-    <!-- Console Panel -->
-    <mat-expansion-panel *ngIf="session?.admin">
-        <mat-expansion-panel-header>
-          <mat-panel-title>Console</mat-panel-title>
-        </mat-expansion-panel-header>
-        <div class="button-group">
-          <button mat-button color="primary">View Console</button>
-          <button mat-button color="primary">Create console</button>
-          <button mat-button color="primary">Assign Properties</button>
-        </div>
-    </mat-expansion-panel>
-
-    <!-- QMS Panel -->
-    <mat-expansion-panel *ngIf="session?.admin">
-        <mat-expansion-panel-header>
-          <mat-panel-title>QMS</mat-panel-title>
-        </mat-expansion-panel-header>
-        <div class="button-group">
-          <button mat-button color="primary">Create Document</button>
-        </div>
-    </mat-expansion-panel>
-
-    <!-- <ul>
-      <li *ngIf="session?.admin">
-        <a routerLink="/admin-dashboard">Admin Dashboard</a>
-      </li>
-      <li *ngIf="session?.Student">
-        <a routerLink="/student-portal">Student Portal</a>
-      </li>
-      <li *ngIf="session?.Faculty">
-        <a routerLink="/faculty-dashboard">Faculty Dashboard</a>
-      </li>
-      <li *ngIf="session?.SMSAdmin">
-        <a routerLink="/sms">SMS Module</a>
-      </li>
-      <li *ngIf="session?.LMSAdmin">
-        <a routerLink="/lms">LMS Module</a>
-      </li>
-    </ul> -->
+    <app-profile *ngIf="session?.profile"></app-profile>
+    <app-admin *ngIf="session?.admin"></app-admin>
+    <app-univ-admin-tree *ngIf="session?.universityAdmin"></app-univ-admin-tree>
+    <app-univ-academic-tree *ngIf="session?.universityAcademic"></app-univ-academic-tree>
+    <app-univ-hrtree *ngIf="session?.universityhr"></app-univ-hrtree>
+    <app-college-admin-tree *ngIf="session?.collegeadmin"></app-college-admin-tree>
+    <app-gmsadmin *ngIf="session?.gmsadmin"></app-gmsadmin>
   </aside>
 
   <main class="content">
