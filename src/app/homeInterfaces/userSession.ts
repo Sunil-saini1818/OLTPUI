@@ -9,14 +9,14 @@ export interface UserSession{
     role : String
     ExamHead : boolean
     ExamUser : boolean
-    UniversityAdmin : boolean
+    universityAdmin : boolean
     CollegeStudent : boolean
     admin : boolean
-    GMSAdmin : boolean
+    gmsadmin : boolean
     GMSUser : boolean
-    Universityhr : boolean
+    universityhr : boolean
     collegeadmin : boolean
-    UniversityAcademic : boolean
+    universityAcademic : boolean
     UniversityCOE : boolean
     UniversityECELL : boolean
     UniversitySCM : boolean
