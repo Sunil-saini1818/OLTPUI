@@ -5,43 +5,43 @@ export interface UserSession{
     userid : String
     // uid : University
     // note : Notice
-    LMSRegistration : boolean
+    lmsregistration : boolean
     role : String
-    ExamHead : boolean
-    ExamUser : boolean
+    examHead : boolean
+    examUser : boolean
     universityAdmin : boolean
-    CollegeStudent : boolean
+    collegeStudent : boolean
     admin : boolean
     gmsadmin : boolean
-    GMSUser : boolean
+    gmsuser : boolean
     universityhr : boolean
     collegeadmin : boolean
     universityAcademic : boolean
-    UniversityCOE : boolean
-    UniversityECELL : boolean
-    UniversitySCM : boolean
-    Student : boolean
-    Faculty : boolean
-    HRMSAdmin : boolean
-    HRMSclerk : boolean
-    EMSAdmin : boolean
-    LMSAdmin : boolean
-    TPMSAdmin : boolean
-    TMSAdmin : boolean
-    FCMAdmin : boolean
-    FCMClerk : boolean
-    SMSAdmin : boolean
-    COETree : boolean
-    ExtStudent : boolean
+    universityCOE : boolean
+    universityECELL : boolean
+    universitySCM : boolean
+    student : boolean
+    faculty : boolean
+    hrmsdmin : boolean
+    hrmsclerk : boolean
+    emsadmin : boolean
+    lmsadmin : boolean
+    tpmsadmin : boolean
+    tmsadmin : boolean
+    fcmadmin : boolean
+    fcmclerk : boolean
+    smsadmin : boolean
+    coetree : boolean
+    extStudent : boolean
     // AssignId : int
     cuid : College
     collegename : String
     // roleAssignment : RoleAssignment
-    HODTree : boolean
-    Issuer : boolean
-    SMSUser : boolean
-    TMSUser : boolean
-    TPMSUser : boolean
+    hodtree : boolean
+    issuer : boolean
+    smsuser : boolean
+    tmsuser : boolean
+    tpmsuser : boolean
     profile : boolean
     typen0 : boolean
     typen2 : boolean
@@ -54,8 +54,8 @@ export interface UserSession{
     typen9 : boolean
     typen10 : boolean
     typen11 : boolean
-    StudentRegistration : boolean
-    TypeOfAccess : String
+    studentRegistration : boolean
+    typeOfAccess : String
     createNotice : boolean
     timetable : boolean
     ostAdminTree : boolean
