@@ -25,6 +25,11 @@ import { GMSAdminComponent } from './homeComponents/webPages/gmsadmin/gmsadmin.c
 import { StudentTreeR1Component } from './homeComponents/webPages/student-tree-r1/student-tree-r1.component';
 import { EmsAdminTreeComponent } from './homeComponents/webPages/ems-admin-tree/ems-admin-tree.component';
 import { FacultyTreeComponent } from './homeComponents/webPages/faculty-tree/faculty-tree.component';
+import { ExStudentComponent } from './homeComponents/webpages/ex-student/ex-student.component';
+import { OstAdminTreeComponent } from './homeComponents/webPages/ost-admin/ost-admin-tree.component';
+import { COETreeComponent } from './homeComponents/webPages/coetree/coetree.component';
+import { TimetableTreeComponent } from './homeComponents/webPages/timetable-tree/timetable-tree.component';
+import { TPMSAdminComponent } from './homeComponents/webPages/tpmsadmin/tpmsadmin.component';
 
 
 
@@ -44,6 +49,11 @@ import { FacultyTreeComponent } from './homeComponents/webPages/faculty-tree/fac
     StudentTreeR1Component,
     EmsAdminTreeComponent,
     FacultyTreeComponent,
+    ExStudentComponent,
+    OstAdminTreeComponent,
+    COETreeComponent,
+    TimetableTreeComponent,
+    TPMSAdminComponent,
   ],
   imports: [
     BrowserModule,
