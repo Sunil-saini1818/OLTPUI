@@ -61,4 +61,5 @@ export interface UserSession{
     ostAdminTree : boolean
     hmsadmin: boolean
     hmsfacilityAdmin: boolean
+
 }
