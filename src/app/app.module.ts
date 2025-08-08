@@ -25,11 +25,23 @@ import { GMSAdminComponent } from './homeComponents/webPages/gmsadmin/gmsadmin.c
 import { StudentTreeR1Component } from './homeComponents/webPages/student-tree-r1/student-tree-r1.component';
 import { EmsAdminTreeComponent } from './homeComponents/webPages/ems-admin-tree/ems-admin-tree.component';
 import { FacultyTreeComponent } from './homeComponents/webPages/faculty-tree/faculty-tree.component';
-import { ExStudentComponent } from './homeComponents/webpages/ex-student/ex-student.component';
+import { ExStudentComponent } from './homeComponents/webPages/ex-student/ex-student.component';
 import { OstAdminTreeComponent } from './homeComponents/webPages/ost-admin/ost-admin-tree.component';
 import { COETreeComponent } from './homeComponents/webPages/coetree/coetree.component';
 import { TimetableTreeComponent } from './homeComponents/webPages/timetable-tree/timetable-tree.component';
 import { TPMSAdminComponent } from './homeComponents/webPages/tpmsadmin/tpmsadmin.component';
+import { HMSFacilityAdminComponent } from './homeComponents/webPages/hmsfacility-admin/hmsfacility-admin.component';
+import { HRMSAdminComponent } from './homeComponents/webPages/hrmsadmin/hrmsadmin.component';
+import { TMSAdminComponent } from './homeComponents/webPages/tmsadmin/tmsadmin.component';
+import { StudentRegTreeComponent } from './homeComponents/webPages/student-reg-tree/student-reg-tree.component';
+import { GMSUserTreeComponent } from './homeComponents/webPages/gmsuser-tree/gmsuser-tree.component';
+import { SMSAdminComponent } from './homeComponents/webPages/smsadmin/smsadmin.component';
+import { HMSAdminComponent } from './homeComponents/webPages/hmsadmin/hmsadmin.component';
+import { LMSAdminComponent } from './homeComponents/webPages/lmsadmin/lmsadmin.component';
+import { LMSRegistrationComponent } from './homeComponents/webPages/lmsregistration/lmsregistration.component';
+import { FCMAdminComponent } from './homeComponents/webPages/fcmadmin/fcmadmin.component';
+import { FCMClerkComponent } from './homeComponents/webPages/fcmclerk/fcmclerk.component';
+import { HODTreeComponent } from './homeComponents/webPages/hodtree/hodtree.component';
 
 
 
@@ -54,6 +66,18 @@ import { TPMSAdminComponent } from './homeComponents/webPages/tpmsadmin/tpmsadmi
     COETreeComponent,
     TimetableTreeComponent,
     TPMSAdminComponent,
+    HMSFacilityAdminComponent,
+    HRMSAdminComponent,
+    TMSAdminComponent,
+    StudentRegTreeComponent,
+    GMSUserTreeComponent,
+    SMSAdminComponent,
+    HMSAdminComponent,
+    LMSAdminComponent,
+    LMSRegistrationComponent,
+    FCMAdminComponent,
+    FCMClerkComponent,
+    HODTreeComponent,
   ],
   imports: [
     BrowserModule,
