@@ -1,0 +1,10 @@
+.button-group {
+  padding: 0 16px; /* horizontal padding inside the panel content */
+}
+
+.button-group button {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  box-sizing: border-box; /* to respect padding */
+}

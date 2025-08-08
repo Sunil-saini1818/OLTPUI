@@ -22,7 +22,7 @@ export interface UserSession{
     universitySCM : boolean
     student : boolean
     faculty : boolean
-    hrmsdmin : boolean
+    hrmsadmin : boolean
     hrmsclerk : boolean
     emsadmin : boolean
     lmsadmin : boolean
@@ -59,4 +59,6 @@ export interface UserSession{
     createNotice : boolean
     timetable : boolean
     ostAdminTree : boolean
+    hmsadmin:boolean
+	hmsfacilityAdmin:boolean
 }
