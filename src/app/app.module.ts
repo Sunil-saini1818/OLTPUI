@@ -25,6 +25,10 @@ import { GMSAdminComponent } from './homeComponents/webPages/gmsadmin/gmsadmin.c
 import { StudentTreeR1Component } from './homeComponents/webPages/student-tree-r1/student-tree-r1.component';
 import { EmsAdminTreeComponent } from './homeComponents/webPages/ems-admin-tree/ems-admin-tree.component';
 import { FacultyTreeComponent } from './homeComponents/webPages/faculty-tree/faculty-tree.component';
+import { HRMSAdminComponent } from './homeComponents/webPages/hrmsadmin/hrmsadmin.component';
+import { HMSFacilityAdminComponent } from './homeComponents/webPages/hmsfacility-admin/hmsfacility-admin.component';
+import { TMSAdminComponent } from './homeComponents/webPages/tmsadmin/tmsadmin.component';
+import { StudentRegTreeComponent } from './homeComponents/webPages/student-reg-tree/student-reg-tree.component';
 import { GMSUserTreeComponent } from './homeComponents/webPages/gmsuser-tree/gmsuser-tree.component';
 import { SMSAdminComponent } from './homeComponents/webPages/smsadmin/smsadmin.component';
 import { HMSAdminComponent } from './homeComponents/webPages/hmsadmin/hmsadmin.component';
@@ -52,6 +56,10 @@ import { HODTreeComponent } from './homeComponents/webPages/hodtree/hodtree.comp
     StudentTreeR1Component,
     EmsAdminTreeComponent,
     FacultyTreeComponent,
+    HMSFacilityAdminComponent,
+    HRMSAdminComponent,
+    TMSAdminComponent,
+    StudentRegTreeComponent,
     GMSUserTreeComponent,
     SMSAdminComponent,
     HMSAdminComponent,

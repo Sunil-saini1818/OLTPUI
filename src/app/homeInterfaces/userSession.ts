@@ -59,6 +59,7 @@ export interface UserSession{
     createNotice : boolean
     timetable : boolean
     ostAdminTree : boolean
-    hmsadmin:boolean
-	hmsfacilityAdmin:boolean
+    hmsadmin: boolean
+    hmsfacilityAdmin: boolean
+
 }
