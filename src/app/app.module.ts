@@ -22,6 +22,7 @@ import { UnivAcademicTreeComponent } from './homeComponents/webPages/univ-academ
 import { UnivHRTreeComponent } from './homeComponents/webPages/univ-hrtree/univ-hrtree.component';
 import { CollegeAdminTreeComponent } from './homeComponents/webPages/college-admin-tree/college-admin-tree.component';
 import { GMSAdminComponent } from './homeComponents/webPages/gmsadmin/gmsadmin.component';
+import { FacultyTreeComponent } from './homeComponents/webPages/faculty-tree/faculty-tree.component';
 
 
 
@@ -38,6 +39,7 @@ import { GMSAdminComponent } from './homeComponents/webPages/gmsadmin/gmsadmin.c
     UnivHRTreeComponent,
     CollegeAdminTreeComponent,
     GMSAdminComponent,
+    FacultyTreeComponent,
   ],
   imports: [
     BrowserModule,

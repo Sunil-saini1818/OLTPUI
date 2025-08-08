@@ -21,7 +21,7 @@ export interface UserSession{
     UniversityECELL : boolean
     UniversitySCM : boolean
     Student : boolean
-    Faculty : boolean
+    faculty : boolean
     HRMSAdmin : boolean
     HRMSclerk : boolean
     EMSAdmin : boolean
