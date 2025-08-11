@@ -42,6 +42,9 @@ import { LMSRegistrationComponent } from './homeComponents/webPages/lmsregistrat
 import { FCMAdminComponent } from './homeComponents/webPages/fcmadmin/fcmadmin.component';
 import { FCMClerkComponent } from './homeComponents/webPages/fcmclerk/fcmclerk.component';
 import { HODTreeComponent } from './homeComponents/webPages/hodtree/hodtree.component';
+import { NoticesComponent } from './homeComponents/notices/notices.component';
+import { RouterModule } from '@angular/router';
+import { MatSidenavModule } from '@angular/material/sidenav';
 
 
 
@@ -78,6 +81,7 @@ import { HODTreeComponent } from './homeComponents/webPages/hodtree/hodtree.comp
     FCMAdminComponent,
     FCMClerkComponent,
     HODTreeComponent,
+    NoticesComponent,
   ],
   imports: [
     BrowserModule,
@@ -92,7 +96,9 @@ import { HODTreeComponent } from './homeComponents/webPages/hodtree/hodtree.comp
       MatSnackBarModule,
       FormsModule,
       MatExpansionModule,
-      MatIconModule
+      MatIconModule,
+      RouterModule,
+      MatSidenavModule,
   ],
   providers: [],
   bootstrap: [AppComponent]

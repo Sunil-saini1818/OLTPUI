@@ -1,0 +1,64 @@
+<div class="notice-board" style="border: 1px solid #f1f2f6; text-align:center; width:100%">
+  <h3 class="outputLabel12g" style="font-weight:bold;">Notices Board</h3>
+</div>
+
+<br />
+
+<div *ngIf="createNotice" class="notice-link-box" style="border: 1px solid #f1f2f6; width: 100%;">
+  <a routerLink="/collegeNotice" target="_blank" class="outputLabel12">{{ addNoticeText }}</a>
+</div>
+
+<div style="overflow: auto; height: 280px;">
+  <form class="form">
+
+    <!-- Current Notices -->
+    <table class="notice-table" width="100%" cellspacing="2" cellpadding="1" border="0">
+      <thead>
+        <tr>
+          <th style="text-align: left; font-weight: bold; font-size: 13px;">Current Notice</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let notice of currentNotices" (click)="doAction1(notice)">
+          <td class="notice-title" style="background-color: #DDDCEE; color: black; font-size: 12px;">
+            {{ notice.title }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
+
+    <!-- Past Notices Collapsible Section -->
+    <div>
+      <button (click)="togglePastNotices()" style="font-weight: bold; font-size: 13px;">
+        <img [src]="pastNoticesOpen ? '../../images/open.gif' : '../../images/close.gif'" alt="Toggle" style="vertical-align: middle;">
+        Past Notices
+      </button>
+
+      <div *ngIf="pastNoticesOpen" style="margin-top: 10px;">
+
+        <!-- Repeat for each past notice type -->
+        <ng-container *ngFor="let pastNoticeType of pastNoticesTypes">
+          <table *ngIf="pastNoticeType.visible" width="100%" cellspacing="0" cellpadding="2" border="0" style="text-align:left; background: white;">
+            <thead>
+              <tr>
+                <th style="font-weight: bold; font-size: 13px;">{{ pastNoticeType.headerText }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let notice of pastNoticeType.notices" (click)="handlePastNoticeAction(notice, pastNoticeType.type)">
+                <td style="background-color: #DDDCEE; color: black; font-size: 12px;">
+                  {{ notice.title }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br />
+        </ng-container>
+
+      </div>
+    </div>
+
+  </form>
+</div>

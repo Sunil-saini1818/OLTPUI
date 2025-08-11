@@ -1,18 +1,64 @@
-/* Navbar styles */
-.navbar {
-  background-color: #333;
-  color: white;
-  padding: 10px 20px;
-}
-
-.navbar .navbar-content {
+/* Container fills viewport height */
+.example-container {
+  height: 100vh;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
-.navbar .navbar-title {
-  font-size: 1.5rem;
+/* Left sidebar */
+.left-drawer {
+  width: 320px; /* Increased width */
+  background-color: #f4f4f4;
+  padding: 15px;
+  border-right: 1px solid #ccc;
+  overflow-y: auto;
+}
+
+/* Right notices sidebar */
+.right-drawer {
+  width: 300px;
+  background-color: #e9ecef;
+  padding: 15px;
+  border-left: 1px solid #ccc;
+  overflow-y: auto;
+}
+
+/* Navbar styling */
+.navbar {
+  display: flex;
+  align-items: center;
+  background-color: #333;
+  height: 60px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.navbar nav {
+  display: flex;
+  flex: 1;               /* Take full width */
+}
+
+.navbar-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.skit-logo {
+  flex-shrink: 0;
+  width: 40px;
+  height: auto;
+  margin-right: 20px;
+}
+
+.signout-link {
+  margin-left: auto;     /* This pushes it to right */
+  text-decoration: none;
+  color: white;
+  padding: 8px 16px;
+  background-color: #f44336;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
 }
 /* User profile section */
 .user-profile {
@@ -25,47 +71,3 @@
   margin-bottom: 10px;
 }
 
-/* Adjusting the logo */
-.skit-logo {
-  width: 40px;  /* Adjust the size of the logo */
-  height: auto; /* Maintain the aspect ratio */
-  object-fit: contain; /* Ensure the logo is not stretched */
-  margin-right: 20px; /* Space between the logo and the signout link */
-}
-
-/* Sign out link styling */
-.signout-link {
-  text-decoration: none;
-  color: white;
-  padding: 8px 16px;
-  background-color: #f44336; /* Material Red color */
-  border-radius: 5px;
-  font-weight: bold;
-}
-
-.signout-link:hover {
-  background-color: #d32f2f;
-}
-
-/* Sidebar styles */
-.sidebar {
-  width: 250px;
-  background-color: #f4f4f4;
-  padding: 15px;
-}
-
-.sidebar ul {
-  list-style-type: none;
-  padding: 0;
-}
-
-.sidebar li a {
-  text-decoration: none;
-  color: #333;
-  display: block;
-  padding: 8px;
-}
-
-.sidebar li a:hover {
-  background-color: #ddd;
-}
