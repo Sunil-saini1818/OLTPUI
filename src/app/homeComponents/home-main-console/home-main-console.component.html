@@ -11,7 +11,10 @@
 </header>
 
 
-  <aside class="sidebar">
+  <mat-drawer-container class="example-container">
+
+  <!-- Left Sidebar -->
+  <mat-drawer mode="side" opened position="start" class="left-drawer">
     <h3>Welcome, {{ session?.userid }}</h3>
 
     <div class="user-profile">
@@ -45,7 +48,28 @@
     <app-timetable-tree *ngIf="session?.timetable"></app-timetable-tree>
     <app-tpmsadmin *ngIf="session?.tpmsadmin"></app-tpmsadmin>
 
-  </aside>
+  </mat-drawer>
+
+
+  <!-- <table>
+  <tr>
+    <td>
+      <iframe src="..." width="..." height="..."></iframe>
+    </td>
+    <td width="1%" valign="top">
+      <input type="image" src="assets/images/min.jpg" (click)="show()" />
+    </td>
+    <td id="abc" align="right" width="160px" valign="top" class="round_border" style="text-align: left;">
+      <input type="image" src="assets/images/max.jpg" (click)="hide()" />
+      <br /><br /> -->
+    <mat-drawer mode="side" opened position="end" class="right-drawer">
+      <app-notices></app-notices>
+    </mat-drawer>
+    </mat-drawer-container>
+      <!-- <br />
+    </td>
+  </tr>
+</table> -->
 
   <main class="content">
     <router-outlet></router-outlet>
