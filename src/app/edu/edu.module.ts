@@ -4,6 +4,10 @@ import { CommonModule } from '@angular/common';
 import { EduRoutingModule } from './edu-routing.module';
 import { EduComponent } from './edu.component';
 import { CreateCollegeHRComponent } from './components/create-college-hr/create-college-hr.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatCardModule } from '@angular/material/card';
 
 
 @NgModule({
@@ -13,7 +17,13 @@ import { CreateCollegeHRComponent } from './components/create-college-hr/create-
   ],
   imports: [
     CommonModule,
-    EduRoutingModule
-  ]
+    EduRoutingModule,
+    ReactiveFormsModule,
+    FormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule
+  ],
+  exports: [EduComponent]
 })
 export class EduModule { }

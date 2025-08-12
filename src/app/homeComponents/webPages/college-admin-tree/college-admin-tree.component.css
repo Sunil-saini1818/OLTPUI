@@ -1,10 +1,11 @@
 .button-group {
-  padding: 0 16px; /* horizontal padding inside the panel content */
+  padding: 0 16px 16px; /* Add bottom padding for breathing space */
 }
 
 .button-group button {
   display: block;
   width: 100%;
   margin-bottom: 8px;
-  box-sizing: border-box; /* to respect padding */
+  box-sizing: border-box; /* ensures padding and border are included in width */
+  text-align: left; /* optional: align button text to left */
 }

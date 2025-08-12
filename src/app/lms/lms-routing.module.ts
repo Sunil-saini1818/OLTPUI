@@ -27,7 +27,7 @@ const routes: Routes = [
       {path: 'Subscribe-journal',component:SubscribeJournalComponent},
       {path:'View-Journal',component:ViewJournalComponent},
       {path:'Delete-Vendor',component:DeleteVendorComponent},
-      {path:'View-Circulation',component:ViewCirculationComponent}   ,
+      {path:'View-Circulation',component:ViewCirculationComponent},
       {path:'View-Damage-books',component:ViewDamageComponent},
       {path:'Add-Damage',component:AddDamageComponent}
     ]
