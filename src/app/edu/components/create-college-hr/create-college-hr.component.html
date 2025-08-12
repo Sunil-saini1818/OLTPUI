@@ -1,1 +1,29 @@
-<p>create-college-hr works!</p>
+<mat-card class="hr-card">
+  <mat-card-title class="hr-title">Create College HR</mat-card-title>
+
+  <form class="hr-form" [formGroup]="hrForm" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>User ID for HR</mat-label>
+        <input matInput formControlName="userId" />
+        <mat-error *ngIf="hrForm.get('userId')?.touched && hrForm.get('userId')?.invalid">
+          User ID is required.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>Password for HR</mat-label>
+        <input matInput type="password" formControlName="password" />
+        <mat-error *ngIf="hrForm.get('password')?.touched && hrForm.get('password')?.invalid">
+          Password is required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" class="submit-btn" [disabled]="hrForm.invalid">
+        Create HR
+      </button>
+    </div>
+  </form>
+</mat-card>

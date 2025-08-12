@@ -1,77 +1,69 @@
 <div class="main-container">
   <!-- Navbar -->
   <header class="navbar">
-  <nav>
-    <div class="navbar-content">
-      <img src="assets/images/skit_logo.png" class="skit-logo" alt="SKIT Logo"/>
-      <!-- Add more navbar items here as needed -->
-      <a href="#" class="signout-link" (click)="logout()">Sign out</a>
-    </div>
-  </nav>
-</header>
+    <nav>
+      <div class="navbar-content">
+        <img src="assets/images/skit_logo.png" class="skit-logo" alt="SKIT Logo" />
+        <!-- Sign Out Link -->
+        <a href="#" class="signout-link" (click)="logout()">Sign out</a>
+      </div>
+    </nav>
+  </header>
 
+  <!-- Drawer Container -->
+  <mat-drawer-container class="example-container" autosize>
 
-  <mat-drawer-container class="example-container">
+    <!-- Left Sidebar with Dynamic Role-Based Content -->
+    <mat-drawer #drawer mode="side" opened position="start" class="left-drawer" aria-label="User navigation menu">
+      <header class="sidebar-header">
+        <h3>Welcome, {{ session?.userid }}</h3>
+        <div class="user-profile">
+          <img src="assets/images/unknown.jpg" alt="User Avatar" class="user-avatar" />
+        </div>
+      </header>
 
-  <!-- Left Sidebar -->
-  <mat-drawer mode="side" opened position="start" class="left-drawer">
-    <h3>Welcome, {{ session?.userid }}</h3>
+      <mat-accordion [multi]="false">
+        <app-profile *ngIf="session?.profile"></app-profile>
+        <app-admin *ngIf="session?.admin"></app-admin>
+        <app-univ-admin-tree *ngIf="session?.universityAdmin"></app-univ-admin-tree>
+        <app-univ-academic-tree *ngIf="session?.universityAcademic"></app-univ-academic-tree>
+        <app-univ-hrtree *ngIf="session?.universityhr"></app-univ-hrtree>
+        <app-college-admin-tree *ngIf="session?.collegeadmin"></app-college-admin-tree>
+        <app-gmsadmin *ngIf="session?.gmsadmin"></app-gmsadmin>
+        <app-faculty-tree *ngIf="session?.faculty"></app-faculty-tree>
+        <app-ems-admin-tree *ngIf="session?.emsadmin"></app-ems-admin-tree>
+        <app-gmsuser-tree *ngIf="session?.gmsuser"></app-gmsuser-tree>
+        <app-smsadmin *ngIf="session?.smsadmin"></app-smsadmin>
+        <app-hmsadmin *ngIf="session?.hmsadmin"></app-hmsadmin>
+        <app-hmsfacility-admin *ngIf="session?.hmsfacilityAdmin"></app-hmsfacility-admin>
+        <app-hrmsadmin *ngIf="session?.hrmsadmin"></app-hrmsadmin>
+        <app-lmsadmin *ngIf="session?.lmsadmin"></app-lmsadmin>
+        <app-lmsregistration *ngIf="session?.lmsregistration"></app-lmsregistration>
+        <app-tmsadmin *ngIf="session?.tmsadmin"></app-tmsadmin>
+        <app-student-reg-tree *ngIf="session?.studentRegistration"></app-student-reg-tree>
+        <app-fcmadmin *ngIf="session?.fcmadmin"></app-fcmadmin>
+        <app-student-tree-r1 *ngIf="session?.student"></app-student-tree-r1>
+        <app-fcmclerk *ngIf="session?.fcmclerk"></app-fcmclerk>
+        <app-hodtree *ngIf="session?.hodtree"></app-hodtree>
+        <!-- <app-ex-student></app-ex-student> -->
+        <app-ost-admin-tree *ngIf="session?.ostAdminTree"></app-ost-admin-tree>
+        <app-coetree *ngIf="session?.coetree"></app-coetree>
+        <app-timetable-tree *ngIf="session?.timetable"></app-timetable-tree>
+        <app-tpmsadmin *ngIf="session?.tpmsadmin"></app-tpmsadmin>
+      </mat-accordion>
+    </mat-drawer>
 
-    <div class="user-profile">
-      <img src="assets/images/unknown.jpg" alt="User Avatar" class="user-avatar"/>
-    </div>
-    <app-profile *ngIf="session?.profile"></app-profile>
-    <app-admin *ngIf="session?.admin"></app-admin>
-    <app-univ-admin-tree *ngIf="session?.universityAdmin"></app-univ-admin-tree>
-    <app-univ-academic-tree *ngIf="session?.universityAcademic"></app-univ-academic-tree>
-    <app-univ-hrtree *ngIf="session?.universityhr"></app-univ-hrtree>
-    <app-college-admin-tree *ngIf="session?.collegeadmin"></app-college-admin-tree>
-    <app-gmsadmin *ngIf="session?.gmsadmin"></app-gmsadmin>
-    <app-faculty-tree *ngIf="session?.faculty"></app-faculty-tree>
-    <app-ems-admin-tree *ngIf="session?.emsadmin"></app-ems-admin-tree>
-    <app-gmsuser-tree *ngIf="session?.gmsuser"></app-gmsuser-tree>
-    <app-smsadmin *ngIf="session?.smsadmin"></app-smsadmin>
-    <app-hmsadmin *ngIf="session?.hmsadmin"></app-hmsadmin>
-    <app-hmsfacility-admin *ngIf="session?.hmsfacilityAdmin"></app-hmsfacility-admin>
-    <app-hrmsadmin *ngIf="session?.hrmsadmin"></app-hrmsadmin>
-    <app-lmsadmin *ngIf="session?.lmsadmin"></app-lmsadmin>
-    <app-lmsregistration *ngIf="session?.lmsregistration"></app-lmsregistration>
-    <app-tmsadmin *ngIf="session?.tmsadmin"></app-tmsadmin> 
-   <app-student-reg-tree *ngIf="session?.studentRegistration"></app-student-reg-tree>
-   <app-fcmadmin *ngIf="session?.fcmadmin"></app-fcmadmin>
-    <app-student-tree-r1 *ngIf="session?.student"></app-student-tree-r1>
-    <app-fcmclerk *ngIf="session?.fcmclerk"></app-fcmclerk>
-    <app-hodtree *ngIf="session?.hodtree"></app-hodtree>
-    <!-- <app-ex-student></app-ex-student> -->
-    <app-ost-admin-tree *ngIf="session?.ostAdminTree"></app-ost-admin-tree>
-    <app-coetree *ngIf="session?.coetree"></app-coetree>
-    <app-timetable-tree *ngIf="session?.timetable"></app-timetable-tree>
-    <app-tpmsadmin *ngIf="session?.tpmsadmin"></app-tpmsadmin>
-
-  </mat-drawer>
-
-
-  <!-- <table>
-  <tr>
-    <td>
-      <iframe src="..." width="..." height="..."></iframe>
-    </td>
-    <td width="1%" valign="top">
-      <input type="image" src="assets/images/min.jpg" (click)="show()" />
-    </td>
-    <td id="abc" align="right" width="160px" valign="top" class="round_border" style="text-align: left;">
-      <input type="image" src="assets/images/max.jpg" (click)="hide()" />
-      <br /><br /> -->
-    <mat-drawer mode="side" opened position="end" class="right-drawer">
+    <!-- Right Sidebar -->
+    <mat-drawer mode="side" opened position="end" class="right-drawer" aria-label="Notices">
       <app-notices></app-notices>
     </mat-drawer>
-    </mat-drawer-container>
-      <!-- <br />
-    </td>
-  </tr>
-</table> -->
 
-  <main class="content">
-    <router-outlet></router-outlet>
-  </main>
+    <!-- Main Content Area -->
+    <mat-drawer-content>
+      <div class="content">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-drawer-content>
+
+  </mat-drawer-container>
 </div>

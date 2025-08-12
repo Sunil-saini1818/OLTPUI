@@ -45,6 +45,9 @@ import { HODTreeComponent } from './homeComponents/webPages/hodtree/hodtree.comp
 import { NoticesComponent } from './homeComponents/notices/notices.component';
 import { RouterModule } from '@angular/router';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import { EduModule } from './edu/edu.module';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatListModule } from '@angular/material/list';
 
 
 
@@ -82,6 +85,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
     FCMClerkComponent,
     HODTreeComponent,
     NoticesComponent,
+
   ],
   imports: [
     BrowserModule,
@@ -99,6 +103,8 @@ import { MatSidenavModule } from '@angular/material/sidenav';
       MatIconModule,
       RouterModule,
       MatSidenavModule,
+      MatToolbarModule,
+      MatListModule,
   ],
   providers: [],
   bootstrap: [AppComponent]

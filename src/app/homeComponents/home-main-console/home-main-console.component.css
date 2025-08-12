@@ -6,7 +6,7 @@
 
 /* Left sidebar */
 .left-drawer {
-  width: 320px; /* Increased width */
+  width: 350px; /* Increased width */
   background-color: #f4f4f4;
   padding: 15px;
   border-right: 1px solid #ccc;
@@ -60,6 +60,7 @@
   font-weight: bold;
   cursor: pointer;
 }
+
 /* User profile section */
 .user-profile {
   text-align: center;
@@ -71,3 +72,63 @@
   margin-bottom: 10px;
 }
 
+/* Make main container fill viewport height and use flex column */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;  /* full viewport height */
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar fixed height */
+.navbar {
+  flex: 0 0 auto; /* fixed height */
+  /* add your navbar styles here */
+}
+
+/* The drawer container fills remaining space after navbar */
+mat-drawer-container.example-container {
+  flex: 1 1 auto;  /* take all remaining height */
+  display: flex;
+  height: calc(100vh - 60px); /* adjusted for 60px navbar */
+  width: 100%;
+}
+
+/* Set fixed width for side drawers */
+mat-drawer.left-drawer {
+  width: 350px;      /* increased width */
+  min-width: 350px;  /* increased min-width */
+}
+
+mat-drawer.right-drawer {
+  width: 300px;
+  min-width: 300px;
+}
+
+/* Make main content fill space between drawers */
+mat-drawer-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Optionally style content area */
+.content-area {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+.content {
+  padding: 16px;
+  box-sizing: border-box;
+}
+.sidebar-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
