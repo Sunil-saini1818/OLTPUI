@@ -1,0 +1,49 @@
+<mat-card class="calendar-card">
+  <h2 class="title">College Calendar</h2>
+
+  <div *ngIf="flag" class="calendar-table">
+    <table mat-table [dataSource]="calendarData" class="mat-elevation-z8 full-width-table">
+
+      <!-- Semester Column -->
+      <ng-container matColumnDef="semester">
+        <th mat-header-cell *matHeaderCellDef> Semester </th>
+        <td mat-cell *matCellDef="let element"> {{ element.semester }} </td>
+      </ng-container>
+
+      <!-- Program Column -->
+      <ng-container matColumnDef="program">
+        <th mat-header-cell *matHeaderCellDef> Program </th>
+        <td mat-cell *matCellDef="let element"> {{ element.program }} </td>
+      </ng-container>
+
+      <!-- Year Column -->
+      <ng-container matColumnDef="year">
+        <th mat-header-cell *matHeaderCellDef> Year </th>
+        <td mat-cell *matCellDef="let element"> {{ element.year }} </td>
+      </ng-container>
+
+      <!-- Calendar Description Column -->
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef> Calendar Description </th>
+        <td mat-cell *matCellDef="let element"> {{ element.calendarDescription }} </td>
+      </ng-container>
+
+      <!-- Starting Date Column -->
+      <ng-container matColumnDef="startDate">
+        <th mat-header-cell *matHeaderCellDef> Starting Date </th>
+        <td mat-cell *matCellDef="let element"> {{ element.startingDate | date }} </td>
+      </ng-container>
+
+      <!-- Ending Date Column -->
+      <ng-container matColumnDef="endDate">
+        <th mat-header-cell *matHeaderCellDef> Ending Date </th>
+        <td mat-cell *matCellDef="let element"> {{ element.endingDate | date }} </td>
+      </ng-container>
+
+      <!-- Table header and rows -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+  </div>
+</mat-card>
