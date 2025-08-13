@@ -14,6 +14,12 @@ import { MatDividerModule } from '@angular/material/divider';
 import { CalendarComponent } from './components/calendar/calendar.component';
 import { ViewBranchComponent } from './components/view-branch/view-branch.component';
 import { MatPaginatorModule } from "@angular/material/paginator";
+import { ViewProgramsComponent } from './components/view-programs/view-programs.component';
+import { BatchesComponent } from './components/batches/batches.component';
+import { SemesterDateComponent } from './components/semester-date/semester-date.component';
+import { DayEndComponent } from './components/day-end/day-end.component';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 
 @NgModule({
@@ -21,7 +27,11 @@ import { MatPaginatorModule } from "@angular/material/paginator";
     AmsComponent,
     FacultyLoadComponent,
     CalendarComponent,
-    ViewBranchComponent
+    ViewBranchComponent,
+    ViewProgramsComponent,
+    BatchesComponent,
+    SemesterDateComponent,
+    DayEndComponent
   ],
   imports: [
     CommonModule,
@@ -34,7 +44,9 @@ import { MatPaginatorModule } from "@angular/material/paginator";
     MatInputModule,
     MatDividerModule,
     MatPaginatorModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatDatepickerModule,
+    MatNativeDateModule
 ]
 })
 export class AmsModule { }

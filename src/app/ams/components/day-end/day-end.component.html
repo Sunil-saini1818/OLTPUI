@@ -1,0 +1,124 @@
+<div class="day-end-container mat-elevation-z2" style="padding: 16px;">
+  <h2 class="mat-headline" style="background-color: #758ead; color: white; padding: 8px;">
+    {{ labels.classesDetails }}
+  </h2>
+
+  <table mat-table [dataSource]="summaryData" class="summary-table" style="width: 100%; margin-bottom: 16px;">
+    <ng-container matColumnDef="label">
+      <th mat-header-cell *matHeaderCellDef>Label</th>
+      <td mat-cell *matCellDef="let element">{{ element.label }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="value">
+      <th mat-header-cell *matHeaderCellDef>Value</th>
+      <td mat-cell *matCellDef="let element">{{ element.value }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="summaryDisplayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: summaryDisplayedColumns;"></tr>
+  </table>
+
+  <mat-form-field appearance="fill" style="width: 300px; margin-bottom: 24px;">
+    <mat-label>{{ labels.selectADate }}</mat-label>
+    <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" (dateChange)="onDateChange($event)" />
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <div fxLayout="row" fxLayoutGap="16px" fxLayoutAlign="start stretch" style="width: 100%;">
+
+    <!-- Classes Missed Table -->
+    <div style="flex: 1 1 50%;">
+      <mat-card>
+        <mat-card-header style="background-color: #3f51b5; color: white;">
+          <mat-card-title>Classes Missed</mat-card-title>
+        </mat-card-header>
+        <mat-table [dataSource]="classesMissed" class="mat-elevation-z8">
+
+          <ng-container matColumnDef="facultyId">
+            <mat-header-cell *matHeaderCellDef>Faculty ID</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.facultyId.empId }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="subjectName">
+            <mat-header-cell *matHeaderCellDef>Subject Name</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.subjectId.courseId.courseName }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="startTime">
+            <mat-header-cell *matHeaderCellDef>Start Time</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.startTime | date: 'shortTime' }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="endTime">
+            <mat-header-cell *matHeaderCellDef>End Time</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.endTime | date: 'shortTime' }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="roomNo">
+            <mat-header-cell *matHeaderCellDef>Room No.</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.roomId.roomNo }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="section">
+            <mat-header-cell *matHeaderCellDef>Section</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.batchSemId.sectionId.section }}</mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="classesMissedDisplayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: classesMissedDisplayedColumns;" (click)="onMissedRowClick(row)"></mat-row>
+        </mat-table>
+      </mat-card>
+    </div>
+
+    <!-- Classes Taken Table -->
+    <div style="flex: 1 1 50%;">
+      <mat-card>
+        <mat-card-header style="background-color: #3f51b5; color: white;">
+          <mat-card-title>Classes Taken</mat-card-title>
+        </mat-card-header>
+        <mat-table [dataSource]="classesTaken" class="mat-elevation-z8">
+
+          <ng-container matColumnDef="facultyId">
+            <mat-header-cell *matHeaderCellDef>Faculty ID</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.lectureId.facultyId.empId }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="subjectName">
+            <mat-header-cell *matHeaderCellDef>Subject Name</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.lectureId.subjectId.courseId.courseName }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="startTime">
+            <mat-header-cell *matHeaderCellDef>Start Time</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.startTime | date: 'shortTime' }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="endTime">
+            <mat-header-cell *matHeaderCellDef>End Time</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.endTime | date: 'shortTime' }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="roomNo">
+            <mat-header-cell *matHeaderCellDef>Room No.</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.lectureId.roomId.roomNo }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="section">
+            <mat-header-cell *matHeaderCellDef>Section</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.lectureId.batchSemId.sectionId.section }}</mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="classesTakenDisplayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: classesTakenDisplayedColumns;" (click)="onTakenRowClick(row)"></mat-row>
+        </mat-table>
+      </mat-card>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top: 20px;">
+    <button mat-raised-button color="primary" (click)="printPage()">
+      Print
+    </button>
+  </div>
+</div>
