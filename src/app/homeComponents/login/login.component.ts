@@ -9,6 +9,7 @@ import { LoginService } from 'src/app/homeServices/login/login.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
+  styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
   loginForm: FormGroup;
