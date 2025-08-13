@@ -1,0 +1,38 @@
+<div class="built-up-container">
+  <h2>Create Built-Up Area</h2>
+
+  <mat-card class="info-card">
+    <p><strong>College:</strong> {{ collegeName }}</p>
+    <p><strong>Total Carpet Area (in Acres):</strong> {{ totalArea }}</p>
+  </mat-card>
+
+  <div class="tables-wrapper">
+    <!-- Left Table: Type of Area -->
+    <mat-card class="table-card">
+      <mat-table [dataSource]="typeOfAreas" class="mat-elevation-z2">
+        <!-- Column -->
+        <ng-container matColumnDef="type">
+          <mat-header-cell *matHeaderCellDef> Type of Area </mat-header-cell>
+          <mat-cell *matCellDef="let area"> {{ area }} </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="['type']"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: ['type'];"></mat-row>
+      </mat-table>
+    </mat-card>
+
+    <!-- Right Table: Carpet Area -->
+    <mat-card class="table-card">
+      <mat-table [dataSource]="carpetAreas" class="mat-elevation-z2">
+        <!-- Column -->
+        <ng-container matColumnDef="area">
+          <mat-header-cell *matHeaderCellDef> Carpet Area (sqm) </mat-header-cell>
+          <mat-cell *matCellDef="let area"> {{ area }} </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="['area']"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: ['area'];"></mat-row>
+      </mat-table>
+    </mat-card>
+  </div>
+</div>
