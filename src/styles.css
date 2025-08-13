@@ -5,3 +5,38 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+/* Import Angular Material core styles */
+/* Import Angular Material prebuilt theme */
+/* Import Angular Material prebuilt theme */
+@import '@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+/* Custom global styles */
+body {
+  background-color: #f5f5f5;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Override Material colors for black-and-white theme with green button */
+.mat-button.mat-primary,
+.mat-raised-button.mat-primary {
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+
+.mat-button.mat-primary:hover,
+.mat-raised-button.mat-primary:hover {
+  background-color: #4caf50;
+}
+
+.mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: #2e7d32;
+}
+
+.mat-error {
+  color: #ff0000;
+}
+
+.mat-hint {
+  color: #666666;
+}

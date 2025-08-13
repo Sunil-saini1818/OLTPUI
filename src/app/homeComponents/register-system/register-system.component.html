@@ -1,0 +1,34 @@
+<div class="form-toggle-container">
+  <div class="toggle-buttons">
+    <button mat-button (click)="selectedForm = 'university'" [class.active]="selectedForm === 'university'">University Form</button>
+    <button mat-button (click)="selectedForm = 'college'" [class.active]="selectedForm === 'college'">College Form</button>
+  </div>
+
+  <form *ngIf="selectedForm === 'university'" [formGroup]="universityForm" (ngSubmit)="submitUniversityForm()">
+    <mat-form-field appearance="fill">
+      <mat-label>University Name</mat-label>
+      <input matInput formControlName="universityName">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Location</mat-label>
+      <input matInput formControlName="location">
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="universityForm.invalid">Send Request</button>
+  </form>
+
+  <form *ngIf="selectedForm === 'college'" [formGroup]="collegeForm" (ngSubmit)="submitCollegeForm()">
+    <mat-form-field appearance="fill">
+      <mat-label>College Name</mat-label>
+      <input matInput formControlName="collegeName">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Affiliated University</mat-label>
+      <input matInput formControlName="affiliatedUniversity">
+    </mat-form-field>
+
+    <button mat-raised-button color="accent" type="submit" [disabled]="collegeForm.invalid">Send Request</button>
+  </form>
+</div>
