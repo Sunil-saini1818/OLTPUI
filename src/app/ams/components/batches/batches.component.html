@@ -1,0 +1,50 @@
+<div style="margin: 20px;">
+
+  <!-- Show message if flag1 is true -->
+  <div *ngIf="flag1" class="outputLabel" style="margin-bottom: 16px;">
+    {{ msg }}
+  </div>
+
+  <!-- Show the panel box if flag2 is true -->
+  <mat-card *ngIf="flag2" class="panelBox" style="padding: 16px;">
+    <h3 class="outputLabel" style="margin-bottom: 16px;">Section Creation</h3>
+
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 full-width-table">
+
+      <!-- Batch ID Column -->
+      <ng-container matColumnDef="batchId">
+        <th mat-header-cell *matHeaderCellDef> Batch ID </th>
+        <td mat-cell *matCellDef="let element" (click)="onRowAction(element)" style="cursor: pointer;">
+          {{ element.batchId }}
+        </td>
+      </ng-container>
+
+      <!-- Branch Column -->
+      <ng-container matColumnDef="branchName">
+        <th mat-header-cell *matHeaderCellDef> Branch </th>
+        <td mat-cell *matCellDef="let element" (click)="onRowAction(element)" style="cursor: pointer;">
+          {{ element.branchId.branchName }}
+        </td>
+      </ng-container>
+
+      <!-- Program Column -->
+      <ng-container matColumnDef="programName">
+        <th mat-header-cell *matHeaderCellDef> Program </th>
+        <td mat-cell *matCellDef="let element" (click)="onRowAction(element)" style="cursor: pointer;">
+          {{ element.mappingId.programId.programName }}
+        </td>
+      </ng-container>
+
+      <!-- Session Column -->
+      <ng-container matColumnDef="sessionName">
+        <th mat-header-cell *matHeaderCellDef> Session </th>
+        <td mat-cell *matCellDef="let element" (click)="onRowAction(element)" style="cursor: pointer;">
+          {{ element.sessionName }}
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </mat-card>
+</div>

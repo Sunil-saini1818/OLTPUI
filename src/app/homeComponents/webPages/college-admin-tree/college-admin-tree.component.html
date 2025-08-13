@@ -68,12 +68,12 @@
         <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/facultyload']">Faculty Load</button>
         <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/calendar']">Calender</button>
         <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/viewbranch']">View Branch</button>
-        <button mat-button color="black">Programs</button>
-        <button mat-button color="black">Semesters</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/programs']">Programs</button>
+        <button mat-button color="black">Semesters</button>  <!-- there is no redirected page in RAD of Semesters, Subjects component -->
         <button mat-button color="black">Subjects</button>
-        <button mat-button color="black">Batches</button>
-        <button mat-button color="black">Semester Date</button>
-        <button mat-button color="black">Day End</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/batches']">Batches</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/semesterdate']">Semester Date</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/dayend']">Day End</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>

@@ -1,13 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-
-interface CollegeCalendarEntry {
-  semester: string;
-  program: string;
-  year: string;
-  calendarDescription: string;
-  startingDate: Date;
-  endingDate: Date;
-}
+import { CollegeCalendarService } from '../../services/calendar.service';
+import { CollegeCalendar } from '../../models/college-calendar';
 
 @Component({
   selector: 'app-view-college-calendar',
@@ -16,34 +9,25 @@ interface CollegeCalendarEntry {
 })
 export class CalendarComponent implements OnInit {
 
-  // Toggle display like `collegecalendarsession.flag`
   flag = true;
 
-  // Columns to display in Material table
-  displayedColumns: string[] = ['semester', 'program', 'year', 'description', 'startDate', 'endDate'];
+  displayedColumns: string[] = ['semester', 'description', 'startDate', 'endDate'];
+  calendarData: CollegeCalendar[] = [];
 
-  // Dummy data (replace with API call)
-  calendarData: CollegeCalendarEntry[] = [];
+  constructor(private calendarService: CollegeCalendarService) {}
 
   ngOnInit(): void {
-    // Simulate loading data
-    this.calendarData = [
-      {
-        semester: 'Sem 1',
-        program: 'B.Tech',
-        year: '2025',
-        calendarDescription: 'Orientation and Classes Begin',
-        startingDate: new Date('2025-08-01'),
-        endingDate: new Date('2025-12-15')
+    const collegeId = 'skit'; // Replace with actual dynamic logic
+
+    this.calendarService.getCalendarByCollegeId(collegeId).subscribe({
+      next: (data) => {
+        this.calendarData = data;
+        console.log(this.calendarData);
       },
-      {
-        semester: 'Sem 2',
-        program: 'B.Tech',
-        year: '2026',
-        calendarDescription: 'Spring Semester',
-        startingDate: new Date('2026-01-10'),
-        endingDate: new Date('2026-05-20')
+      error: (err) => {
+        console.error('Error loading calendar data', err);
       }
-    ];
+    });
+    console.log(this.calendarData);
   }
 }
