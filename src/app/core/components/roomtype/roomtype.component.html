@@ -1,0 +1,30 @@
+<!-- room-type.component.html -->
+
+<h2>Create Room Type</h2>
+
+<form [formGroup]="roomTypeForm" (ngSubmit)="onSubmit()">
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Area Type</mat-label>
+    <mat-select formControlName="areaType" required>
+      <mat-option value="Instructional Area">Instructional Area</mat-option>
+      <mat-option value="Administrative Area">Administrative Area</mat-option>
+      <mat-option value="Amenities Area">Amenities Area</mat-option>
+      <mat-option value="Access and Circulation Area">Access and Circulation Area</mat-option>
+    </mat-select>
+    <mat-error *ngIf="roomTypeForm.controls['areaType'].hasError('required')">
+      Area Type is required
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Room Type</mat-label>
+    <input matInput formControlName="roomType" placeholder="Enter room type" required />
+    <mat-error *ngIf="roomTypeForm.controls['roomType'].hasError('required')">
+      Room Type is required
+    </mat-error>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="roomTypeForm.invalid">
+    Create Room
+  </button>
+</form>

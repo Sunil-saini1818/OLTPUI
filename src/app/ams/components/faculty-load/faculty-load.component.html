@@ -1,0 +1,79 @@
+<mat-card class="main-card">
+  <h2 class="title">Faculty Load Master Plan</h2>
+
+  <div class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Branch</mat-label>
+      <mat-select [(ngModel)]="selectedBranch" (selectionChange)="onBranchChange()">
+        <mat-option *ngFor="let branch of branchList" [value]="branch.id">
+          {{ branch.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Program</mat-label>
+      <mat-select [(ngModel)]="selectedProgram" (selectionChange)="onProgramChange()">
+        <mat-option *ngFor="let program of programList" [value]="program.id">
+          {{ program.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Faculty Name</mat-label>
+      <mat-select [(ngModel)]="selectedFaculty" (selectionChange)="onFacultyChange()">
+        <mat-option *ngFor="let faculty of facultyList" [value]="faculty.id">
+          {{ faculty.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <mat-divider class="my-divider" *ngIf="flagFac"></mat-divider>
+
+  <div *ngIf="flagFac" class="table-section">
+    <h3>Faculty Load:</h3>
+
+    <table mat-table [dataSource]="facultyLoadList" class="mat-elevation-z8 full-width-table">
+
+      <!-- Course Name Column -->
+      <ng-container matColumnDef="courseName">
+        <th mat-header-cell *matHeaderCellDef> Course Name </th>
+        <td mat-cell *matCellDef="let element"> {{element.courseName}} </td>
+      </ng-container>
+
+      <!-- Subject Type Column -->
+      <ng-container matColumnDef="subjectType">
+        <th mat-header-cell *matHeaderCellDef> Subject Type </th>
+        <td mat-cell *matCellDef="let element"> {{element.subjectType}} </td>
+      </ng-container>
+
+      <!-- Lecture Hours Column -->
+      <ng-container matColumnDef="lectureHours">
+        <th mat-header-cell *matHeaderCellDef> Lecture Hours </th>
+        <td mat-cell *matCellDef="let element"> {{element.lectureHours}} </td>
+      </ng-container>
+
+      <!-- Tutorial Hours Column -->
+      <ng-container matColumnDef="tutorialHours">
+        <th mat-header-cell *matHeaderCellDef> Tutorial Hours </th>
+        <td mat-cell *matCellDef="let element"> {{element.tutorialHours}} </td>
+      </ng-container>
+
+      <!-- Practical Hours Column -->
+      <ng-container matColumnDef="practicalHours">
+        <th mat-header-cell *matHeaderCellDef> Practical Hours </th>
+        <td mat-cell *matCellDef="let element"> {{element.practicalHours}} </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+
+    <div class="total-load">
+      <strong>Total Load (Weekly in Hours):</strong> {{ totalLoad }}
+    </div>
+  </div>
+</mat-card>

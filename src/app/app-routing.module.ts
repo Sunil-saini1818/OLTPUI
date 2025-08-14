@@ -2,8 +2,13 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeMainConsoleComponent } from './homeComponents/home-main-console/home-main-console.component';
 import { LoginComponent } from './homeComponents/login/login.component';
-import { LoginGuard } from './homeGuards/login.guard';
 import { StartCollegeComponent } from './homeComponents/start-college/start-college.component';
+import { RegisterSystemComponent } from './homeComponents/register-system/register-system.component';
+import { loginGuard } from './homeGuards/login.guard';
+import { authGuard } from './homeGuards/auth.guard';
+import { NavbarComponent } from './homeComponents/navbar/navbar.component';
+import { HostelRequestComponent } from './homeComponents/hostel-request/hostel-request.component';
+import { VacanciesComponent } from './homeComponents/vacancies/vacancies.component';
 const routes: Routes = [
   // { path: 'visitor-entry', component: VisitorEntryComponent },
   // { path: '', redirectTo: '/visitor-entry', pathMatch: 'full' },
@@ -12,6 +17,7 @@ const routes: Routes = [
   {
     path: 'homeMainConsole',
     component: HomeMainConsoleComponent,
+    canActivate: [authGuard],
     children: [
       { path: 'lms', loadChildren: () => import('./lms/lms.module').then(m => m.LmsModule) },
       { path: 'ams', loadChildren: () => import('./ams/ams.module').then(m => m.AmsModule) },
@@ -34,14 +40,35 @@ const routes: Routes = [
   //   path: 'homeMainConsole',
   //   component: HomeMainConsoleComponent
   // },
+  
+  {
+    path: 'home',
+    component: NavbarComponent,
+    children:[
+      { path: 'login', component: LoginComponent, canActivate: [loginGuard] },
+      {
+        path: 'registersystem',
+        component: RegisterSystemComponent
+      },
+      {
+        path: 'hostel-request',
+        component: HostelRequestComponent
+      },
+      {
+        path: 'viewvacancies',
+        component: VacanciesComponent
+      }
+    ]
+  },
   {
     path: 'startCollege',
-    component: StartCollegeComponent
+    component: StartCollegeComponent,
+    canActivate: [authGuard]
   },
-  { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
-  // other routes
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
-  { path: '**', redirectTo: 'login' },
+  // { path: 'login', component: LoginComponent, canActivate: [loginGuard] },
+  // // other routes
+  { path: '', redirectTo: 'home/login', pathMatch: 'full' },
+  { path: '**', redirectTo: 'home/login' },
 ];
 
 @NgModule({

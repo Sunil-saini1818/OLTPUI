@@ -1,0 +1,17 @@
+<header class="navbar">
+    <nav>
+      <div class="navbar-content">
+        <img src="assets/images/skit_logo.png" class="skit-logo" alt="SKIT Logo" />
+        <!-- Sign Out Link -->
+        <!-- <a href="#" class="signout-link" (click)="logout()">Sign out</a> -->
+         <div class="nav-links">
+          <!-- Optional: add routerLinkActive if needed -->
+          <a mat-button routerLink="/home/login" class="nav-btn">Login</a>
+          <a mat-button routerLink="/home/registersystem" class="nav-btn">Register System</a>
+          <a mat-button routerLink="/home/hostel-request" class="nav-btn">Request for Hostel</a>
+          <a mat-button routerLink="/home/viewvacancies" class="nav-btn">View Vacancies</a>
+        </div>
+      </div>
+    </nav>
+</header>
+<router-outlet></router-outlet>

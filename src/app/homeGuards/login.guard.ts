@@ -1,22 +1,17 @@
 // src/app/guards/login.guard.ts
-import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../homeServices/auth/auth.service';
 
+export const loginGuard: CanActivateFn = () => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
 
-@Injectable({
-  providedIn: 'root'
-})
-export class LoginGuard implements CanActivate {
-
-  constructor(private authService: AuthService, private router: Router) {}
-
-  canActivate(): boolean {
-    if (this.authService.isLoggedIn()) {
-      // If user is logged in, redirect to home
-      this.router.navigate(['/homeMainConsole']);
-      return false;
-    }
-    return true; // allow access to login page
+  if (authService.isLoggedIn()) {
+    // Redirect to home if already logged in
+    router.navigate(['/homeMainConsole']);
+    return false;
   }
-}
+
+  return true; // allow access to login/register pages
+};

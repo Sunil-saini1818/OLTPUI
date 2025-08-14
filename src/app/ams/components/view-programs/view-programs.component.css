@@ -1,0 +1,49 @@
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container h2 {
+  font-weight: 600;
+  color: #3f51b5; /* Angular Material Indigo */
+  margin-bottom: 20px;
+}
+
+.table-wrapper {
+  margin: 0 20px 40px 20px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.full-width-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+.mat-header-row {
+  background-color: #3f51b5;
+  color: white;
+  font-weight: 600;
+}
+
+.mat-row:hover {
+  background-color: #e3f2fd;
+  cursor: pointer;
+}
+
+.mat-cell, .mat-header-cell {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.mat-paginator {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 20px;
+}

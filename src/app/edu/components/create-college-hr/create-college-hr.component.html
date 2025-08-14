@@ -1,28 +1,71 @@
 <mat-card class="hr-card">
-  <mat-card-title class="hr-title">Create College HR</mat-card-title>
+  <mat-card-title class="hr-title">Create College HR Account</mat-card-title>
+  <mat-card-subtitle class="hr-subtitle">Enter details to create a new HR account</mat-card-subtitle>
 
-  <form class="hr-form" [formGroup]="hrForm" (ngSubmit)="onSubmit()">
+  <form class="hr-form" [formGroup]="hrForm" (ngSubmit)="onSubmit()" aria-labelledby="hr-form-title">
     <div class="form-grid">
       <mat-form-field appearance="fill" class="form-field">
         <mat-label>User ID for HR</mat-label>
-        <input matInput formControlName="userId" />
-        <mat-error *ngIf="hrForm.get('userId')?.touched && hrForm.get('userId')?.invalid">
-          User ID is required.
+        <input
+          matInput
+          formControlName="userId"
+          required
+          aria-describedby="userIdError"
+          matTooltip="Enter a unique user ID (e.g., hr123)"
+        />
+        <mat-error id="userIdError" *ngIf="hrForm.get('userId')?.touched && hrForm.get('userId')?.invalid">
+          <span *ngIf="hrForm.get('userId')?.errors?.['required']">User ID is required.</span>
+          <span *ngIf="hrForm.get('userId')?.errors?.['minlength']">User ID must be at least 4 characters.</span>
         </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="fill" class="form-field">
-        <mat-label>Password for HR</mat-label>
-        <input matInput type="password" formControlName="password" />
-        <mat-error *ngIf="hrForm.get('password')?.touched && hrForm.get('password')?.invalid">
-          Password is required.
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="password"
+          required
+          aria-describedby="passwordError"
+          matTooltip="Password must be at least 8 characters long"
+        />
+        <mat-error id="passwordError" *ngIf="hrForm.get('password')?.touched && hrForm.get('password')?.invalid">
+          <span *ngIf="hrForm.get('password')?.errors?.['required']">Password is required.</span>
+          <span *ngIf="hrForm.get('password')?.errors?.['minlength']">Password must be at least 8 characters.</span>
+        </mat-error>
+        <mat-hint>
+          <span [ngClass]="passwordStrengthClass">{{ passwordStrengthMessage }}</span>
+        </mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>Confirm Password</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="confirmPassword"
+          required
+          aria-describedby="confirmPasswordError"
+          matTooltip="Re-enter your password to confirm"
+        />
+        <mat-error id="confirmPasswordError" *ngIf="hrForm.get('confirmPassword')?.touched && hrForm.get('confirmPassword')?.invalid">
+          <span *ngIf="hrForm.get('confirmPassword')?.errors?.['required']">Confirmation is required.</span>
+          <span *ngIf="hrForm.get('confirmPassword')?.errors?.['mustMatch']">Passwords do not match.</span>
         </mat-error>
       </mat-form-field>
     </div>
 
     <div class="form-actions">
-      <button mat-raised-button color="primary" type="submit" class="submit-btn" [disabled]="hrForm.invalid">
-        Create HR
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="submit-btn"
+        [ngClass]="{'submit-btn-invalid': hrForm.invalid, 'submit-btn-loading': isLoading}"
+        aria-label="Create HR account"
+      >
+        <span *ngIf="!isLoading">Create HR</span>
+        <mat-spinner *ngIf="isLoading" diameter="24"></mat-spinner>
       </button>
     </div>
   </form>

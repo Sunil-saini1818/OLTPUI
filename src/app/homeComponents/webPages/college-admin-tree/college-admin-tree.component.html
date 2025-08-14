@@ -16,12 +16,11 @@
         <mat-panel-title>Institute</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="black">Create College Area</button>
-        <button mat-button color="black">Create Blocks</button>
-        <button mat-button color="black">Create Rooms</button>
-        <button mat-button color="black">Create Area</button>
-        <button mat-button color="black">Create Rooms</button>
-        <button mat-button color="black">Master Plan</button>
+        <button mat-button color="black"  [routerLink]="['/homeMainConsole/core/createbuiltarea']">Create College Area</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/core/createblock']">Create Blocks</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/core/roomtype']">Create Rooms</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/core/createarea']">Create Area</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/core/createbuiltarea']">Master Plan</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -65,15 +64,15 @@
         <mat-panel-title>Academics</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="black">Facult Load</button>
-        <button mat-button color="black">Calender</button>
-        <button mat-button color="black">View Branch</button>
-        <button mat-button color="black">Programs</button>
-        <button mat-button color="black">Semesters</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/facultyload']">Faculty Load</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/calendar']">Calender</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/viewbranch']">View Branch</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/programs']">Programs</button>
+        <button mat-button color="black">Semesters</button>  <!-- there is no redirected page in RAD of Semesters, Subjects component -->
         <button mat-button color="black">Subjects</button>
-        <button mat-button color="black">Batches</button>
-        <button mat-button color="black">Semester Date</button>
-        <button mat-button color="black">Day End</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/batches']">Batches</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/semesterdate']">Semester Date</button>
+        <button mat-button color="black" [routerLink]="['/homeMainConsole/ams/dayend']">Day End</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>

@@ -1,27 +1,133 @@
-mat-card {
-  max-width: 400px;
-  margin: 80px auto 40px; /* More space on top */
-  padding: 24px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
+.hr-card {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.hr-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
 
-mat-card-title {
-  font-size: 1.8rem;
+.hr-title {
+  font-size: 1.75rem;
   font-weight: 600;
+  color: #000000;
   text-align: center;
-  margin-bottom: 24px;
-  color: #05648a; /* Angular Material primary color */
+  margin-bottom: 0.5rem;
 }
 
-mat-form-field {
-  width: 100%;
-  margin-bottom: 20px;
+.hr-subtitle {
+  font-size: 1rem;
+  color: #333333;
+  text-align: center;
+  margin-bottom: 1.5rem;
 }
 
-button[type="submit"] {
+.hr-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.form-field {
   width: 100%;
-  padding: 12px 0;
-  font-size: 1.1rem;
+}
+
+.form-field .mat-form-field-wrapper {
+  padding-bottom: 1.25em;
+}
+
+.form-field .mat-form-field-outline {
+  transition: all 0.3s ease;
+}
+
+.form-field:focus-within .mat-form-field-outline {
+  border-color: #2e7d32;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.submit-btn {
+  padding: 0.75rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #0036e9, #0072f5);
+  color: #ffffff;
+  border-radius: 50px;
+  transition: background 0.3s ease, transform 0.2s ease, opacity 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(90deg, #14aec9, #66aebb);
+  transform: scale(1.05);
+}
+
+.submit-btn-invalid {
+  opacity: 0.6;
+}
+
+.submit-btn-loading {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+mat-spinner {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+mat-hint {
+  font-size: 0.875rem;
+}
+
+.password-weak {
+  color: #ff0000;
+}
+
+.password-medium {
+  color: #666666;
+}
+
+.password-strong {
+  color: #2e7d32;
+}
+
+@media (max-width: 600px) {
+  .hr-card {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .hr-title {
+    font-size: 1.5rem;
+  }
+
+  .hr-subtitle {
+    font-size: 0.875rem;
+  }
+
+  .form-grid {
+    gap: 1rem;
+  }
+
+  .submit-btn {
+    padding: 0.5rem 2rem;
+    font-size: 0.875rem;
+  }
 }

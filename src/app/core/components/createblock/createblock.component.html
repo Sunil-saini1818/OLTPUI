@@ -1,0 +1,43 @@
+<div class="create-block-container">
+  <h2>Create Block</h2>
+
+  <form [formGroup]="blockForm" (ngSubmit)="onSubmit()">
+    <mat-card class="form-card">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Block Name</mat-label>
+        <input matInput formControlName="blockName" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Block Location</mat-label>
+        <mat-select formControlName="blockLocation" required>
+          <mat-option *ngFor="let location of locations" [value]="location">
+            {{ location }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Carpet Area (sqm)</mat-label>
+        <input matInput type="number" formControlName="carpetArea" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>No. of Floors</mat-label>
+        <input matInput type="number" formControlName="noOfFloor" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>No. of Rooms on Each Floor</mat-label>
+        <input matInput type="number" formControlName="roomsPerFloor" required />
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="blockForm.invalid">
+        Create Block
+      </button>
+
+      <p class="status-message" *ngIf="statusMessage">{{ statusMessage }}</p>
+    </mat-card>
+  </form>
+</div>

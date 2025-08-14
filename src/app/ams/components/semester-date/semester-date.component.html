@@ -1,0 +1,33 @@
+<div style="margin: 20px;">
+  <h2 class="outputLabel">College Semester Date Commencement</h2>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 full-width-table">
+
+    <!-- Program Column -->
+    <ng-container matColumnDef="programName">
+      <th mat-header-cell *matHeaderCellDef> Program </th>
+      <td mat-cell *matCellDef="let element" (click)="onRowAction(element)" style="cursor: pointer;">
+        {{ element.sessionId.programName }}
+      </td>
+    </ng-container>
+
+    <!-- Semester Column -->
+    <ng-container matColumnDef="semester">
+      <th mat-header-cell *matHeaderCellDef> Semester </th>
+      <td mat-cell *matCellDef="let element" (click)="onRowAction(element)" style="cursor: pointer;">
+        {{ element.semester }}
+      </td>
+    </ng-container>
+
+    <!-- Session Column -->
+    <ng-container matColumnDef="session">
+      <th mat-header-cell *matHeaderCellDef> Session </th>
+      <td mat-cell *matCellDef="let element" (click)="onRowAction(element)" style="cursor: pointer;">
+        {{ element.sessionId.session }}
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

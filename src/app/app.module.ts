@@ -48,6 +48,10 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { EduModule } from './edu/edu.module';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatListModule } from '@angular/material/list';
+import { RegisterSystemComponent } from './homeComponents/register-system/register-system.component';
+import { NavbarComponent } from './homeComponents/navbar/navbar.component';
+import { HostelRequestComponent } from './homeComponents/hostel-request/hostel-request.component';
+import { VacanciesComponent } from './homeComponents/vacancies/vacancies.component';
 
 
 
@@ -85,6 +89,10 @@ import { MatListModule } from '@angular/material/list';
     FCMClerkComponent,
     HODTreeComponent,
     NoticesComponent,
+    RegisterSystemComponent,
+    NavbarComponent,
+    HostelRequestComponent,
+    VacanciesComponent,
 
   ],
   imports: [
