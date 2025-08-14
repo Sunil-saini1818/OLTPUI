@@ -1,0 +1,150 @@
+
+<mat-card class="edit-profile-card">
+  <mat-card-title>Edit Profile</mat-card-title>
+  <mat-card-content>
+
+    <!-- Feedback message -->
+    <div *ngIf="message" class="action-message">
+      <mat-icon *ngIf="message.startsWith('Please')">error</mat-icon>
+      <mat-icon *ngIf="!message.startsWith('Please')">check_circle</mat-icon>
+      {{ message }}
+    </div>
+
+    <mat-tab-group mat-stretch-tabs>
+
+      <!-- Tab 1: Basics -->
+      <mat-tab label="Basics">
+        <form [formGroup]="editProfileForm" class="tab-form">
+          <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Email ID</mat-label>
+            <input matInput formControlName="email" type="email">
+            <mat-error *ngIf="editProfileForm.get('email')?.hasError('required')">Email is required.</mat-error>
+            <mat-error *ngIf="editProfileForm.get('email')?.hasError('email')">Enter a valid email.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Phone No</mat-label>
+            <input matInput formControlName="phoneNo" type="tel">
+            <mat-error *ngIf="editProfileForm.get('phoneNo')?.hasError('required')">Phone number is required.</mat-error>
+            <mat-error *ngIf="editProfileForm.get('phoneNo')?.hasError('pattern')">Enter a valid phone number.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Date of Birth</mat-label>
+            <input matInput [matDatepicker]="dobPicker" formControlName="dob">
+            <mat-datepicker-toggle matSuffix [for]="dobPicker"></mat-datepicker-toggle>
+            <mat-datepicker #dobPicker></mat-datepicker>
+            <mat-error *ngIf="editProfileForm.get('dob')?.hasError('required')">Date of Birth is required.</mat-error>
+          </mat-form-field>
+
+          <div class="actions">
+            <button mat-raised-button color="primary" (click)="onSubmitBasics()">Save Basics</button>
+          </div>
+        </form>
+      </mat-tab>
+
+      <!-- Tab 2: Personal Details -->
+      <mat-tab label="Personals">
+        <form [formGroup]="editProfileForm" class="tab-form">
+          <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Gender</mat-label>
+            <mat-select formControlName="gender">
+              <mat-option value="Male">Male</mat-option>
+              <mat-option value="Female">Female</mat-option>
+            </mat-select>
+            <mat-error *ngIf="editProfileForm.get('gender')?.hasError('required')">Gender is required.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Father's Name</mat-label>
+            <input matInput formControlName="father">
+            <mat-error *ngIf="editProfileForm.get('father')?.hasError('maxlength')">Name too long (<30 chars).</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Mother's Name</mat-label>
+            <input matInput formControlName="mother">
+            <mat-error *ngIf="editProfileForm.get('mother')?.hasError('maxlength')">Name too long (<30 chars).</mat-error>
+          </mat-form-field>
+
+           <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Aadhaar Card</mat-label>
+            <textarea matInput formControlName="aadhaarC"></textarea>
+          </mat-form-field>
+
+           <mat-form-field appearance="fill" class="full-field">
+            <mat-label>PAN No.</mat-label>
+            <textarea matInput formControlName="panNo"></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Permanent Address</mat-label>
+            <textarea matInput formControlName="addressP"></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Corresponding Address</mat-label>
+            <textarea matInput formControlName="addressC"></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Security Question</mat-label>
+            <input matInput formControlName="securityQuestion">
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-field">
+            <mat-label>Answer</mat-label>
+            <input matInput formControlName="answer">
+            <mat-error *ngIf="editProfileForm.get('answer')?.hasError('required')">Answer is required.</mat-error>
+            <mat-error *ngIf="editProfileForm.get('answer')?.hasError('maxlength')">Answer too long (<20 chars).</mat-error>
+          </mat-form-field>
+
+          <div class="actions">
+            <button mat-raised-button color="primary" (click)="onSubmitPersonals()">Save Personals</button>
+          </div>
+        </form>
+      </mat-tab>
+
+      <!-- Tab 3: Educational (Display only) -->
+      <mat-tab label="Educational">
+        <p>Your Educational Details:</p>
+       <mat-table [dataSource]="educationData" class="mat-elevation-z2">
+
+  <!-- Qualification Column -->
+  <ng-container matColumnDef="qualification">
+    <mat-header-cell *matHeaderCellDef> Qualification </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.qualification }} </mat-cell>
+  </ng-container>
+
+  <!-- Year Column -->
+  <ng-container matColumnDef="year">
+    <mat-header-cell *matHeaderCellDef> Year of Passing </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.year }} </mat-cell>
+  </ng-container>
+
+  <!-- Board Column -->
+  <ng-container matColumnDef="board">
+    <mat-header-cell *matHeaderCellDef> Board </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.board }} </mat-cell>
+  </ng-container>
+
+  <!-- Percentage Column -->
+  <ng-container matColumnDef="percentage">
+    <mat-header-cell *matHeaderCellDef> Percentage </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.percentage }}% </mat-cell>
+  </ng-container>
+
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+</mat-table>
+
+      </mat-tab>
+
+    </mat-tab-group>
+
+    <div class="final-actions">
+      <button mat-raised-button color="accent" (click)="onSaveProfile()">Save Profile</button>
+    </div>
+
+  </mat-card-content>
+</mat-card>

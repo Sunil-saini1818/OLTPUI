@@ -1,0 +1,18 @@
+.full-field {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.tab-form {
+  padding: 16px;
+}
+.actions, .final-actions {
+  text-align: right;
+  margin-top: 16px;
+}
+.action-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
