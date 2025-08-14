@@ -1,60 +1,34 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
-
-interface CollegeProgram {
-  collegeBranchId: {
-    branchId: {
-      branchName: string;
-      streamName: string;
-    }
-  };
-  programId: {
-    programName: string;
-  }
-}
+import { CollegePrograms } from '../../models/college-programs';
+import { ProgramsService } from '../../services/programs.service';
 
 @Component({
   selector: 'app-view-programs',
   templateUrl: './view-programs.component.html',
   styleUrls: ['./view-programs.component.css']
 })
-export class ViewProgramsComponent implements OnInit {
+export class ViewProgramsComponent implements OnInit, AfterViewInit {
 
   displayedColumns: string[] = ['branchName', 'streamName', 'programName'];
-  dataSource = new MatTableDataSource<CollegeProgram>([]);
+  dataSource = new MatTableDataSource<CollegePrograms>([]);
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
-  ngOnInit() {
-    // Example data; replace with your real data fetching logic
-    const collegeprogramlist: CollegeProgram[] = [
-      {
-        collegeBranchId: {
-          branchId: {
-            branchName: 'Computer Science',
-            streamName: 'Engineering'
-          }
-        },
-        programId: {
-          programName: 'B.Tech'
-        }
-      },
-      {
-        collegeBranchId: {
-          branchId: {
-            branchName: 'Business',
-            streamName: 'Management'
-          }
-        },
-        programId: {
-          programName: 'MBA'
-        }
-      }
-      // add more entries as needed
-    ];
+  constructor(private collegeProgramService: ProgramsService) {}
 
-    this.dataSource.data = collegeprogramlist;
+  ngOnInit() {
+    const collegeId = 'skit';  // replace with dynamic if needed
+    this.collegeProgramService.getCollegeProgramsByBranch(collegeId).subscribe({
+      next: (programs) => {
+        this.dataSource.data = programs;
+        console.log(this.dataSource);
+      },
+      error: (err) => {
+        console.error('Failed to load programs', err);
+      }
+    });
   }
 
   ngAfterViewInit() {
@@ -62,3 +36,4 @@ export class ViewProgramsComponent implements OnInit {
   }
 
 }
+
