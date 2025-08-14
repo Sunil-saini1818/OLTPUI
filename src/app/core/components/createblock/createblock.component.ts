@@ -8,7 +8,7 @@ import { CreateblockService, Block } from '../../services/createblock.service';
   styleUrls: ['./createblock.component.css']
 })
 export class CreateblockComponent {
- block1!: Block;  // initialize as empty array
+
  n!:number;
  blockForm!: FormGroup;
   statusMessage: string = '';
@@ -19,15 +19,6 @@ export class CreateblockComponent {
   ];
 
   constructor(private fb: FormBuilder,private blockService: CreateblockService) {}
-generateBlockId(): number {
-  this.blockService.getBlockByCollegeId('skit').subscribe(block => {
-    this.block1=block;
-});
-this.n=this.block1.blockId;
-this.n=this.n+1;
-console.log(this.n);
-return this.n;
-}
 
 
   ngOnInit(): void {
@@ -37,7 +28,6 @@ return this.n;
       carpetArea: ['', [Validators.required, Validators.min(1)]],
       noOfFloor: ['', [Validators.required, Validators.min(1)]],
       roomsPerFloor: ['', [Validators.required, Validators.min(1)]],
-      blockId:this.generateBlockId,
       collegeId:{
         collegeId:'skit'
       }

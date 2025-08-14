@@ -1,0 +1,72 @@
+/* room-type.component.css */
+
+/* Center the form container with some padding */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px;
+  min-height: 100vh;
+  background: #f5f7fa;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Form container styling */
+form {
+  background: white;
+  padding: 32px 40px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Heading */
+h2 {
+  margin-bottom: 24px;
+  font-weight: 700;
+  color: #1a237e; /* Indigo 900 */
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+/* Full width inputs */
+.full-width {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+/* Button styling */
+button {
+  width: 100%;
+  padding: 12px 0;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+/* Button hover effect */
+button:hover:not(:disabled) {
+  background-color: #283593; /* Indigo 800 */
+}
+
+/* Disabled button style */
+button:disabled {
+  background-color: #9fa8da; /* Indigo 200 */
+  cursor: not-allowed;
+}
+
+/* Error message styling */
+mat-error {
+  font-size: 0.875rem;
+  color: #d32f2f; /* Material Red */
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 480px) {
+  form {
+    padding: 24px 20px;
+    max-width: 100%;
+  }
+}

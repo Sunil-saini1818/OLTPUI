@@ -21,9 +21,6 @@ export class CreateblockService {
   createBlock(block: Block): Observable<string> {
     return this.http.post<string>(`${baseUrl}/admin/collegeBlock`, block);
   }
-getBlockByCollegeId(collegeId: string): Observable<Block> {
-  return this.http.get<Block>(`${baseUrl}/admin/collegeBlock`, {
-    params: { collegeId }
-  });
-}
+
+
 }
