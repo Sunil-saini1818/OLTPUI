@@ -7,7 +7,6 @@ import { CreateAreaComponent } from './components/create-area/create-area.compon
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
 import { CreatebuiltupareaComponent } from './components/createbuiltuparea/createbuiltuparea.component';
-import { ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
@@ -15,6 +14,10 @@ import { CreateblockComponent } from './components/createblock/createblock.compo
 import { MatSelectModule } from '@angular/material/select';
 import { HttpClientModule } from '@angular/common/http';
 import { RoomtypeComponent } from './components/roomtype/roomtype.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatTabsModule } from '@angular/material/tabs';
 
 
 @NgModule({

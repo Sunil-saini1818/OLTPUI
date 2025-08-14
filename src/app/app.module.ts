@@ -52,6 +52,7 @@ import { RegisterSystemComponent } from './homeComponents/register-system/regist
 import { NavbarComponent } from './homeComponents/navbar/navbar.component';
 import { HostelRequestComponent } from './homeComponents/hostel-request/hostel-request.component';
 import { VacanciesComponent } from './homeComponents/vacancies/vacancies.component';
+import { MatSelectModule } from '@angular/material/select';
 
 
 
@@ -113,6 +114,7 @@ import { VacanciesComponent } from './homeComponents/vacancies/vacancies.compone
       MatSidenavModule,
       MatToolbarModule,
       MatListModule,
+      MatSelectModule
   ],
   providers: [],
   bootstrap: [AppComponent]

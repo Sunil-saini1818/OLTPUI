@@ -1,34 +1,113 @@
 <div class="form-toggle-container">
   <div class="toggle-buttons">
-    <button mat-button (click)="selectedForm = 'university'" [class.active]="selectedForm === 'university'">University Form</button>
-    <button mat-button (click)="selectedForm = 'college'" [class.active]="selectedForm === 'college'">College Form</button>
+    <button mat-button (click)="selectForm('university')" [class.active]="selectedForm === 'university'">University Form</button>
+    <button mat-button (click)="selectForm('college')" [class.active]="selectedForm === 'college'">College Form</button>
   </div>
 
-  <form *ngIf="selectedForm === 'university'" [formGroup]="universityForm" (ngSubmit)="submitUniversityForm()">
-    <mat-form-field appearance="fill">
-      <mat-label>University Name</mat-label>
-      <input matInput formControlName="universityName">
-    </mat-form-field>
+  <div *ngIf="selectedForm === 'university'">
+    <form [formGroup]="universityForm" (ngSubmit)="submitUniversityForm()">
+      <mat-form-field appearance="fill">
+        <mat-label>University Name</mat-label>
+        <input matInput formControlName="universityName" (focus)="onInputFocus($event)">
+      </mat-form-field>
 
-    <mat-form-field appearance="fill">
-      <mat-label>Location</mat-label>
-      <input matInput formControlName="location">
-    </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Address</mat-label>
+        <input matInput formControlName="address" (focus)="onInputFocus($event)">
+      </mat-form-field>
 
-    <button mat-raised-button color="primary" type="submit" [disabled]="universityForm.invalid">Send Request</button>
-  </form>
+      <mat-form-field appearance="fill">
+        <mat-label>Contact Number</mat-label>
+        <input matInput formControlName="contactNumber" (focus)="onInputFocus($event)">
+      </mat-form-field>
 
-  <form *ngIf="selectedForm === 'college'" [formGroup]="collegeForm" (ngSubmit)="submitCollegeForm()">
-    <mat-form-field appearance="fill">
-      <mat-label>College Name</mat-label>
-      <input matInput formControlName="collegeName">
-    </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Pin Code</mat-label>
+        <input matInput formControlName="pinCode" (focus)="onInputFocus($event)">
+      </mat-form-field>
 
-    <mat-form-field appearance="fill">
-      <mat-label>Affiliated University</mat-label>
-      <input matInput formControlName="affiliatedUniversity">
-    </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Email Id</mat-label>
+        <input matInput formControlName="emailId" (focus)="onInputFocus($event)">
+      </mat-form-field>
 
-    <button mat-raised-button color="accent" type="submit" [disabled]="collegeForm.invalid">Send Request</button>
-  </form>
+      <button mat-raised-button color="primary" type="submit" [disabled]="universityForm.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner"></span>
+        Send Request
+      </button>
+    </form>
+  </div>
+
+  <div *ngIf="selectedForm === 'college'">
+    <form [formGroup]="collegeForm" (ngSubmit)="submitCollegeForm()">
+      <mat-form-field appearance="fill">
+        <mat-label>College Name</mat-label>
+        <input matInput formControlName="collegeName" (focus)="onInputFocus($event)">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Type of College</mat-label>
+        <mat-select formControlName="collegeType" (focus)="onInputFocus($event)">
+          <mat-option *ngIf="isLoading" disabled>Loading...</mat-option>
+          <mat-option *ngFor="let type of collegeTypes" [value]="type">
+            {{ type }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="collegeForm.get('collegeType')?.hasError('required')">
+          Type of College is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Constituent College</mat-label>
+        <mat-select formControlName="isConstituent" (focus)="onInputFocus($event)">
+          <mat-option *ngIf="isLoading" disabled>Loading...</mat-option>
+          <mat-option *ngFor="let option of constituentOptions" [value]="option">
+            {{ option }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="collegeForm.get('isConstituent')?.hasError('required')">
+          Constituent College is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Affiliated University</mat-label>
+        <mat-select formControlName="affiliatedUniversity" (focus)="onInputFocus($event)">
+          <mat-option *ngIf="isLoading" disabled>Loading universities...</mat-option>
+          <mat-option *ngFor="let university of universities" [value]="university.uid">
+            {{ university.uid }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="collegeForm.get('affiliatedUniversity')?.hasError('required')">
+          Affiliated University is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Address</mat-label>
+        <input matInput formControlName="address" (focus)="onInputFocus($event)">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Contact Number</mat-label>
+        <input matInput formControlName="contactNumber" (focus)="onInputFocus($event)">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Pin Code</mat-label>
+        <input matInput formControlName="pinCode" (focus)="onInputFocus($event)">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Email Id</mat-label>
+        <input matInput formControlName="emailId" (focus)="onInputFocus($event)">
+      </mat-form-field>
+
+      <button mat-raised-button color="accent" type="submit" [disabled]="collegeForm.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner"></span>
+        Send Request
+      </button>
+    </form>
+  </div>
 </div>
