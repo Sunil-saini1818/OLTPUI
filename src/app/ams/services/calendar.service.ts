@@ -3,17 +3,22 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 // import { CollegeCalendar } from '../models/college-calendar.model';  // Update path if needed
 import { CollegeCalendar } from '../models/college-calendar';
+import baseUrl from './helper';
+import { CollegePrograms } from '../models/college-programs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CollegeCalendarService {
-  private baseUrl = 'http://localhost:8080/ams/calendar';
 
   constructor(private http: HttpClient) {}
 
   getCalendarByCollegeId(collegeId: string): Observable<CollegeCalendar[]> {
-    const url = `${this.baseUrl}/by-college/${collegeId}`;
+    const url = `${baseUrl}/ams/calendar/by-college/${collegeId}`;
     return this.http.get<CollegeCalendar[]>(url);
+  }
+
+   getCollegeProgramsByBranch(collegeId: string): Observable<CollegePrograms[]> {
+    return this.http.get<CollegePrograms[]>(`${baseUrl}/admin/collegeProgramsByBranch/${collegeId}`);
   }
 }
