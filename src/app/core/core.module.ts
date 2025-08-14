@@ -14,6 +14,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { CreateblockComponent } from './components/createblock/createblock.component';
 import { MatSelectModule } from '@angular/material/select';
 import { HttpClientModule } from '@angular/common/http';
+import { RoomtypeComponent } from './components/roomtype/roomtype.component';
 
 
 @NgModule({
@@ -21,7 +22,8 @@ import { HttpClientModule } from '@angular/common/http';
     CoreComponent,
     CreateAreaComponent,
     CreatebuiltupareaComponent,
-    CreateblockComponent
+    CreateblockComponent,
+    RoomtypeComponent
   ],
   imports: [
     CommonModule,

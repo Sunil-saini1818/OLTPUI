@@ -1,6 +1,16 @@
 <div class="built-up-form-container">
   <h2>Enter the Carpet Built-Up Area (in sqm)</h2>
 
+  <!-- Success message -->
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
   <form [formGroup]="areaForm" (ngSubmit)="onSubmit()">
     <mat-card class="form-card">
 
@@ -21,7 +31,7 @@
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Access and Circulation Area</mat-label>
-        <input matInput formControlName="accessArea" type="number" />
+        <input matInput formControlName="circulationArea" type="number" />
       </mat-form-field>
 
       <button mat-raised-button color="primary" type="submit" [disabled]="areaForm.invalid">
