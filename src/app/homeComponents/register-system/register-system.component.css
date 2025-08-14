@@ -1,11 +1,11 @@
 .form-toggle-container {
-  max-width: 520px;
-  margin: 60px auto;
-  padding: 28px;
-  background: linear-gradient(145deg, #ffffff, #f8f9fa);
-  border: 1px solid #e0e0e0;
-  border-radius: 16px;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  max-width: 540px;
+  margin: 40px auto;
+  padding: 20px;
+  background: linear-gradient(145deg, #ffffff, #f9fafb);
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   font-family: 'Inter', 'Arial', sans-serif;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   position: relative;
@@ -13,164 +13,191 @@
 }
 
 .form-toggle-container:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
 
 .form-toggle-container h3 {
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   font-weight: 600;
-  color: #000000;
+  color: #111827;
   text-align: center;
-  margin: 0 0 24px 0;
-  letter-spacing: 0.5px;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.3px;
   text-transform: uppercase;
 }
 
 .toggle-buttons {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  background: #f0f0f0;
-  padding: 8px;
-  border-radius: 50px;
-  border: 1px solid #e0e0e0;
+  gap: 8px;
+  margin-bottom: 16px;
+  background: #f3f4f6;
+  padding: 6px;
+  border-radius: 9999px;
+  border: 1px solid #d1d5db;
 }
 
 .toggle-buttons button {
   flex: 1;
-  max-width: 200px;
-  padding: 10px 20px;
+  max-width: 160px;
+  padding: 8px 16px;
   font-family: 'Inter', 'Arial', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #333333;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
   background: #ffffff;
-  border: 1px solid #cccccc;
-  border-radius: 50px;
-  transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
   cursor: pointer;
 }
 
 .toggle-buttons button:hover {
-  background: linear-gradient(90deg, #e0e0e0, #f5f5f5);
-  transform: scale(1.05);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(90deg, #e5e7eb, #f9fafb);
+  transform: scale(1.03);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
 .toggle-buttons button.active {
-  background: linear-gradient(90deg, #2e7d32, #388e3c);
+  background: linear-gradient(90deg, #15803d, #16a34a);
   color: #ffffff;
-  border-color: #2e7d32;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-color: #15803d;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .toggle-buttons button.active:hover {
-  background: linear-gradient(90deg, #4caf50, #66bb6a);
-  transform: scale(1.05);
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  transform: scale(1.03);
+}
+
+.toggle-buttons button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.3);
 }
 
 mat-form-field {
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
+  transform: translateZ(0); /* Force hardware acceleration to prevent rendering glitches */
 }
 
 mat-form-field .mat-form-field-wrapper {
-  padding-bottom: 1.5em;
+  padding-bottom: 0.5em;
 }
 
 mat-form-field .mat-form-field-outline {
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
-mat-form-field:focus-within .mat-form-field-outline {
-  border-color: #2e7d32;
-  box-shadow: 0 0 6px rgba(46, 125, 50, 0.4);
+mat-form-field.mat-focused .mat-form-field-outline {
+  border-color: #15803d;
+  box-shadow: 0 0 4px rgba(21, 128, 61, 0.3);
 }
 
-mat-form-field input {
+mat-form-field input,
+mat-form-field mat-select {
   font-family: 'Inter', 'Arial', sans-serif;
-  font-size: 0.95rem;
-  color: #333333;
+  font-size: 0.875rem;
+  color: #374151;
   padding: 2px;
+  min-height: 24px;
 }
 
 mat-form-field mat-label {
   font-family: 'Inter', 'Arial', sans-serif;
   font-weight: 500;
-  color: #333333;
+  color: #374151;
 }
 
 mat-form-field mat-error {
-  font-size: 0.875rem;
-  color: #ff0000;
+  font-size: 0.8rem;
+  color: #dc2626;
   font-family: 'Inter', 'Arial', sans-serif;
 }
 
+mat-form-field mat-select .mat-select-value {
+  color: #374151;
+}
+
+mat-form-field mat-select .mat-select-arrow {
+  color: #374151;
+}
+
+mat-form-field.mat-focused mat-select .mat-select-value,
+mat-form-field.mat-focused mat-select .mat-select-arrow {
+  color: #15803d;
+}
+
 button[mat-raised-button] {
-  padding: 12px 32px;
-  font-size: 0.95rem;
-  font-weight: 600;
+  padding: 8px 24px;
+  font-size: 0.875rem;
+  font-weight: 500;
   text-transform: uppercase;
-  background: linear-gradient(90deg, #2e7d32, #388e3c);
+  background: linear-gradient(90deg, #15803d, #16a34a);
   color: #ffffff;
-  border-radius: 50px;
+  border-radius: 9999px;
   border: none;
-  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  transition: all 0.2s ease;
   font-family: 'Inter', 'Arial', sans-serif;
 }
 
 button[mat-raised-button]:hover:not(:disabled) {
-  background: linear-gradient(90deg, #4caf50, #66bb6a);
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  transform: scale(1.03);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
 }
 
 button[mat-raised-button]:disabled {
-  background: #cccccc;
-  color: #666666;
-  opacity: 0.7;
+  background: #d1d5db;
+  color: #6b7280;
+  opacity: 0.6;
   cursor: not-allowed;
+}
+
+button[mat-raised-button]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.3);
 }
 
 @media (max-width: 480px) {
   .form-toggle-container {
-    max-width: 90%;
-    margin: 30px auto;
-    padding: 16px;
-    border-radius: 12px;
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 12px;
+    border-radius: 8px;
   }
 
   .form-toggle-container h3 {
-    font-size: 1.25rem;
-    margin-bottom: 20px;
+    font-size: 1.125rem;
+    margin-bottom: 12px;
   }
 
   .toggle-buttons {
-    gap: 8px;
-    padding: 6px;
+    gap: 6px;
+    padding: 4px;
   }
 
   .toggle-buttons button {
-    padding: 8px 16px;
+    padding: 6px 12px;
     font-size: 0.85rem;
   }
 
   button[mat-raised-button] {
-    padding: 10px 24px;
+    padding: 6px 16px;
     font-size: 0.85rem;
   }
 
   mat-form-field {
-    margin-bottom: 16px;
+    margin-bottom: 10px;
   }
 
-  mat-form-field input {
-    font-size: 0.9rem;
+  mat-form-field input,
+  mat-form-field mat-select {
+    font-size: 0.85rem;
   }
 
   mat-form-field mat-error {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
   }
 }
