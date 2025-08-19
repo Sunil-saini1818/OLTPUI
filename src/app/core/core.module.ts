@@ -18,6 +18,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatTabsModule } from '@angular/material/tabs';
+import { UniversityRequestComponent } from './components/university-request/university-request.component';
+import { CreateUniIdComponent } from './components/create-uni-id/create-uni-id.component';
+import { RouterModule } from '@angular/router';
+import { CollegeRequestComponent } from './components/college-request/college-request.component';
+import { CreateCollegeIdComponent } from './components/create-college-id/create-college-id.component';
+
 
 
 @NgModule({
@@ -26,7 +32,11 @@ import { MatTabsModule } from '@angular/material/tabs';
     CreateAreaComponent,
     CreatebuiltupareaComponent,
     CreateblockComponent,
-    RoomtypeComponent
+    RoomtypeComponent,
+    UniversityRequestComponent,
+    CreateUniIdComponent,
+    CollegeRequestComponent,
+    CreateCollegeIdComponent,
   ],
   imports: [
     CommonModule,
@@ -42,7 +52,8 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatDatepickerModule ,
     MatNativeDateModule,
     MatTabsModule,
-    MatTableModule
+    MatTableModule,
+    RouterModule,
   ]
 })
 export class CoreModule { }

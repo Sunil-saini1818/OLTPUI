@@ -1,0 +1,30 @@
+<div *ngIf="college" class="container">
+  <h2>Create College ID</h2>
+  <p><strong>Name:</strong> {{ college.collegeName }}</p>
+  <p><strong>Address:</strong> {{ college.collegeAddress }}</p>
+  <p><strong>Contact Number:</strong> {{ college.contactNo }}</p>
+  <p><strong>Pincode:</strong> {{ college.pincode }}</p>
+  <p><strong>Email:</strong> {{ college.email }}</p>
+  <p><strong>University:</strong> {{ college.university }}</p>
+
+  <form [formGroup]="collegeIdForm" (ngSubmit)="createCollegeId()">
+    <div class="form-group">
+      <label for="collegeId">Allocate College ID:</label>
+      <input id="collegeId" formControlName="collegeId" matInput placeholder="Enter College ID" required>
+      <div *ngIf="collegeIdForm.get('collegeId')?.invalid && collegeIdForm.get('collegeId')?.touched" class="error">
+        College ID is required and must be at least 3 characters.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="password">Password:</label>
+      <input id="password" formControlName="password" type="password" matInput placeholder="Enter Password" required>
+      <div *ngIf="collegeIdForm.get('password')?.invalid && collegeIdForm.get('password')?.touched" class="error">
+        Password is required and must be at least 6 characters.
+      </div>
+    </div>
+    <button mat-raised-button color="primary" type="submit" [disabled]="collegeIdForm.invalid">Create ID</button>
+  </form>
+</div>
+<div *ngIf="!college">
+  <p>No college data available.</p>
+</div>
