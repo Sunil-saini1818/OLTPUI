@@ -5,12 +5,20 @@ import { CreateAreaComponent } from './components/create-area/create-area.compon
 import { CreatebuiltupareaComponent } from './components/createbuiltuparea/createbuiltuparea.component';
 import { CreateblockComponent } from './components/createblock/createblock.component';
 import { RoomtypeComponent } from './components/roomtype/roomtype.component';
+import { UniversityRequestComponent } from './components/university-request/university-request.component';
+import { CreateUniIdComponent } from './components/create-uni-id/create-uni-id.component';
+import { CollegeRequestComponent } from './components/college-request/college-request.component';
+import { CreateCollegeIdComponent } from './components/create-college-id/create-college-id.component';
 
 const routes: Routes = [{ path: '', component: CoreComponent },
   { path: 'createarea', component: CreateAreaComponent },
   { path: 'createbuiltarea', component: CreatebuiltupareaComponent },
   { path: 'createblock', component: CreateblockComponent },
-    { path: 'roomtype', component: RoomtypeComponent }
+  { path: 'roomtype', component: RoomtypeComponent },
+  {path:'approveuniversity',component:UniversityRequestComponent},
+  { path: 'create-uni-id', component: CreateUniIdComponent },
+  { path: 'approvecollege', component: CollegeRequestComponent },
+  { path: 'create-college-id', component: CreateCollegeIdComponent }
 ];
 
 @NgModule({

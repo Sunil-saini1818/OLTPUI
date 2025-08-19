@@ -1,0 +1,13 @@
+.mat-table {
+  width: 100%;
+  margin: 20px 0;
+}
+button {
+  margin: 0 5px;
+  min-width: 50px; /* Ensure buttons are wide enough for icons */
+  padding: 0 1px; /* Adjust padding for icon-only buttons */
+}
+button mat-icon {
+  font-size: 20px; /* Size of the icons */
+  line-height: 17px; /* Align icons vertically */
+}
