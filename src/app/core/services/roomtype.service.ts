@@ -3,6 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import baseUrl from './helper';
 export interface RoomTypePayload {
+  roomTypeId:number;
+  collegeId:string;
   areaType: string;
   roomType: string;
 }
@@ -14,6 +16,6 @@ export class RoomtypeService {
   constructor(private http: HttpClient) {}
 
   createRoomType(data: RoomTypePayload): Observable<any> {
-    return this.http.post(`${baseUrl}/room-types`, data);
+    return this.http.post(`${baseUrl}/admin/collegeRoomType`, data);
   }
 }

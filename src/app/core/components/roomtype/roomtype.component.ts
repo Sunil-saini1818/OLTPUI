@@ -14,7 +14,11 @@ export class RoomtypeComponent {
   ngOnInit(): void {
     this.roomTypeForm = this.fb.group({
       areaType: ['', Validators.required],
-      roomType: ['', Validators.required]
+      roomType: ['', Validators.required],
+      collegeId:{
+        collegeId:'skit'
+      },
+      roomTypeId:6
     });
   }
 
