@@ -2,15 +2,20 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
+import { ProgramsService } from '../../services/programs.service';
+import { Branch, CollegeBranch, EmployeeDept } from '../../models/college-branch';
 
-interface Branch {
-  branchId: { branchName: string; streamName: string };
+interface BranchTableRow {
+  branchId: {
+    branchName: string;
+    streamName: string;
+  };
   status: string;
 }
 
-interface SelectItem {
+interface SelectItem<T> {
   label: string;
-  value: any;
+  value: T;
 }
 
 @Component({
@@ -26,12 +31,12 @@ export class ViewBranchComponent implements OnInit {
     SelectDepartment: 'Select Department',
   };
 
-  collegeBranchList: Branch[] = [];
+  collegeBranchList: BranchTableRow[] = [];
   displayedColumns: string[] = ['branchName', 'streamName', 'status'];
-  dataSource = new MatTableDataSource<Branch>(this.collegeBranchList);
+  dataSource = new MatTableDataSource<BranchTableRow>(this.collegeBranchList);
 
-  select1: SelectItem[] = [];
-  deptList: SelectItem[] = [];
+  select1: SelectItem<Branch>[] = [];
+  deptList: SelectItem<EmployeeDept>[] = [];
 
   showBranchForm = false;
   error = '';
@@ -40,7 +45,9 @@ export class ViewBranchComponent implements OnInit {
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder,
+              private branchService: ProgramsService, // Inject BranchService
+              private programsService: ProgramsService) {
     this.branchForm = this.fb.group({
       selectedBranch: [null, Validators.required],
       selectedDept: [null, Validators.required],
@@ -48,48 +55,62 @@ export class ViewBranchComponent implements OnInit {
   }
 
   ngOnInit() {
-    // Load data here or via service
     this.loadCollegeBranches();
-    this.loadSelectItems();
-    this.loadDepartments();
-
+    this.loadBranchList();  // Fetch branch list for dropdown
     this.dataSource.paginator = this.paginator;
   }
 
+  // Function to fetch branches from BranchService
+  loadBranchList() {
+    this.branchService.getBranchList().subscribe({
+      next: (branches: Branch[]) => {
+        // Populate select1 with branch names and other necessary data
+        this.select1 = branches.map(branch => ({
+          label: `${branch.branchName} (${branch.streamName})`,
+          value: branch,
+        }));
+      },
+      error: (err) => {
+        console.error('Error fetching branches for dropdown:', err);
+        this.error = 'Failed to load branch list for selection.';
+      }
+    });
+  }
+
   loadCollegeBranches() {
-    // TODO: replace with actual data fetching logic
-    this.collegeBranchList = [
-      {
-        branchId: { branchName: 'Computer Science', streamName: 'Engineering' },
-        status: 'Active',
+    const collegeId = 'skit';
+    this.programsService.getCollegeBranchesByCollegeId(collegeId).subscribe({
+      next: (branches: CollegeBranch[]) => {
+        // Populate the table data
+        this.collegeBranchList = branches.map(branch => ({
+          branchId: {
+            branchName: branch.branchId.branchName || '',
+            streamName: branch.branchId.streamName || '',
+          },
+          status: branch.status,
+        }));
+        this.dataSource.data = this.collegeBranchList;
+
+        // Populate deptList with unique departments
+        const uniqueDeptsMap = new Map<string, EmployeeDept>();
+        branches.forEach(b => {
+          if (b.deptId?.deptId && !uniqueDeptsMap.has(b.deptId.deptId)) {
+            uniqueDeptsMap.set(b.deptId.deptId, b.deptId);
+          }
+        });
+        this.deptList = Array.from(uniqueDeptsMap.values()).map(dept => ({
+          label: dept.deptName || 'Unknown Dept',
+          value: dept,
+        }));
       },
-      {
-        branchId: { branchName: 'Business Admin', streamName: 'Management' },
-        status: 'Inactive',
-      },
-      // Add more sample or fetched data
-    ];
-    this.dataSource.data = this.collegeBranchList;
+      error: (err) => {
+        console.error('Error fetching college branches:', err);
+        this.error = 'Failed to load college branches.';
+      }
+    });
   }
 
-  loadSelectItems() {
-    this.select1 = [
-      { label: 'Branch 1', value: 1 },
-      { label: 'Branch 2', value: 2 },
-      // ...
-    ];
-  }
-
-  loadDepartments() {
-    this.deptList = [
-      { label: 'Department A', value: 'A' },
-      { label: 'Department B', value: 'B' },
-      // ...
-    ];
-  }
-
-  onSelectBranch(row: Branch) {
-    // Handle row click action here
+  onSelectBranch(row: BranchTableRow) {
     console.log('Selected branch:', row);
     this.showBranchForm = true;
   }
@@ -102,16 +123,41 @@ export class ViewBranchComponent implements OnInit {
 
   createBranch() {
     if (this.branchForm.valid) {
-      // Process create branch logic
-      const selectedBranch = this.branchForm.value.selectedBranch;
-      const selectedDept = this.branchForm.value.selectedDept;
+      const selectedBranch: Branch = this.branchForm.value.selectedBranch;
+      const selectedDept: EmployeeDept = this.branchForm.value.selectedDept;
 
-      console.log('Creating branch:', selectedBranch, selectedDept);
+      const newBranch: CollegeBranch = {
+        // collegeBranchId: 0, // or omit if backend assigns ID
+        status: 'APPROVED', // your desired status
+        collegeId: {
+          collegeId: 'skit'
+        },
+        branchId: {
+          branchId: selectedBranch.branchId,
+          branchName: selectedBranch.branchName,
+          streamName: selectedBranch.streamName,
+          branchCode: selectedBranch.branchCode,
+        },
+        deptId: {
+          deptId: selectedDept.deptId,
+          deptName: selectedDept.deptName,
+          deptHeadId: selectedDept.deptHeadId,
+        }
+      };
 
-      // Reset form and hide after creation
-      this.branchForm.reset();
-      this.showBranchForm = false;
-      this.error = '';
+      this.programsService.createBranch(newBranch).subscribe({
+        next: (response: string) => {
+          console.log('Branch created successfully:', response);
+          this.loadCollegeBranches();
+          this.branchForm.reset();
+          this.showBranchForm = false;
+          this.error = '';
+        },
+        error: (err) => {
+          console.error('Error creating branch:', err);
+          this.error = 'Failed to create branch.';
+        }
+      });
     } else {
       this.error = 'Please select both branch and department.';
     }

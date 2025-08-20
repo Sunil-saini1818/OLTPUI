@@ -18,7 +18,7 @@ export class CollegeCalendarService {
     return this.http.get<CollegeCalendar[]>(url);
   }
 
-   getCollegeProgramsByBranch(collegeId: string): Observable<CollegePrograms[]> {
-    return this.http.get<CollegePrograms[]>(`${baseUrl}/admin/collegeProgramsByBranch/${collegeId}`);
-  }
+  //  getCollegeProgramsByBranch(collegeId: string): Observable<CollegePrograms[]> {
+  //   return this.http.get<CollegePrograms[]>(`${baseUrl}/admin/collegeProgramsByBranch/${collegeId}`);
+  // }
 }
