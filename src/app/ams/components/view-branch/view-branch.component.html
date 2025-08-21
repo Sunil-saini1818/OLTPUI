@@ -1,7 +1,7 @@
 <div class="container" fxLayout="column" fxLayoutAlign="center center" style="margin: 20px;">
   <h2>{{ labels.SelectBranchForYourCollege }}</h2>
 
-  <mat-table [dataSource]="collegeBranchList" class="mat-elevation-z8" multiTemplateDataRows>
+  <mat-table [dataSource]="dataSource" class="mat-elevation-z8" multiTemplateDataRows>
     <!-- Branch Name Column -->
     <ng-container matColumnDef="branchName">
       <mat-header-cell *matHeaderCellDef> Branch Name </mat-header-cell>
@@ -20,12 +20,19 @@
       <mat-cell *matCellDef="let element"> {{element.status}} </mat-cell>
     </ng-container>
 
-    <!-- Row -->
     <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-    <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="onSelectBranch(row)" class="clickable-row"></mat-row>
+    <mat-row
+      *matRowDef="let row; columns: displayedColumns;"
+      (click)="onSelectBranch(row)"
+      class="clickable-row"
+    ></mat-row>
   </mat-table>
 
-  <mat-paginator [length]="collegeBranchList.length" [pageSize]="5" showFirstLastButtons></mat-paginator>
+  <mat-paginator
+    [length]="dataSource.data.length"
+    [pageSize]="5"
+    showFirstLastButtons>
+  </mat-paginator>
 
   <p><strong>{{ labels.ClickOnRowToAddPrograms }}</strong></p>
 
@@ -33,28 +40,32 @@
     Add New Branch
   </button>
 
-  <div *ngIf="showBranchForm" class="branch-form">
+  <div *ngIf="showBranchForm" class="branch-form" style="width: 300px; margin-top: 20px;">
     <form [formGroup]="branchForm" (ngSubmit)="createBranch()">
       <mat-form-field appearance="fill" class="full-width">
         <mat-label>{{ labels.SelectBranch }}</mat-label>
         <mat-select formControlName="selectedBranch">
-          <mat-option *ngFor="let branch of select1" [value]="branch">{{ branch.label }}</mat-option>
+          <mat-option *ngFor="let branch of select1" [value]="branch.value">
+            {{ branch.label }}
+          </mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field appearance="fill" class="full-width">
         <mat-label>{{ labels.SelectDepartment }}</mat-label>
         <mat-select formControlName="selectedDept">
-          <mat-option *ngFor="let dept of deptList" [value]="dept">{{ dept.label }}</mat-option>
+          <mat-option *ngFor="let dept of deptList" [value]="dept.value">
+            {{ dept.label }}
+          </mat-option>
         </mat-select>
       </mat-form-field>
 
-      <button mat-raised-button color="accent" type="submit">
+      <button mat-raised-button color="accent" type="submit" [disabled]="branchForm.invalid">
         Create Branch
       </button>
     </form>
 
-    <div *ngIf="error" class="error-msg">
+    <div *ngIf="error" class="error-msg" style="color: red; margin-top: 10px;">
       {{ error }}
     </div>
   </div>
