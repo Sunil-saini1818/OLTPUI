@@ -30,7 +30,8 @@ export class CreateblockComponent {
       roomsPerFloor: ['', [Validators.required, Validators.min(1)]],
       collegeId:{
         collegeId:'skit'
-      }
+      },
+      blockId:179
     });
   }
 

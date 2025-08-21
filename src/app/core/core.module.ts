@@ -23,6 +23,7 @@ import { CreateUniIdComponent } from './components/create-uni-id/create-uni-id.c
 import { RouterModule } from '@angular/router';
 import { CollegeRequestComponent } from './components/college-request/college-request.component';
 import { CreateCollegeIdComponent } from './components/create-college-id/create-college-id.component';
+import { ViewMasterPlanComponent } from './components/view-master-plan/view-master-plan.component';
 
 
 
@@ -37,6 +38,7 @@ import { CreateCollegeIdComponent } from './components/create-college-id/create-
     CreateUniIdComponent,
     CollegeRequestComponent,
     CreateCollegeIdComponent,
+    ViewMasterPlanComponent,
   ],
   imports: [
     CommonModule,

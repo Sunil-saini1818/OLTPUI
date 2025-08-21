@@ -9,6 +9,7 @@ import { UniversityRequestComponent } from './components/university-request/univ
 import { CreateUniIdComponent } from './components/create-uni-id/create-uni-id.component';
 import { CollegeRequestComponent } from './components/college-request/college-request.component';
 import { CreateCollegeIdComponent } from './components/create-college-id/create-college-id.component';
+import { ViewMasterPlanComponent } from './components/view-master-plan/view-master-plan.component';
 
 const routes: Routes = [{ path: '', component: CoreComponent },
   { path: 'createarea', component: CreateAreaComponent },
@@ -18,7 +19,8 @@ const routes: Routes = [{ path: '', component: CoreComponent },
   {path:'approveuniversity',component:UniversityRequestComponent},
   { path: 'create-uni-id', component: CreateUniIdComponent },
   { path: 'approvecollege', component: CollegeRequestComponent },
-  { path: 'create-college-id', component: CreateCollegeIdComponent }
+  { path: 'create-college-id', component: CreateCollegeIdComponent },
+  { path: 'viewMasterPlan', component:ViewMasterPlanComponent }
 ];
 
 @NgModule({
