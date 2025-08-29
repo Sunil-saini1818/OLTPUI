@@ -24,6 +24,7 @@ import { RouterModule } from '@angular/router';
 import { CollegeRequestComponent } from './components/college-request/college-request.component';
 import { CreateCollegeIdComponent } from './components/create-college-id/create-college-id.component';
 import { ViewMasterPlanComponent } from './components/view-master-plan/view-master-plan.component';
+import { ChangepasswordComponent } from './components/changepassword/changepassword.component';
 
 
 
@@ -39,6 +40,7 @@ import { ViewMasterPlanComponent } from './components/view-master-plan/view-mast
     CollegeRequestComponent,
     CreateCollegeIdComponent,
     ViewMasterPlanComponent,
+    ChangepasswordComponent
   ],
   imports: [
     CommonModule,
@@ -56,6 +58,7 @@ import { ViewMasterPlanComponent } from './components/view-master-plan/view-mast
     MatTabsModule,
     MatTableModule,
     RouterModule,
+
   ]
 })
 export class CoreModule { }

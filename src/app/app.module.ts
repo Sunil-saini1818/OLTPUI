@@ -53,6 +53,16 @@ import { NavbarComponent } from './homeComponents/navbar/navbar.component';
 import { HostelRequestComponent } from './homeComponents/hostel-request/hostel-request.component';
 import { VacanciesComponent } from './homeComponents/vacancies/vacancies.component';
 import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { Apply4VacancyComponent } from './homeComponents/apply4-vacancy/apply4-vacancy.component';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatRadioModule } from '@angular/material/radio';
+import { ReferenceOfApplicantComponent } from './homeComponents/reference-of-applicant/reference-of-applicant.component';
+import { ApplicantSuccessComponent } from './homeComponents/applicant-success/applicant-success.component';
+import { CompassionateApplicantComponent } from './homeComponents/compassionate-applicant/compassionate-applicant.component';
+import { ReferalApplicantComponent } from './homeComponents/referal-applicant/referal-applicant.component';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 
 
@@ -94,6 +104,11 @@ import { MatSelectModule } from '@angular/material/select';
     NavbarComponent,
     HostelRequestComponent,
     VacanciesComponent,
+    Apply4VacancyComponent,
+    ReferenceOfApplicantComponent,
+    ApplicantSuccessComponent,
+    CompassionateApplicantComponent,
+    ReferalApplicantComponent,
 
   ],
   imports: [
@@ -114,7 +129,13 @@ import { MatSelectModule } from '@angular/material/select';
       MatSidenavModule,
       MatToolbarModule,
       MatListModule,
-      MatSelectModule
+      MatSelectModule,
+      MatTableModule,
+      MatDatepickerModule,
+    MatNativeDateModule,
+    MatRadioModule,
+    RouterModule.forRoot([]),
+    MatProgressSpinnerModule
   ],
   providers: [],
   bootstrap: [AppComponent]

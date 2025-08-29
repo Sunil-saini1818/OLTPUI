@@ -1,0 +1,83 @@
+<mat-card class="success-page">
+  <mat-card-content>
+    <p class="success-message">🎉 Congratulations! Your application has been successfully accepted! 🎉</p>
+    
+    <mat-error *ngIf="errorMessage" class="error-message">{{ errorMessage }}</mat-error>
+    
+    <mat-spinner *ngIf="loading" class="spinner"></mat-spinner>
+    
+    <div *ngIf="applicant && !loading" class="applicant-details">
+      <h3>Application Details</h3>
+      <div class="detail-section">
+        <h4>Personal Information</h4>
+        <p><strong>Application ID:</strong> {{ applicant.applicationId }}</p>
+        <p><strong>Applicant ID:</strong> {{ applicant.applicantId }}</p>
+        <p><strong>Name:</strong> {{ applicant.salutation }} {{ applicant.firstName }} {{ applicant.middleName }} {{ applicant.lastName }}</p>
+        <p><strong>Date of Birth:</strong> {{ applicant.dateOfBirth | date:'mediumDate' }}</p>
+        <p><strong>Email:</strong> {{ applicant.emailId }}</p>
+        <p><strong>Phone:</strong> {{ applicant.phoneNo }}</p>
+      </div>
+      
+      <div class="detail-section">
+        <h4>Academic Information</h4>
+        <p><strong>10th Board:</strong> {{ applicant.boardOfTenth }}</p>
+        <p><strong>10th Marks:</strong> {{ applicant.tenthMarks }} / {{ applicant.tenthMaxMarks }} ({{ (applicant.tenthMarks / applicant.tenthMaxMarks * 100) | number:'1.2-2' }}%)</p>
+        <p><strong>10th Year of Passing:</strong> {{ applicant.yearOfPassing10 }}</p>
+        <p><strong>12th Board:</strong> {{ applicant.boardOfTwelth }}</p>
+        <p><strong>12th Marks:</strong> {{ applicant.twelthMarks }} / {{ applicant.twelthMaxMarks }} ({{ (applicant.twelthMarks / applicant.twelthMaxMarks * 100) | number:'1.2-2' }}%)</p>
+        <p><strong>12th Year of Passing:</strong> {{ applicant.yearOfPassing12 }}</p>
+        <p><strong>Diploma Board:</strong> {{ applicant.boardOfDiploma ?? 'N/A' }}</p>
+        <p><strong>Diploma Marks:</strong> {{ applicant.diplomaMarks }} / {{ applicant.diplomaMaxMarks }}</p>
+        <p><strong>Diploma Year of Passing:</strong> {{ applicant.yearOfPassingDiploma }}</p>
+        <p><strong>Graduation Board:</strong> {{ applicant.boardOfGraduation }}</p>
+        <p><strong>Graduation Marks:</strong> {{ applicant.grauaduationMarks }} / {{ applicant.grauaduationMaxMarks }} ({{ (applicant.grauaduationMarks / applicant.grauaduationMaxMarks * 100) | number:'1.2-2' }}%)</p>
+        <p><strong>Graduation Year of Passing:</strong> {{ applicant.yearOfPassingGraduation }}</p>
+        <p><strong>Post-Graduation Board:</strong> {{ applicant.boardOfPg ?? 'N/A' }}</p>
+        <p><strong>Post-Graduation Marks:</strong> {{ applicant.pgMarks }} / {{ applicant.pgMaxMarks }}</p>
+        <p><strong>Post-Graduation Year of Passing:</strong> {{ applicant.yearOfPassingPg }}</p>
+        <p><strong>Highest Qualification:</strong> {{ applicant.highestQualification }}</p>
+        <p><strong>Highest Qualification Description:</strong> {{ applicant.descriptionHq }}</p>
+        <p><strong>University:</strong> {{ applicant.university }}</p>
+        <p><strong>Highest Qualification Percentage:</strong> {{ applicant.percentageHq }}%</p>
+        <p><strong>Highest Qualification Year of Passing:</strong> {{ applicant.yearOfPassingHq }}</p>
+      </div>
+      
+      <div class="detail-section">
+        <h4>Application Details</h4>
+        <p><strong>Position:</strong> {{ applicant.vacancyId.post.postName }}</p>
+        <p><strong>Department:</strong> {{ applicant.vacancyId.departmentId.deptName }}</p>
+        <p><strong>Final Salary:</strong> ${{ applicant.vacancyId.finalSalary }}</p>
+        <p><strong>Type of Application:</strong> {{ applicant.typeApplicaition }}</p>
+        <p><strong>Contract Months:</strong> {{ applicant.monthsContract }}</p>
+        <p><strong>Category:</strong> {{ applicant.typecategory }}</p>
+        <p><strong>Status:</strong> {{ applicant.status }}</p>
+        <p><strong>Total Phases:</strong> {{ applicant.totalPhases }}</p>
+        <p><strong>Present Phase:</strong> {{ applicant.presentPhase }}</p>
+        <p><strong>Phase Name:</strong> {{ applicant.phaseName ?? 'N/A' }}</p>
+        <p><strong>Reason for Rejection:</strong> {{ applicant.reasonRejection ?? 'N/A' }}</p>
+      </div>
+      
+      <div class="detail-section">
+        <h4>Experience</h4>
+        <p>{{ applicant.experience ?? 'N/A' }}</p>
+      </div>
+      
+      <div class="detail-section">
+        <h4>References</h4>
+        <p><strong>Reference 1:</strong> {{ applicant.r1name }} ({{ applicant.r1mail }}, {{ applicant.r1contact }})</p>
+        <p><strong>Reference 2:</strong> {{ applicant.r2name }} ({{ applicant.r2mail }}, {{ applicant.r2contact }})</p>
+        <p><strong>Reference 3:</strong> {{ applicant.r3name }} ({{ applicant.r3mail }}, {{ applicant.r3contact }})</p>
+      </div>
+      
+      <div class="detail-section">
+        <h4>Documents</h4>
+        <p><strong>Main Document:</strong> {{ applicant.document ? 'Document uploaded' : 'N/A' }}</p>
+      </div>
+    </div>
+    
+    <div class="print-section">
+      <button mat-raised-button color="primary" (click)="printApplication()">Print Application</button>
+      <button mat-raised-button color="accent" class="ml-2" (click)="triggerConfetti()">Celebrate Again! 🎉</button>
+    </div>
+  </mat-card-content>
+</mat-card>

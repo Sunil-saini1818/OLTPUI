@@ -1,0 +1,106 @@
+<mat-card class="references-page">
+  <mat-card-header>
+    <mat-card-title>References Details</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form (ngSubmit)="submitReferences()" [formGroup]="referenceForm">
+      <!-- Reference 1 -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Reference 1 (Optional)</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="reference-row">
+          <mat-form-field appearance="fill">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="ref1_field1">
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="ref1_field2">
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="ref1_field3">
+          </mat-form-field>
+          <div class="file-upload">
+            <label for="ref1_file">LOR</label>
+            <input id="ref1_file" type="file" (change)="onFileChange($event, 1)" accept=".pdf,.doc,.docx">
+          </div>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Reference 2 -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Reference 2 (Optional)</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="reference-row">
+          <mat-form-field appearance="fill">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="ref2_field1">
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="ref2_field2">
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="ref2_field3">
+          </mat-form-field>
+          <div class="file-upload">
+            <label for="ref2_file">LOR</label>
+            <input id="ref2_file" type="file" (change)="onFileChange($event, 2)" accept=".pdf,.doc,.docx">
+          </div>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Reference 3 -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Reference 3 (Optional)</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="reference-row">
+          <mat-form-field appearance="fill">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="ref3_field1">
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="ref3_field2">
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="ref3_field3">
+          </mat-form-field>
+          <div class="file-upload">
+            <label for="ref3_file">LOR</label>
+            <input id="ref3_file" type="file" (change)="onFileChange($event, 3)" accept=".pdf,.doc,.docx">
+          </div>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Category Selection -->
+      <mat-form-field appearance="fill" class="category-selection">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category" required>
+          <mat-option value="Direct">Direct</mat-option>
+          <mat-option value="Compassionate">Compassionate</mat-option>
+          <mat-option value="Referral">Referral</mat-option>
+        </mat-select>
+        <mat-error *ngIf="referenceForm.get('category')?.hasError('required')">
+          Category is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Error Message -->
+      <mat-error *ngIf="errorMessage" class="error-message">{{ errorMessage }}</mat-error>
+
+      <!-- Submit Button -->
+      <div class="submit-button">
+        <button mat-raised-button color="primary" type="submit" [disabled]="referenceForm.get('category')?.invalid || isSubmitting">
+          {{ isSubmitting ? 'Submitting...' : 'Submit References' }}
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

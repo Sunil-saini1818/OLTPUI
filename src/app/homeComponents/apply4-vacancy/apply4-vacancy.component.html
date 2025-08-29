@@ -1,0 +1,292 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Apply for Vacancy {{ vacancyId }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <!-- Personal Information Page -->
+      <div *ngIf="currentPage === 'personal'">
+        <h3>Personal Information</h3>
+        <form [formGroup]="personalForm">
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Salutation</mat-label>
+            <mat-select formControlName="salutation" required>
+              <mat-option value="Mr.">Mr.</mat-option>
+              <mat-option value="Mrs.">Mrs.</mat-option>
+              <mat-option value="Ms.">Ms.</mat-option>
+              <mat-option value="Dr.">Dr.</mat-option>
+            </mat-select>
+            <mat-error *ngIf="personalForm.get('salutation')?.hasError('required')">Salutation is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>First Name</mat-label>
+            <input matInput formControlName="firstName" required>
+            <mat-error *ngIf="personalForm.get('firstName')?.hasError('required')">First Name is required</mat-error>
+            <mat-error *ngIf="personalForm.get('firstName')?.hasError('minlength')">First Name must be at least 2 characters</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Middle Name</mat-label>
+            <input matInput formControlName="middleName">
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Last Name</mat-label>
+            <input matInput formControlName="lastName" required>
+            <mat-error *ngIf="personalForm.get('lastName')?.hasError('required')">Last Name is required</mat-error>
+            <mat-error *ngIf="personalForm.get('lastName')?.hasError('minlength')">Last Name must be at least 2 characters</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Date of Birth</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="dateOfBirth" required>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="personalForm.get('dateOfBirth')?.hasError('required')">Date of Birth is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" required>
+            <mat-error *ngIf="personalForm.get('email')?.hasError('required')">Email is required</mat-error>
+            <mat-error *ngIf="personalForm.get('email')?.hasError('email')">Invalid email format</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Phone Number</mat-label>
+            <input matInput formControlName="phone" type="tel" required pattern="^[0-9]{10}$">
+            <mat-error *ngIf="personalForm.get('phone')?.hasError('required')">Phone Number is required</mat-error>
+            <mat-error *ngIf="personalForm.get('phone')?.hasError('pattern')">Enter a valid 10-digit phone number</mat-error>
+          </mat-form-field>
+        </form>
+
+        <mat-card-actions>
+          <button mat-raised-button color="primary" (click)="goToEducational()" [disabled]="personalForm.invalid">
+            Next: Educational Information
+          </button>
+        </mat-card-actions>
+      </div>
+
+      <!-- Educational Information Page -->
+      <div *ngIf="currentPage === 'educational'">
+        <h3>Educational Information</h3>
+        <form [formGroup]="educationForm" (ngSubmit)="submitApplication()">
+          <!-- 1. 10th Details -->
+          <fieldset formGroupName="tenth" class="section">
+            <legend>10th Details</legend>
+            <div class="grid-4-cols">
+              <mat-form-field appearance="fill">
+                <mat-label>Board</mat-label>
+                <input matInput formControlName="board" required>
+                <mat-error *ngIf="educationForm.get('tenth.board')?.hasError('required')">Board is required</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Year of Completion</mat-label>
+                <input matInput formControlName="year" required type="number" min="1900" max="2100">
+                <mat-error *ngIf="educationForm.get('tenth.year')?.hasError('required')">Year is required</mat-error>
+                <mat-error *ngIf="educationForm.get('tenth.year')?.hasError('min') || educationForm.get('tenth.year')?.hasError('max')">Enter a valid year</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Obtain Marks</mat-label>
+                <input matInput formControlName="marks" type="number" required min="0">
+                <mat-error *ngIf="educationForm.get('tenth.marks')?.hasError('required')">Marks is required</mat-error>
+                <mat-error *ngIf="educationForm.get('tenth.marks')?.hasError('min')">Marks cannot be negative</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Total Marks</mat-label>
+                <input matInput formControlName="tmarks" required type="number" min="0">
+                <mat-error *ngIf="educationForm.get('tenth.tmarks')?.hasError('required')">Total marks are required</mat-error>
+                <mat-error *ngIf="educationForm.get('tenth.tmarks')?.hasError('min')">Total marks cannot be negative</mat-error>
+              </mat-form-field>
+            </div>
+          </fieldset>
+
+          <!-- 2. 12th Details -->
+          <fieldset formGroupName="twelfth" class="section">
+            <legend>12th Details</legend>
+            <div class="grid-4-cols">
+              <mat-form-field appearance="fill">
+                <mat-label>Board</mat-label>
+                <input matInput formControlName="board" required>
+                <mat-error *ngIf="educationForm.get('twelfth.board')?.hasError('required')">Board is required</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Year of Completion</mat-label>
+                <input matInput formControlName="year" required type="number" min="1900" max="2100">
+                <mat-error *ngIf="educationForm.get('twelfth.year')?.hasError('required')">Year is required</mat-error>
+                <mat-error *ngIf="educationForm.get('twelfth.year')?.hasError('min') || educationForm.get('twelfth.year')?.hasError('max')">Enter a valid year</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Obtain Marks</mat-label>
+                <input matInput formControlName="marks" type="number" required min="0">
+                <mat-error *ngIf="educationForm.get('twelfth.marks')?.hasError('required')">Marks is required</mat-error>
+                <mat-error *ngIf="educationForm.get('twelfth.marks')?.hasError('min')">Marks cannot be negative</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Total Marks</mat-label>
+                <input matInput formControlName="tmarks" required type="number" min="0">
+                <mat-error *ngIf="educationForm.get('twelfth.tmarks')?.hasError('required')">Total marks are required</mat-error>
+                <mat-error *ngIf="educationForm.get('twelfth.tmarks')?.hasError('min')">Total marks cannot be negative</mat-error>
+              </mat-form-field>
+            </div>
+          </fieldset>
+
+          <!-- 3. Diploma (Optional) -->
+          <fieldset formGroupName="diploma" class="section">
+            <legend>Diploma</legend>
+            <label>Have Diploma?</label>
+            <mat-radio-group formControlName="hasDiploma">
+              <mat-radio-button value="yes">Yes</mat-radio-button>
+              <mat-radio-button value="no">No</mat-radio-button>
+            </mat-radio-group>
+
+            <div *ngIf="shouldShowDiplomaFields()">
+              <div class="grid-4-cols">
+                <mat-form-field appearance="fill">
+                  <mat-label>Obtain Marks</mat-label>
+                  <input matInput formControlName="marks" type="number" required min="0">
+                  <mat-error *ngIf="educationForm.get('diploma.marks')?.hasError('required')">Marks is required</mat-error>
+                  <mat-error *ngIf="educationForm.get('diploma.marks')?.hasError('min')">Marks cannot be negative</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
+                  <mat-label>Total Marks</mat-label>
+                  <input matInput formControlName="tmarks" type="number" required min="0">
+                  <mat-error *ngIf="educationForm.get('diploma.tmarks')?.hasError('required')">Total marks are required</mat-error>
+                  <mat-error *ngIf="educationForm.get('diploma.tmarks')?.hasError('min')">Total marks cannot be negative</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
+                  <mat-label>University of Diploma</mat-label>
+                  <input matInput formControlName="university" required>
+                  <mat-error *ngIf="educationForm.get('diploma.university')?.hasError('required')">University is required</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
+                  <mat-label>Year of Completion</mat-label>
+                  <input matInput formControlName="year" type="number" required min="1900" max="2100">
+                  <mat-error *ngIf="educationForm.get('diploma.year')?.hasError('required')">Year is required</mat-error>
+                  <mat-error *ngIf="educationForm.get('diploma.year')?.hasError('min') || educationForm.get('diploma.year')?.hasError('max')">Enter a valid year</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 4. Graduation & Post Graduation -->
+          <fieldset formGroupName="graduation" class="section">
+            <legend>Graduation and Post Graduation</legend>
+
+            <div class="grid-4-cols">
+              <!-- Graduation -->
+              <mat-form-field appearance="fill">
+                <mat-label>University of Graduation</mat-label>
+                <input matInput formControlName="ugUniversity" required>
+                <mat-error *ngIf="educationForm.get('graduation.ugUniversity')?.hasError('required')">UG University is required</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Passing Year Of Graduation</mat-label>
+                <input matInput formControlName="ugYear" required type="number" min="1900" max="2100">
+                <mat-error *ngIf="educationForm.get('graduation.ugYear')?.hasError('required')">UG Year is required</mat-error>
+                <mat-error *ngIf="educationForm.get('graduation.ugYear')?.hasError('min') || educationForm.get('graduation.ugYear')?.hasError('max')">Enter a valid year</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Graduation Marks</mat-label>
+                <input matInput formControlName="ugMarks" required type="number" min="0">
+                <mat-error *ngIf="educationForm.get('graduation.ugMarks')?.hasError('required')">UG Marks is required</mat-error>
+                <mat-error *ngIf="educationForm.get('graduation.ugMarks')?.hasError('min')">Marks cannot be negative</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Graduation Max Marks</mat-label>
+                <input matInput formControlName="ugMaxMarks" required type="number" min="0">
+                <mat-error *ngIf="educationForm.get('graduation.ugMaxMarks')?.hasError('required')">Max Marks is required</mat-error>
+                <mat-error *ngIf="educationForm.get('graduation.ugMaxMarks')?.hasError('min') || educationForm.get('graduation.ugMaxMarks')?.hasError('max')">Percentage must be between 0 and 100</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="grid-4-cols" style="margin-top: 24px;">
+              <!-- Post Graduation -->
+              <mat-form-field appearance="fill">
+                <mat-label>University of PG</mat-label>
+                <input matInput formControlName="pgUniversity" required>
+                <mat-error *ngIf="educationForm.get('graduation.pgUniversity')?.hasError('required')">PG University is required</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Passing Year Of PG</mat-label>
+                <input matInput formControlName="pgYear" type="number" min="1900" max="2100">
+                <mat-error *ngIf="educationForm.get('graduation.pgYear')?.hasError('min') || educationForm.get('graduation.pgYear')?.hasError('max')">Enter a valid year</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>PG Marks</mat-label>
+                <input matInput formControlName="pgMarks" required type="number" min="0">
+                <mat-error *ngIf="educationForm.get('graduation.pgMarks')?.hasError('required')">PG Marks is required</mat-error>
+                <mat-error *ngIf="educationForm.get('graduation.pgMarks')?.hasError('min')">Marks cannot be negative</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>PG Max Marks</mat-label>
+                <input matInput formControlName="pgMaxMarks" required type="number" min="0">
+                <mat-error *ngIf="educationForm.get('graduation.pgMaxMarks')?.hasError('required')">UG Marks is required</mat-error>
+                <mat-error *ngIf="educationForm.get('graduation.pgMaxMarks')?.hasError('min')">Marks cannot be negative</mat-error>
+              </mat-form-field>
+            </div>
+          </fieldset>
+
+          <!-- 5. Highest Qualification -->
+          <fieldset formGroupName="highestQualification" class="section">
+            <legend>Highest Qualification</legend>
+            <div class="grid-4-cols">
+              <mat-form-field appearance="fill">
+                <mat-label>Highest Qualification</mat-label>
+                <input matInput formControlName="qualification" required>
+                <mat-error *ngIf="educationForm.get('highestQualification.qualification')?.hasError('required')">Qualification is required</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>University</mat-label>
+                <input matInput formControlName="university" required>
+                <mat-error *ngIf="educationForm.get('highestQualification.university')?.hasError('required')">University is required</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Year passing of HQ</mat-label>
+                <input matInput formControlName="year" required type="number" min="1900" max="2100">
+                <mat-error *ngIf="educationForm.get('highestQualification.year')?.hasError('required')">Year is required</mat-error>
+                <mat-error *ngIf="educationForm.get('highestQualification.year')?.hasError('min') || educationForm.get('highestQualification.year')?.hasError('max')">Enter a valid year</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Percentage of HQ</mat-label>
+                <input matInput formControlName="percentage" type="number" required min="0" max="100" step="0.01">
+                <mat-error *ngIf="educationForm.get('highestQualification.percentage')?.hasError('required')">Percentage is required</mat-error>
+                <mat-error *ngIf="educationForm.get('highestQualification.percentage')?.hasError('min') || educationForm.get('highestQualification.percentage')?.hasError('max')">Percentage must be between 0 and 100</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill">
+                <mat-label>Description of HQ</mat-label>
+                <textarea matInput formControlName="description"></textarea>
+                <mat-error *ngIf="educationForm.get('highestQualification.description')?.hasError('required')">Description is required</mat-error>
+              </mat-form-field>
+            </div>
+          </fieldset>
+
+          <mat-card-actions>
+            <button mat-button (click)="goBackToPersonal()">Back</button>
+            <button mat-raised-button color="primary" type="submit" [disabled]="educationForm.invalid">Submit Application</button>
+          </mat-card-actions>
+        </form>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
