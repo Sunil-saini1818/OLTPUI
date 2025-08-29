@@ -9,6 +9,11 @@ import { authGuard } from './homeGuards/auth.guard';
 import { NavbarComponent } from './homeComponents/navbar/navbar.component';
 import { HostelRequestComponent } from './homeComponents/hostel-request/hostel-request.component';
 import { VacanciesComponent } from './homeComponents/vacancies/vacancies.component';
+import { Apply4VacancyComponent } from './homeComponents/apply4-vacancy/apply4-vacancy.component';
+import { ReferenceOfApplicantComponent } from './homeComponents/reference-of-applicant/reference-of-applicant.component';
+import { ApplicantSuccessComponent } from './homeComponents/applicant-success/applicant-success.component';
+import { CompassionateApplicantComponent } from './homeComponents/compassionate-applicant/compassionate-applicant.component';
+import { ReferalApplicantComponent } from './homeComponents/referal-applicant/referal-applicant.component';
 const routes: Routes = [
   // { path: 'visitor-entry', component: VisitorEntryComponent },
   // { path: '', redirectTo: '/visitor-entry', pathMatch: 'full' },
@@ -57,6 +62,26 @@ const routes: Routes = [
       {
         path: 'viewvacancies',
         component: VacanciesComponent
+      },
+      {
+        path: 'applyvacancy',
+        component: Apply4VacancyComponent
+      },
+      {
+        path: 'referenceOfapplicant',
+        component: ReferenceOfApplicantComponent
+      },
+      {
+        path: 'applicantSuccess',
+        component: ApplicantSuccessComponent
+      },
+      {
+        path: 'compassionateApplicant',
+        component: CompassionateApplicantComponent
+      },
+      {
+        path: 'referalApplicant',
+        component: ReferalApplicantComponent
       }
     ]
   },

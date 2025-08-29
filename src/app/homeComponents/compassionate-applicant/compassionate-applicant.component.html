@@ -1,0 +1,29 @@
+<div class="container">
+  <h2 mat-dialog-title class="text-center">Previous Employee Details</h2>
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="form-container">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Old Employee ID</mat-label>
+      <input matInput formControlName="employeeId" placeholder="Enter Old Employee ID" required>
+      <mat-error *ngIf="employeeForm.get('employeeId')?.hasError('required')">
+        Old Employee ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Reason</mat-label>
+      <textarea matInput formControlName="reason" placeholder="Enter reason for leaving" rows="4" required></textarea>
+      <mat-error *ngIf="employeeForm.get('reason')?.hasError('required')">
+        Reason is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Relation</mat-label>
+      <input matInput formControlName="relation" placeholder="Enter relation (if any)">
+    </mat-form-field>
+
+    <div class="button-container">
+      <button mat-raised-button color="primary" type="submit" [disabled]="employeeForm.invalid">Submit</button>
+    </div>
+  </form>
+</div>

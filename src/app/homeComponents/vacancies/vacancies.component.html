@@ -1,1 +1,43 @@
-<p>vacancies works!</p>
+<div *ngIf="isLoading" class="loading">Loading vacancies...</div>
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8" *ngIf="!isLoading && !errorMessage">
+  <!-- clgId Column -->
+  <ng-container matColumnDef="clgId">
+    <th mat-header-cell *matHeaderCellDef>College ID</th>
+    <td mat-cell *matCellDef="let vacancy">{{ vacancy.clgId }}</td>
+  </ng-container>
+
+  <!-- initialsalary Column -->
+  <ng-container matColumnDef="initialsalary">
+    <th mat-header-cell *matHeaderCellDef>Initial Salary</th>
+    <td mat-cell *matCellDef="let vacancy">{{ vacancy.initialsalary | currency:'INR' }}</td>
+  </ng-container>
+
+  <!-- finalSalary Column -->
+  <ng-container matColumnDef="finalSalary">
+    <th mat-header-cell *matHeaderCellDef>Final Salary</th>
+    <td mat-cell *matCellDef="let vacancy">{{ vacancy.finalSalary | currency:'INR' }}</td>
+  </ng-container>
+
+  <!-- deptName Column -->
+  <ng-container matColumnDef="deptName">
+    <th mat-header-cell *matHeaderCellDef>Department</th>
+    <td mat-cell *matCellDef="let vacancy">{{ vacancy.departmentId.deptName }}</td>
+  </ng-container>
+
+  <!-- postName Column -->
+  <ng-container matColumnDef="postName">
+    <th mat-header-cell *matHeaderCellDef>Post</th>
+    <td mat-cell *matCellDef="let vacancy">{{ vacancy.post.postName }}</td>
+  </ng-container>
+
+  <!-- lastDate Column -->
+  <ng-container matColumnDef="lastDate">
+    <th mat-header-cell *matHeaderCellDef>Last Date</th>
+    <td mat-cell *matCellDef="let vacancy">{{ vacancy.lastDate | date:'dd-MM-yyyy' }}</td>
+  </ng-container>
+
+  <!-- Header and Row Definitions -->
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="onRowClick(row)" class="clickable-row"></tr>
+</table>

@@ -1,0 +1,84 @@
+.success-page {
+  max-width: 900px;
+  margin: 20px auto;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+}
+
+.success-message {
+  font-size: 1.5rem;
+  color: #28a745;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.error-message {
+  margin: 20px 0;
+}
+
+.detail-section {
+  margin-bottom: 20px;
+}
+
+.detail-section h4 {
+  color: #1976d2;
+  margin-bottom: 10px;
+}
+
+.detail-section p {
+  margin: 5px 0;
+}
+
+.spinner {
+  margin: 50px auto;
+}
+
+.print-section {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.ml-2 {
+  margin-left: 10px;
+}
+
+@media print {
+  /* Hide non-essential elements */
+  .mat-card-header,
+  .success-message,
+  .error-message,
+  .spinner,
+  .print-section {
+    display: none;
+  }
+
+  /* Style the card for printing */
+  .success-page {
+    background: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Ensure only applicant-details is visible */
+  .applicant-details {
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #000;
+  }
+
+  .detail-section h4 {
+    color: #000;
+    font-size: 14pt;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #000;
+  }
+
+  .detail-section p {
+    margin: 8px 0;
+  }
+}

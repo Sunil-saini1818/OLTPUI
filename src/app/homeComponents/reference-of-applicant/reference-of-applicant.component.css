@@ -1,0 +1,42 @@
+.references-page {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.reference-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.category-selection {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.submit-button {
+  margin-top: 16px;
+  text-align: right;
+}
+
+.file-upload {
+  margin-top: 16px;
+}
+
+.file-upload label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+mat-expansion-panel {
+  margin-bottom: 16px;
+}
+
+.error-message {
+  color: red;
+  margin-top: 10px;
+  display: block;
+}
