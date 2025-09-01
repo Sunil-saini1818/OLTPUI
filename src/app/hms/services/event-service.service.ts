@@ -1,8 +1,8 @@
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import baseUrl from './helper';
 import { Observable } from 'rxjs';
 import { HostelEventList } from '../models/hostel-event-list';
+import hmsUrl from './helper';
 
 @Injectable({
   providedIn: 'root'
@@ -17,24 +17,24 @@ export class EventService {
   addEvent(event: HostelEventList): Observable<string> {
 
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post<string>(`${baseUrl}/api/HostelManagerController/addEvent`, event, { responseType: 'text' as 'json' });
+    return this.http.post<string>(`${hmsUrl}/api/HostelManagerController/addEvent`, event, { responseType: 'text' as 'json' });
   }
 
   getEventList(): Observable<HostelEventList[]> {
 
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.get<HostelEventList[]>(`${baseUrl}/api/HostelManagerController/getEventList`, { headers });
+    return this.http.get<HostelEventList[]>(`${hmsUrl}/api/HostelManagerController/getEventList`, { headers });
   }
 
   updateEvent(event: HostelEventList): Observable<string> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.put<string>(`${baseUrl}/api/HostelManagerController/updateEvent`, event, { responseType: 'text' as 'json' });
+    return this.http.put<string>(`${hmsUrl}/api/HostelManagerController/updateEvent`, event, { responseType: 'text' as 'json' });
   }
 
  cancelEvent(event: HostelEventList): Observable<HttpResponse<string>> {
   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
 
-  return this.http.request<string>('DELETE', `${baseUrl}/api/HostelManagerController/cancelEvent`, {
+  return this.http.request<string>('DELETE', `${hmsUrl}/api/HostelManagerController/cancelEvent`, {
     headers,
     body: event,
     observe: 'response',
@@ -46,7 +46,7 @@ export class EventService {
 
   findEventById(id: number): Observable<HostelEventList> {
   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-  return this.http.get<HostelEventList>(`${baseUrl}/api/HostelManagerController/findHostelEventListByEventId`, {headers,params: new HttpParams().set('id', id.toString())
+  return this.http.get<HostelEventList>(`${hmsUrl}/api/HostelManagerController/findHostelEventListByEventId`, {headers,params: new HttpParams().set('id', id.toString())
   });
 }
 
