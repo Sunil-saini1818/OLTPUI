@@ -1,1 +1,74 @@
-<p>hostel-request works!</p>
+<div class="container">
+  <h2>Room Request Form</h2>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Student Form -->
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmitStudentForm()">
+    <div class="form-group">
+      <label for="registrationNumber">Registration Number</label>
+      <input
+        type="text"
+        id="registrationNumber"
+        formControlName="registrationNumber"
+        class="form-control"
+        [class.is-invalid]="studentForm.get('registrationNumber')?.invalid && studentForm.get('registrationNumber')?.touched"
+        required
+      >
+      <div *ngIf="studentForm.get('registrationNumber')?.invalid && studentForm.get('registrationNumber')?.touched" class="invalid-feedback">
+        <div *ngIf="studentForm.get('registrationNumber')?.errors?.['required']">Registration Number is required.</div>
+        <div *ngIf="studentForm.get('registrationNumber')?.errors?.['minlength']">Registration Number must be at least 5 characters long.</div>
+        <div *ngIf="studentForm.get('registrationNumber')?.errors?.['maxlength']">Registration Number cannot exceed 20 characters.</div>
+        <div *ngIf="studentForm.get('registrationNumber')?.errors?.['pattern']">Registration Number must be alphanumeric.</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="dateOfBirth">Date of Birth</label>
+      <input
+        type="date"
+        id="dateOfBirth"
+        formControlName="dateOfBirth"
+        class="form-control"
+        [class.is-invalid]="studentForm.get('dateOfBirth')?.invalid && studentForm.get('dateOfBirth')?.touched"
+        required
+      >
+      <div *ngIf="studentForm.get('dateOfBirth')?.invalid && studentForm.get('dateOfBirth')?.touched" class="invalid-feedback">
+        Date of Birth is required.
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="studentForm.invalid">Submit</button>
+  </form>
+
+  <!-- Student Data Display -->
+  <div *ngIf="studentData" class="student-data">
+    <h3>Student Information</h3>
+    <p><strong>Name:</strong> {{ studentData.firstName }} {{ studentData.lastName }}</p>
+    <p><strong>Father's Name:</strong> {{ studentData.fathersName }}</p>
+    <p><strong>Mother's Name:</strong> {{ studentData.mothersName }}</p>
+    <p><strong>University ID:</strong> {{ studentData.batchId.uId.uId }}</p>
+    <p><strong>College ID:</strong> {{ studentData.batchId.collegeId.collegeId }}</p>
+  </div>
+
+  <!-- Room Selection Form -->
+  <form *ngIf="showRoomForm" [formGroup]="roomForm" (ngSubmit)="onSubmitRoomForm()">
+    <h3>Select Room Details</h3>
+    <div class="form-group">
+      <label for="hostelName">Hostel Name</label>
+      <select id="hostelName" formControlName="hostelName" class="form-control" required>
+        <option value="">Select Hostel</option>
+        <option *ngFor="let hostel of hostels" [value]="hostel.hostelId">{{ hostel.name }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="roomType">Room Type</label>
+      <select id="roomType" formControlName="roomType" class="form-control" required>
+        <option value="">Select Room Type</option>
+        <option *ngFor="let roomType of roomTypes" [value]="roomType.roomTypeId">{{ roomType.roomTypeName }}</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="roomForm.invalid">Submit Room Request</button>
+  </form>
+</div>

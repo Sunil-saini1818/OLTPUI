@@ -1,2 +1,2 @@
-const baseUrl='http://localhost:8090';
-export default baseUrl;
+const hmsUrl='http://localhost:8090';
+export default hmsUrl;

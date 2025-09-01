@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import { HostelMasterList } from '../models/hostel-master-list';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
-import baseUrl from './helper';
 import { HostelCreateRequest } from '../models/hostel-create-request';
 import { College } from '../models/college';
 import { HostelFloorInfo } from '../models/hostel-floor-info';
 import { HostelRoomRequest } from '../models/hostel-room-request';
 import { HostelRoomInfo } from '../models/hostel-room-info';
 import { HostelRoomType } from '../models/hostel-room-type';
+import hmsUrl from './helper';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +18,7 @@ export class HostelManagerService {
   constructor(private http: HttpClient) { }
 
   getAllHostels(): Observable<HostelMasterList[]> {
-    return this.http.get<HostelMasterList[]>(`${baseUrl}/api/HostelManagerController/getHostelList`);
+    return this.http.get<HostelMasterList[]>(`${hmsUrl}/api/HostelManagerController/getHostelList`);
   }
 
 
@@ -26,22 +26,22 @@ export class HostelManagerService {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json'
     });
-    return this.http.post<string>(`${baseUrl}/api/HostelManagerController/performNewHostel`, request, { responseType: 'text' as 'json' });
+    return this.http.post<string>(`${hmsUrl}/api/HostelManagerController/performNewHostel`, request, { responseType: 'text' as 'json' });
   }
 
   getCollegeList(): Observable<College[]> {
-    return this.http.get<College[]>(`${baseUrl}/api/HostelManagerController/getClgNames`);
+    return this.http.get<College[]>(`${hmsUrl}/api/HostelManagerController/getClgNames`);
   }
 
   getHostelList(): Observable<HostelMasterList[]> {
-    return this.http.get<HostelMasterList[]>(`${baseUrl}/api/HostelManagerController/getHostelList`);
+    return this.http.get<HostelMasterList[]>(`${hmsUrl}/api/HostelManagerController/getHostelList`);
   }
 
   createFloor(request: HostelFloorInfo): Observable<string> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
 
     return this.http.post(
-      `${baseUrl}/api/HostelManagerController/createFloor`,
+      `${hmsUrl}/api/HostelManagerController/createFloor`,
       request,
       {
         headers: headers,
@@ -55,13 +55,13 @@ export class HostelManagerService {
   getHostelByHostelId(id: string): Observable<HostelMasterList> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     const params = new HttpParams().set('id', id);
-    return this.http.get<HostelMasterList>(`${baseUrl}/api/room-request/getHostelByHostelId`, { headers, params });
+    return this.http.get<HostelMasterList>(`${hmsUrl}/api/room-request/getHostelByHostelId`, { headers, params });
   }
 
   getAllRoomRequests(status: string): Observable<HostelRoomRequest[]> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     const params = new HttpParams().set('status', status);
-    return this.http.get<HostelRoomRequest[]>(`${baseUrl}/api/HostelManagerController/showRequests`, { headers, params });
+    return this.http.get<HostelRoomRequest[]>(`${hmsUrl}/api/HostelManagerController/showRequests`, { headers, params });
   }
 
   approveRoom(request: HostelRoomRequest, roomInfo: HostelRoomInfo): Observable<string> {
@@ -81,7 +81,7 @@ export class HostelManagerService {
       params = params.set('roomType', roomInfo.roomType.roomTypeId);
     }
 
-    return this.http.put<string>(`${baseUrl}/api/HostelManagerController/approveRoom`, request, { params });
+    return this.http.put<string>(`${hmsUrl}/api/HostelManagerController/approveRoom`, request, { params });
   }
 
 
@@ -96,14 +96,14 @@ export class HostelManagerService {
     .set('status', status);
 
   return this.http.get<HostelRoomInfo[]>(
-    `${baseUrl}/api/HostelManagerController/getHostelRoomInfoByHostelIdAndRoomTypeAndStatus`,
+    `${hmsUrl}/api/HostelManagerController/getHostelRoomInfoByHostelIdAndRoomTypeAndStatus`,
     { params }
   );
 }
 
 
   getRoomInfoByHostelId(hostelId: string): Observable<HostelRoomInfo[]> {
-    return this.http.get<HostelRoomInfo[]>(`${baseUrl}/api/HostelManagerController/getHostelRoomInfoByHostelId`, {
+    return this.http.get<HostelRoomInfo[]>(`${hmsUrl}/api/HostelManagerController/getHostelRoomInfoByHostelId`, {
       params: new HttpParams().set('hostelId', hostelId)
     });
   }
@@ -112,7 +112,7 @@ export class HostelManagerService {
  findHostelRoomRequestByReqId(reqId: string): Observable<HostelRoomRequest> {
   const params = new HttpParams().set('reqId', reqId);
   return this.http.get<HostelRoomRequest>(
-    `${baseUrl}/api/HostelManagerController/findHostelRoomRequestByReqId`,
+    `${hmsUrl}/api/HostelManagerController/findHostelRoomRequestByReqId`,
     { params }
   );
 }
@@ -120,7 +120,7 @@ export class HostelManagerService {
 
 
   getHostelFloorInfo(): Observable<HostelFloorInfo[]> {
-    return this.http.get<HostelFloorInfo[]>(`${baseUrl}/api/HostelManagerController/getHostelFloorInfo`);
+    return this.http.get<HostelFloorInfo[]>(`${hmsUrl}/api/HostelManagerController/getHostelFloorInfo`);
   }
 
 }
