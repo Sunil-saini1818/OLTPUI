@@ -17,7 +17,7 @@ export class Apply4VacancyComponent implements OnInit, AfterContentChecked {
   educationForm: FormGroup;
   isSubmitting = false;
   errorMessage: string | null = null;
-
+  applicantId: string | null = null;
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -214,7 +214,9 @@ export class Apply4VacancyComponent implements OnInit, AfterContentChecked {
       this.vacancyService.applyForVacancy(applicationData).subscribe({
         next: (data) => {
           this.isSubmitting = false;
-          this.router.navigate(['/home/referenceOfapplicant'], { state: { data } });
+          this.applicantId=data
+          console.log(this.applicantId);
+          this.router.navigate(['/home/referenceOfapplicant'], { state: { applicantId: this.applicantId } });
         },
         error: () => {
           this.errorMessage = 'Failed to submit application. Please try again later.';

@@ -30,9 +30,14 @@ export class CompassionateApplicantComponent implements OnInit {
   ngOnInit(): void {
     // Retrieve applicantId from router state
     const navigation = this.router.getCurrentNavigation();
-    if (navigation?.extras.state?.['applicantId']) {
-      this.applicantId = navigation.extras.state['applicantId'];
+    let applicantId = navigation?.extras?.state?.['applicantId'];
+
+    if (!applicantId) {
+      applicantId = this.route.snapshot.queryParams['applicantId'];
     }
+
+    this.applicantId = applicantId;
+    console.log('Applicant ID:', this.applicantId);
   }
 
   onSubmit(): void {
@@ -47,7 +52,7 @@ export class CompassionateApplicantComponent implements OnInit {
             duration: 3000
           });
           this.employeeForm.reset();
-          this.router.navigate(['/home/applicantSuccess'],{ state: { applicantId: this.applicantId } });
+          this.router.navigate(['/home/applicantSuccess'],{ queryParams: { applicantId: this.applicantId }});
         },
         error: (error) => {
           this.snackBar.open('Error submitting employee details.', 'Close', {

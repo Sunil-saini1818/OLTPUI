@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { VacancyService } from 'src/app/homeServices/vacancy.service';
 import * as confetti from 'canvas-confetti';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 interface Applicant {
   applicationId: string;
   applicantId: string;
@@ -73,25 +73,34 @@ export class ApplicantSuccessComponent implements OnInit {
   applicant: Applicant | null = null;
   errorMessage: string = '';
   loading: boolean = false;
+  applicantId: string | null = null;
 
   constructor(
     private applicantService: VacancyService,
     private route: ActivatedRoute,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private router : Router
   ) {}
 
 ngOnInit(): void {
-  console.log("Component initialized");
-  this.route.queryParams.subscribe(params => {
-    const applicantId = params['applicantId'];
-    console.log('Applicant ID:', applicantId);
-    if (applicantId) {
-      this.fetchApplicantData(applicantId);
-    } else {
-      this.setMockData();
-    }
-  });
+  const navigation = this.router.getCurrentNavigation();
+  let applicantId = navigation?.extras?.state?.['applicantId'];
+
+  if (!applicantId) {
+    applicantId = this.route.snapshot.queryParams['applicantId'];
+  }
+
+  this.applicantId = applicantId;
+  console.log('Applicant ID:', this.applicantId);
+
+  if (this.applicantId) {
+    this.fetchApplicantData(this.applicantId);
+  } else {
+    this.setMockData();
+  }
 }
+
+
 
 fetchApplicantData(applicantId: string): void {
   this.loading = true;

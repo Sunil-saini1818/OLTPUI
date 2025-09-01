@@ -76,6 +76,13 @@ export interface EmployeeDetails {
   relation: string;
   applicantId: string;
 }
+
+export interface ReferringEmployeeDetails {
+  appId: string;
+  referalId: string;
+  referalName: string;
+  referalDesignation: string;
+}
 @Injectable({
   providedIn: 'root'
 })
@@ -99,31 +106,40 @@ export class VacancyService {
   }
 
   submitReferences(formData: FormData): Observable<any> {
-    return this.http.post(`${hrmsUrl}/organization/multipart/form-data`, formData);
+    const url = `${hrmsUrl}/organization/multipart/form-data`;
+    console.log('Calling POST:', url, formData); // Debugging log
+    return this.http.post(url, formData);
   }
   getApplicantById(applicantId: string): Observable<Applicant> {
-    return this.http
-      .get<{ status: string; message: string; data: Applicant }>(`${hrmsUrl}/organization/find/applicant?applicantId=${applicantId}`)
-      .pipe(
-        map((response) => {
-          if (response.data.status !== 'Accepted') {
-            throw new Error('This page is only for accepted applicants.');
-          }
-          return response.data;
-        }),
-        catchError((error: HttpErrorResponse) => {
-          let errorMessage = 'An error occurred while fetching applicant details.';
-          if (error.status === 404) {
-            errorMessage = 'Applicant not found. Please check the Applicant ID.';
-          } else if (error.message) {
-            errorMessage = error.message;
-          }
-          return throwError(() => new Error(errorMessage));
-        })
-      );
+  return this.http
+    .get<Applicant>(`${hrmsUrl}/organization/find/applicant?applicantId=${applicantId}`)
+    .pipe(
+      map(response => {
+        // Now response is the Applicant itself
+        return response;
+      }),
+      catchError((error: HttpErrorResponse) => {
+        let errorMessage = 'An error occurred while fetching applicant details.';
+        if (error.status === 404) {
+          errorMessage = 'Applicant not found. Please check the Applicant ID.';
+        } else if (error.message) {
+          errorMessage = error.message;
+        }
+        return throwError(() => new Error(errorMessage));
+      })
+    );
   }
+
 
   submitEmployeeDetails(details: EmployeeDetails): Observable<any> {
     return this.http.post(`${hrmsUrl}/organization/applicant/compassionate/add`, details);
+  }
+
+  getEmployeeNames(applicantId: string): Observable<any[]> {
+    return this.http.get<any[]>(`${hrmsUrl}/organization/employee/vacancy?applicantId=${applicantId}`);
+  }
+  submitReferringEmployeeDetails(details: ReferringEmployeeDetails): Observable<any> {
+    console.log('Calling POST:', `${hrmsUrl}/organization/applicant/referral/add`, details);
+    return this.http.post(`${hrmsUrl}/organization/applicant/referral/add`, details,{ responseType: 'text' });
   }
 }
