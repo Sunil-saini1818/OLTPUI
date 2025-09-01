@@ -23,24 +23,25 @@ export class ReferenceOfApplicantComponent {
     private referenceService: VacancyService,
     private cdr: ChangeDetectorRef
   ) {
-    // Initialize the form with only category as required
     this.referenceForm = this.fb.group({
       ref1_field1: [''], // r1name
-      ref1_field2: [''], // r1mail
-      ref1_field3: [''], // r1contact
+      ref1_field2: ['', [Validators.email]], // r1mail
+      ref1_field3: ['', [Validators.pattern('^[0-9]{10}$')]], // r1contact (10-digit number)
       ref2_field1: [''], // r2name
-      ref2_field2: [''], // r2mail
-      ref2_field3: [''], // r2contact
+      ref2_field2: ['', [Validators.email]], // r2mail
+      ref2_field3: ['', [Validators.pattern('^[0-9]{10}$')]], // r2contact
       ref3_field1: [''], // r3name
-      ref3_field2: [''], // r3mail
-      ref3_field3: [''], // r3contact
+      ref3_field2: ['', [Validators.email]], // r3mail
+      ref3_field3: ['', [Validators.pattern('^[0-9]{10}$')]], // r3contact
       category: ['', Validators.required] // typeCategory
     });
 
-    // Retrieve applicantId from route state
     const navigation = this.router.getCurrentNavigation();
-    const state = navigation?.extras?.state as { data?: { applicantId?: string } };
-    this.applicantId = state?.data?.applicantId || null;
+    if (navigation?.extras.state?.['applicantId']) {
+      this.applicantId = navigation.extras.state['applicantId'];
+
+    }
+    console.log('ReferenceOfApplicantComponent - Applicant ID:', this.applicantId);
   }
 
   onFileChange(event: any, refNumber: number) {
@@ -59,7 +60,6 @@ export class ReferenceOfApplicantComponent {
       this.isSubmitting = true;
       this.errorMessage = '';
 
-      // Prepare JSON data for the 'data' field
       const requestData = {
         applicantId: this.applicantId,
         r1name: this.referenceForm.get('ref1_field1')?.value || null,
@@ -74,38 +74,43 @@ export class ReferenceOfApplicantComponent {
         typeCategory: this.referenceForm.get('category')?.value
       };
 
-      // Prepare FormData
       const formData = new FormData();
       formData.append('data', JSON.stringify(requestData));
       if (this.reference1.document) formData.append('r1lor', this.reference1.document);
       if (this.reference2.document) formData.append('r2lor', this.reference2.document);
       if (this.reference3.document) formData.append('r3lor', this.reference3.document);
 
+      console.log('Submitting FormData:', requestData);
       this.referenceService.submitReferences(formData).subscribe({
         next: (response) => {
+          console.log('Submission response:', response);
           this.isSubmitting = false;
           let redirectRoute = '/home';
           switch (requestData.typeCategory) {
             case 'Direct':
-              redirectRoute = '/applicantSuccess';
+              redirectRoute = '/home/applicantSuccess';
               break;
             case 'Compassionate':
-              redirectRoute = '/compassionateApplicant';
+              redirectRoute = '/home/compassionateApplicant';
               break;
             case 'Referral':
-              redirectRoute = '/referalApplicant';
+              redirectRoute = '/home/referalApplicant';
               break;
           }
-          this.router.navigate([redirectRoute], { state: { applicantId: this.applicantId } });
+          console.log('Navigating with applicantId:', this.applicantId);
+          this.router.navigate([redirectRoute], { queryParams: { applicantId: this.applicantId } });
+
         },
         error: (error) => {
-          this.errorMessage = error.error?.message || 'Failed to submit references. Please try again later.';
+          this.errorMessage = error.error?.message || 'Failed to submit references. Check console for details.';
           this.isSubmitting = false;
+          console.error('Error submitting references:', error);
           this.cdr.markForCheck();
         }
       });
     } else {
       this.errorMessage = this.applicantId ? 'Please select a category.' : 'Applicant ID is missing.';
+      console.error('Form invalid or applicantId missing:', this.referenceForm.value, this.applicantId);
       this.cdr.markForCheck();
     }
   }
