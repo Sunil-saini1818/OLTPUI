@@ -1,0 +1,63 @@
+<div class="form">
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+  <div *ngIf="!tmsDetails && !errorMessage">
+    <p>Loading TMS details...</p>
+  </div>
+  <div *ngIf="tmsDetails">
+    <table>
+      <thead>
+        <tr>
+          <th colspan="3">
+            <h2>TMS Detail</h2>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><label for="vehicleReg">Vehicle Registered</label></td>
+          <td>{{ tmsDetails.vehicleReg }}</td>
+          <td>
+            <a [routerLink]="['/homeMainConsole/tms/vehicle-information']">Get Vehicle Details</a>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="route">Route</label></td>
+          <td>{{ tmsDetails.numberOfRoute }}</td>
+          <td>
+            <a [routerLink]="['/homeMainConsole/tms/route-information']">Get Route Details</a>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="students">Number of students</label></td>
+          <td>{{ tmsDetails.numberOfStudents }}</td>
+          <td>
+            <a [routerLink]="['/student-verification']">Get Student Details</a>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="faculty">Number of Faculty</label></td>
+          <td>{{ tmsDetails.numberOfFaculty }}</td>
+          <td>
+            <a [routerLink]="['/faculty-verification']">Get Faculty Details</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <button (click)="gotoHomePage()">Home</button>
+          </td>
+          <td>
+            <button (click)="gotoOtherInquiry()">Other Inquiry</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="chart-container">
+      <div *ngIf="chartError" class="error-message">
+        {{ chartError }}
+      </div>
+      <canvas id="tmsChart"></canvas>
+    </div>
+  </div>
+</div>

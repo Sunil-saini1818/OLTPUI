@@ -1,2 +1,2 @@
-let baseUrl='http://localhost:8090';
-export default baseUrl;
+let tmsUrl='http://localhost:8090';
+export default tmsUrl;

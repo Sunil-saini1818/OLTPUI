@@ -10,6 +10,9 @@ import { ChangePasswordComponent } from './components/change-password/change-pas
 import { DealerRegComponent } from './components/dealer-reg/dealer-reg.component';
 import { DealerVerificationComponent } from './components/dealer-verification/dealer-verification.component';
 import { GetdealersComponent } from './components/getdealers/getdealers.component';
+import { TmsDetailsComponent } from './components/tms-details/tms-details.component';
+import { VehicleListComponent } from './components/vehicle-list/vehicle-list.component';
+import { RouteSelectionComponent } from './components/route-selection/route-selection.component';
 
 const routes: Routes = [
   {
@@ -25,9 +28,14 @@ const routes: Routes = [
       { path: 'change-password', component: ChangePasswordComponent},
       { path: 'dealer-reg', component: DealerRegComponent},
       { path: 'dealer-verification', component: DealerVerificationComponent},
-      { path: 'getdealers', component: GetdealersComponent}
+      { path: 'getdealers', component: GetdealersComponent},
     ],
   },
+  { path: 'tms-detail', component: TmsDetailsComponent },
+  { path: 'vehicle-information', component: VehicleListComponent},
+  { path: 'route-information', component: RouteSelectionComponent},
+  { path: 'route-details', component: RouteSelectionComponent},
+
 ];
 
 
