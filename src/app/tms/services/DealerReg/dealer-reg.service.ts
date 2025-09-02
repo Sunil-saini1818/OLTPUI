@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import baseUrl from '../helper';
+import tmsUrl from '../helper';
 
 export interface VehicleDealer {
   dealerId: string;
@@ -20,6 +20,6 @@ export class DealerRegService {
   constructor(private http: HttpClient) {}
 
   saveDealerInfo(dealer: VehicleDealer): Observable<string> {
-    return this.http.post<string>(`${baseUrl}/Dealerr/Info`, dealer);
+    return this.http.post<string>(`${tmsUrl}/Dealerr/Info`, dealer);
   }
 }

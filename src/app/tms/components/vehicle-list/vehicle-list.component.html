@@ -1,0 +1,59 @@
+<div class="form">
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+  <div *ngIf="loading">
+    <p>Loading vehicle list...</p>
+  </div>
+  <div *ngIf="!loading && vehicles.length === 0 && !errorMessage">
+    <p>No vehicles found.</p>
+  </div>
+  <div *ngIf="!loading && vehicles.length > 0">
+    <div class="dropdown-container">
+      <label for="regnNo">Select Vehicle Registration Number:</label>
+      <select id="regnNo" [(ngModel)]="selectedRegnNo" (ngModelChange)="onSelectVehicle()">
+        <option *ngFor="let vehicle of vehicles" [value]="vehicle.regnNo">
+          {{ vehicle.regnNo }}
+        </option>
+      </select>
+    </div>
+    <div *ngIf="selectedVehicle" class="vehicle-details">
+      <h2>Vehicle Details</h2>
+      <ul>
+        <li><strong>Registration Number:</strong> {{ selectedVehicle.regnNo }}</li>
+        <li><strong>Vehicle Type:</strong> {{ selectedVehicle.vehicleType || 'N/A' }}</li>
+        <li><strong>Model:</strong> {{ selectedVehicle.vehicleModal || 'N/A' }}</li>
+        <li><strong>Color:</strong> {{ selectedVehicle.color || 'N/A' }}</li>
+        <li><strong>Chassis Number:</strong> {{ selectedVehicle.chasisNo || 'N/A' }}</li>
+        <li><strong>Engine Number:</strong> {{ selectedVehicle.engineNo || 'N/A' }}</li>
+        <li><strong>Brand:</strong> {{ selectedVehicle.brandName || 'N/A' }}</li>
+        <li>
+          <strong>Date of Purchase:</strong>
+          <ng-container *ngIf="selectedVehicle.dateOfPurchase; else noDate">
+            {{ selectedVehicle.dateOfPurchase | date:'mediumDate' }}
+          </ng-container>
+          <ng-template #noDate>N/A</ng-template>
+        </li>
+        <li>
+          <strong>Cost:</strong>
+          <ng-container *ngIf="selectedVehicle.cost; else noCost">
+            {{ selectedVehicle.cost | currency:'INR' }}
+          </ng-container>
+          <ng-template #noCost>N/A</ng-template>
+        </li>
+        <li>
+          <strong>Battery Capacity:</strong>
+          <ng-container *ngIf="selectedVehicle.capacity; else noCapacity">
+            {{ selectedVehicle.capacity }} mAh
+          </ng-container>
+          <ng-template #noCapacity>N/A</ng-template>
+        </li>
+        <li><strong>Battery Make:</strong> {{ selectedVehicle.batteryMake || 'N/A' }}</li>
+        <li><strong>Average:</strong> {{ selectedVehicle.vehicleaverage || 'N/A' }}</li>
+        <li><strong>Fuel Capacity:</strong> {{ selectedVehicle.fuelcapacity || 'N/A' }}</li>
+        <li><strong>Top Speed:</strong> {{ selectedVehicle.topspeed || 'N/A' }}</li>
+        <li><strong>Gears:</strong> {{ selectedVehicle.vehiclegears || 'N/A' }}</li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
 import { Observable } from 'rxjs';
-import baseUrl from '../helper';
+import tmsUrl from '../helper';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +13,7 @@ export class VehicleMaintainanceService {
   constructor(private http: HttpClient) {}
 
   getAllVehicles(): Observable<any[]> {
-    return this.http.get<any[]>(`${baseUrl}Main/Maintenance`).pipe(
+    return this.http.get<any[]>(`${tmsUrl}Main/Maintenance`).pipe(
       catchError((error: HttpErrorResponse) => {
         return throwError(() => error);
       })

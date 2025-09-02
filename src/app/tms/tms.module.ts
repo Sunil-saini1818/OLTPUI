@@ -23,6 +23,11 @@ import { ChangePasswordComponent } from './components/change-password/change-pas
 import { GetdealersComponent } from './components/getdealers/getdealers.component';
 import { DealerRegComponent } from './components/dealer-reg/dealer-reg.component';
 import { DealerVerificationComponent } from './components/dealer-verification/dealer-verification.component';
+import { TmsDetailsComponent } from './components/tms-details/tms-details.component';
+import { MatListModule } from '@angular/material/list';
+import { VehicleListComponent } from './components/vehicle-list/vehicle-list.component';
+import { RouteSelectionComponent } from './components/route-selection/route-selection.component';
+import { RouteDetailsComponent } from './components/route-details/route-details.component';
 
 @NgModule({
   declarations: [
@@ -37,7 +42,11 @@ VehicleFeeVerificationComponent,
 DealerVerificationComponent,
     DealerRegComponent,
     GetdealersComponent,
-   ChangePasswordComponent
+   ChangePasswordComponent,
+   TmsDetailsComponent,
+   VehicleListComponent,
+   RouteSelectionComponent,
+   RouteDetailsComponent,
 
 
   ],
@@ -56,6 +65,8 @@ DealerVerificationComponent,
     HttpClientModule,
    MatTableModule,
    MatNativeDateModule,
+   MatListModule,
+
   ]
 })
 export class TmsModule { }

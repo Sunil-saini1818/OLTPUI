@@ -1,0 +1,35 @@
+<div class="form">
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+  <div *ngIf="loading">
+    <p>Loading route list...</p>
+  </div>
+  <div *ngIf="!loading && routeIds.length === 0 && !errorMessage">
+    <p>No routes found.</p>
+  </div>
+  <div *ngIf="!loading && routeIds.length > 0">
+    <table>
+      <tbody>
+        <tr>
+          <td width="207" height="29">
+            <label for="routeId" class="outputLabel">Route ID</label>
+          </td>
+          <td height="35">
+            <select id="routeId" [(ngModel)]="selectedRouteId" class="selectOneMenu">
+              <option *ngFor="let routeId of routeIds" [value]="routeId">
+                {{ routeId }}
+              </option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td width="207" height="30"></td>
+          <td width="266" height="30" colspan="2">
+            <button (click)="getRouteDetails()" class="commandExButton">Get Details</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

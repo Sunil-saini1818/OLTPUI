@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import baseUrl from './helper';
+import tmsUrl from './helper';
 
 @Injectable({
   providedIn: 'root'
@@ -15,6 +15,6 @@ export class StaffsService {
 
   getStaffsByCollegeId(collegeId: string): Observable<any[]> {
     const params = new HttpParams().set('collegeId', collegeId);
-    return this.http.get<any[]>(`${baseUrl}/tms/Staffs`, { params });
+    return this.http.get<any[]>(`${tmsUrl}/tms/Staffs`, { params });
   }
 }

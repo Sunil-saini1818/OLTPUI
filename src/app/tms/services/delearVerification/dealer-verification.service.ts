@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import baseUrl from '../helper';
+import tmsUrl from '../helper';
 
 export interface VehicleDealer {
   // define fields as per your backend's VehicleDealer model
@@ -22,11 +22,11 @@ export class DealerVerificationService {
 
   getDealers(collegeid: string): Observable<VehicleDealer[]> {
     const params = new HttpParams().set('collegeid', collegeid);
-    return this.http.get<VehicleDealer[]>(`${baseUrl}/dealer/getdealers`, { params });
+    return this.http.get<VehicleDealer[]>(`${tmsUrl}/dealer/getdealers`, { params });
   }
 
   verifyDealer(delId: string): Observable<VehicleDealer> {
     const params = new HttpParams().set('delId', delId);
-    return this.http.get<VehicleDealer>(`${baseUrl}/dealer/Verify`, { params });
+    return this.http.get<VehicleDealer>(`${tmsUrl}/dealer/Verify`, { params });
   }
 }

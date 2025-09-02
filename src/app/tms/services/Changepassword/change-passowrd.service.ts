@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import baseUrl from '../helper';
+import tmsUrl from '../helper';
 
 @Injectable({
   providedIn: 'root',
@@ -14,7 +14,7 @@ export class ChangePasswordService {
   getPassword(loginId: string): Observable<string> {
     // Here the backend expects 'string' as param name
     const params = new HttpParams().set('string', loginId);
-    return this.http.get(`${baseUrl}/tms/get`, {
+    return this.http.get(`${tmsUrl}/tms/get`, {
       params,
       responseType: 'text',
     });

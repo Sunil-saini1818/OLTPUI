@@ -1,0 +1,113 @@
+<div class="form">
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+  <div *ngIf="loading">
+    <p>Loading route details...</p>
+  </div>
+  <div *ngIf="!loading && !routeDetails && !errorMessage">
+    <p>No route details found.</p>
+  </div>
+  <div *ngIf="!loading && routeDetails">
+    <table>
+      <tbody>
+        <tr>
+          <td colspan="3" class="headerClass">
+            <h2>Route Details</h2>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <tbody>
+        <tr>
+          <td width="263" height="51">
+            <label class="outputLabel">Route ID</label>
+          </td>
+          <td width="293" height="51">
+            {{ routeDetails.routeId || 'N/A' }}
+          </td>
+          <td width="293" height="51">
+            <table class="dataTableEx">
+              <thead>
+                <tr>
+                  <th class="headerClass">Vehicles On This Route</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let vehicle of routeDetails.vehicleroutedetail; let i = index" [ngClass]="i % 2 === 0 ? 'rowClass1' : 'rowClass2'">
+                  <td>{{ vehicle.regnNo || 'N/A' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td width="263" height="36">
+            <label class="outputLabel">Distance</label>
+          </td>
+          <td width="293" height="36">
+            {{ routeDetails.distance ? routeDetails.distance + ' km' : 'N/A' }}
+          </td>
+          <td></td>
+        </tr>
+        <tr>
+          <td width="263" height="36">
+            <label class="outputLabel">Estimated Time</label>
+          </td>
+          <td width="293" height="36">
+            {{ routeDetails.estimatedtime || 'N/A' }}
+          </td>
+          <td></td>
+        </tr>
+        <tr>
+          <td width="263" height="36">
+            <label class="outputLabel">Stops</label>
+          </td>
+          <td width="293" height="36">
+            {{ routeDetails.stop || 'N/A' }}
+          </td>
+          <td>
+            <a class="outputLinkEx" (click)="gotoStopWiseDetails()">StopWise Details</a>
+          </td>
+        </tr>
+        <tr>
+          <td width="263" height="36">
+            <label class="outputLabel">Number of Students</label>
+          </td>
+          <td width="293" height="36">
+            {{ routeDetails.number_of_students || 'N/A' }}
+          </td>
+          <td>
+            <a class="outputLinkEx" (click)="gotoStudentsOnRoute()">Get Details</a>
+          </td>
+        </tr>
+        <tr>
+          <td width="263" height="36">
+            <label class="outputLabel">Number of Faculties</label>
+          </td>
+          <td width="293" height="36">
+            {{ routeDetails.number_of_faculties || 'N/A' }}
+          </td>
+          <td>
+            <a class="outputLinkEx" (click)="gotoFacultiesOnRoute()">Get Details</a>
+          </td>
+        </tr>
+        <tr>
+          <td width="263" height="40"></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td width="263" height="38">
+            <button class="commandExButton" (click)="gotoOtherInquiry()">Other Inquiry</button>
+          </td>
+          <td width="293" height="38">
+            <button class="commandExButton" (click)="gotoHomePage()">Home</button>
+          </td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

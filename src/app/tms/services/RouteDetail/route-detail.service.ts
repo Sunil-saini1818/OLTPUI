@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import baseUrl from '../helper';
+import tmsUrl from '../helper';
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +13,6 @@ export class RouteDetailService {
 
   getRouteDetails(routeId: string): Observable<any> {
     const params = new HttpParams().set('routeId', routeId);
-    return this.http.get(`${baseUrl}/Route/Detail`, { params });
+    return this.http.get(`${tmsUrl}/Route/Detail`, { params });
       }
   }

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import baseUrl from '../helper';
+import tmsUrl from '../helper';
 
 interface VehicleDealer {
   dealerId: string;
@@ -21,6 +21,6 @@ export class GetdealersService {
 
   getDealers(collegeId: string): Observable<VehicleDealer[]> {
     // Pass collegeId as a query parameter
-    return this.http.get<VehicleDealer[]>(`${baseUrl}/dealer/getdealers?collegeid=${collegeId}`);
+    return this.http.get<VehicleDealer[]>(`${tmsUrl}/dealer/getdealers?collegeid=${collegeId}`);
   }
 }

@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import baseUrl from '../helper';
+import tmsUrl from '../helper';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +13,7 @@ export class MaintainanceDisplayService {
   getVehicleDetails(data: any) {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
 
-    return this.http.post(`${baseUrl}/Main/Vehicle`, data, {
+    return this.http.post(`${tmsUrl}/Main/Vehicle`, data, {
       headers: headers,
       responseType: 'text' // ✅ If backend returns plain text JSON (string)
     });
