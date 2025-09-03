@@ -41,7 +41,8 @@ export class RouteSelectionComponent implements OnInit {
 
   getRouteDetails() {
     if (this.selectedRouteId) {
-      this.router.navigate(['/homeMainConsole/tms/route-details'], { queryParams: { routeId: this.selectedRouteId } });
+      console.log(this.selectedRouteId);
+      this.router.navigate(['homeMainConsole/tms/route-details'], { queryParams: { routeId: this.selectedRouteId } });
     }
   }
 }

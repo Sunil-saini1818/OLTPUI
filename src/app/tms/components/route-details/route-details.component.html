@@ -9,6 +9,8 @@
     <p>No route details found.</p>
   </div>
   <div *ngIf="!loading && routeDetails">
+    <!-- Debug output to inspect data -->
+    <!-- <pre>{{ routeDetails | json }}</pre> -->
     <table>
       <tbody>
         <tr>
@@ -35,8 +37,11 @@
                 </tr>
               </thead>
               <tbody>
+                <tr *ngIf="!routeDetails.vehicleroutedetail?.length">
+                  <td>No vehicles found.</td>
+                </tr>
                 <tr *ngFor="let vehicle of routeDetails.vehicleroutedetail; let i = index" [ngClass]="i % 2 === 0 ? 'rowClass1' : 'rowClass2'">
-                  <td>{{ vehicle.regnNo || 'N/A' }}</td>
+                  <td>{{ vehicle.vehicleRouteId || 'N/A' }}</td>
                 </tr>
               </tbody>
             </table>
@@ -47,7 +52,7 @@
             <label class="outputLabel">Distance</label>
           </td>
           <td width="293" height="36">
-            {{ routeDetails.distance ? routeDetails.distance + ' km' : 'N/A' }}
+            {{ routeDetails.distance || 'N/A' }}
           </td>
           <td></td>
         </tr>
@@ -65,7 +70,7 @@
             <label class="outputLabel">Stops</label>
           </td>
           <td width="293" height="36">
-            {{ routeDetails.stop || 'N/A' }}
+            {{ routeDetails.stops || 'N/A' }}
           </td>
           <td>
             <a class="outputLinkEx" (click)="gotoStopWiseDetails()">StopWise Details</a>

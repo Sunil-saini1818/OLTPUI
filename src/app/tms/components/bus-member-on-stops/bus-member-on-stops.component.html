@@ -1,0 +1,127 @@
+<div class="form">
+  <table>
+    <tbody>
+      <tr>
+        <td colspan="3" class="headerClass">
+          <h2>Members On Stops</h2>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+  <div *ngIf="loading">
+    <p>Loading stop details...</p>
+  </div>
+  <div *ngIf="!loading && !busMemberData && !errorMessage">
+    <p>No stop details found.</p>
+  </div>
+
+  <div *ngIf="!loading && busMemberData">
+    <!-- Debug output -->
+    <!-- <pre>{{ busMemberData | json }}</pre> -->
+    <table>
+      <tbody>
+        <tr>
+          <td width="207" height="40">
+            <label class="outputLabel">Stop Name</label>
+          </td>
+          <td width="228" height="40">
+            <select class="selectOneMenu" [(ngModel)]="selectedStop" (change)="onStopChange()">
+              <option *ngFor="let stop of busMemberData.stops" [value]="stop">{{ stop }}</option>
+            </select>
+          </td>
+          <td width="228" height="40"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table cellpadding="20" cellspacing="0">
+      <tbody>
+        <tr>
+          <td>
+            <!-- Student Table -->
+            <table class="dataTableEx">
+              <thead>
+                <tr>
+                  <th class="headerClass">Student Id</th>
+                  <th class="headerClass">Student FirstName</th>
+                  <th class="headerClass">Student LastName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="!paginatedStudents.length">
+                  <td colspan="3">No students found.</td>
+                </tr>
+                <tr *ngFor="let student of paginatedStudents; let i = index" [ngClass]="i % 2 === 0 ? 'rowClass1' : 'rowClass2'">
+                  <td>{{ student.regNo || 'N/A' }}</td>
+                  <td>{{ student.firstName || 'N/A' }}</td>
+                  <td>{{ student.lastName || 'N/A' }}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">
+                    <div class="panelBox">
+                      <button class="pagerButton" [disabled]="studentPage === 1" (click)="onStudentPageChange(studentPage - 1)">Previous</button>
+                      <span>Page {{ studentPage }} of {{ Math.ceil(studentTotalItems / studentPageSize) || 1 }}</span>
+                      <button class="pagerButton" [disabled]="studentPage * studentPageSize >= studentTotalItems" (click)="onStudentPageChange(studentPage + 1)">Next</button>
+                    </div>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </td>
+          <td>
+            <!-- Faculty Table -->
+            <table class="dataTableEx">
+              <thead>
+                <tr>
+                  <th class="headerClass">Faculty Id</th>
+                  <th class="headerClass">Faculty FirstName</th>
+                  <th class="headerClass">Faculty LastName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="!paginatedFaculty.length">
+                  <td colspan="3">No faculty found.</td>
+                </tr>
+                <tr *ngFor="let faculty of paginatedFaculty; let i = index" [ngClass]="i % 2 === 0 ? 'rowClass1' : 'rowClass2'">
+                  <td>{{ faculty.empId || 'N/A' }}</td>
+                  <td>{{ faculty.firstName || 'N/A' }}</td>
+                  <td>{{ faculty.lastName || 'N/A' }}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">
+                    <div class="panelBox">
+                      <button class="pagerButton" [disabled]="facultyPage === 1" (click)="onFacultyPageChange(facultyPage - 1)">Previous</button>
+                      <span>Page {{ facultyPage }} of {{ Math.ceil(facultyTotalItems / facultyPageSize) || 1 }}</span>
+                      <button class="pagerButton" [disabled]="facultyPage * facultyPageSize >= facultyTotalItems" (click)="onFacultyPageChange(facultyPage + 1)">Next</button>
+                    </div>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table>
+      <tbody>
+        <tr>
+          <td width="207" height="39"></td>
+          <td width="228" height="39">
+            <button class="commandExButton" (click)="onStopChange()">Get Details</button>
+            <button class="commandExButton" (click)="gotoOtherInquiry()">Other Enquiry</button>
+            <button class="commandExButton" (click)="gotoHomePage()">Home</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
