@@ -1,0 +1,118 @@
+.form {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.headerClass {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.outputLabel {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.selectOneMenu {
+  width: 100%;
+  padding: 8px;
+  font-size: 1em;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.dataTableEx {
+  width: 100%;
+  border: 0;
+  margin-top: 10px;
+}
+
+.dataTableEx th {
+  background-color: #4CAF50;
+  color: white;
+  padding: 8px;
+}
+
+.dataTableEx td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.rowClass1 {
+  background-color: #f9f9f9;
+}
+
+.rowClass2 {
+  background-color: #e0e0e0;
+}
+
+.panelBox {
+  text-align: center;
+  padding: 10px;
+}
+
+.pagerButton {
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  margin: 0 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagerButton:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.pagerButton:hover:not(:disabled) {
+  background-color: #1976D2;
+}
+
+.commandExButton {
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  margin: 0 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.commandExButton:hover {
+  background-color: #1976D2;
+}
+
+.error-message {
+  color: #D32F2F;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+p {
+  text-align: center;
+  color: #555;
+}
+
+h2 {
+  font-size: 1.5em;
+  color: #4CAF50;
+  text-align: center;
+  margin-bottom: 10px;
+}

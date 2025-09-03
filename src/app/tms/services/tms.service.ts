@@ -20,7 +20,13 @@ export class TmsService { // API endpoint
     return this.http.get<string[]>(`${tmsUrl}/route-list`);
   }
 
-  getRouteDetails(routeId: string): Observable<any> {
-    return this.http.get<any>(`${tmsUrl}/route-details?routeId=${routeId}`);
+  getRouteDetails(routeId: string,collegeid: string): Observable<any> {
+    return this.http.get<any>(`${tmsUrl}/route-details?routeId=${routeId}&collegeid=${collegeid}`);
+  }
+  getBusMemberOnStops(routeId: string, collegeId: string, stop: string | null): Observable<any> {
+    const url = stop
+      ? `${tmsUrl}/bus-member-on-stops?routeId=${routeId}&collegeid=${collegeId}&stop=${stop}`
+      : `${tmsUrl}/bus-member-on-stops?routeId=${routeId}&collegeid=${collegeId}`;
+    return this.http.get<any>(url);
   }
 }

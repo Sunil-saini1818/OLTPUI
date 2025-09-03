@@ -28,6 +28,7 @@ import { MatListModule } from '@angular/material/list';
 import { VehicleListComponent } from './components/vehicle-list/vehicle-list.component';
 import { RouteSelectionComponent } from './components/route-selection/route-selection.component';
 import { RouteDetailsComponent } from './components/route-details/route-details.component';
+import { BusMemberOnStopsComponent } from './components/bus-member-on-stops/bus-member-on-stops.component';
 
 @NgModule({
   declarations: [
@@ -47,6 +48,7 @@ DealerVerificationComponent,
    VehicleListComponent,
    RouteSelectionComponent,
    RouteDetailsComponent,
+   BusMemberOnStopsComponent,
 
 
   ],

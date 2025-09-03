@@ -13,6 +13,8 @@ import { GetdealersComponent } from './components/getdealers/getdealers.componen
 import { TmsDetailsComponent } from './components/tms-details/tms-details.component';
 import { VehicleListComponent } from './components/vehicle-list/vehicle-list.component';
 import { RouteSelectionComponent } from './components/route-selection/route-selection.component';
+import { RouteDetailsComponent } from './components/route-details/route-details.component';
+import { BusMemberOnStopsComponent } from './components/bus-member-on-stops/bus-member-on-stops.component';
 
 const routes: Routes = [
   {
@@ -34,7 +36,8 @@ const routes: Routes = [
   { path: 'tms-detail', component: TmsDetailsComponent },
   { path: 'vehicle-information', component: VehicleListComponent},
   { path: 'route-information', component: RouteSelectionComponent},
-  { path: 'route-details', component: RouteSelectionComponent},
+  { path: 'route-details', component: RouteDetailsComponent},
+  { path: 'bus-member-on-stops', component: BusMemberOnStopsComponent },
 
 ];
 
