@@ -29,6 +29,13 @@ import { VehicleListComponent } from './components/vehicle-list/vehicle-list.com
 import { RouteSelectionComponent } from './components/route-selection/route-selection.component';
 import { RouteDetailsComponent } from './components/route-details/route-details.component';
 import { BusMemberOnStopsComponent } from './components/bus-member-on-stops/bus-member-on-stops.component';
+import { StudentsOnRouteComponent } from './components/students-on-route/students-on-route.component';
+import { FacultiesOnRouteComponent } from './components/faculties-on-route/faculties-on-route.component';
+import { StudentVerificationComponent } from './components/student-verification/student-verification.component';
+import { StudentVehicleInformationComponent } from './components/student-vehicle-information/student-vehicle-information.component';
+import { FacultyVerificationComponent } from './components/faculty-verification/faculty-verification.component';
+import { FacultyVehicleInformationComponent } from './components/faculty-vehicle-information/faculty-vehicle-information.component';
+
 
 @NgModule({
   declarations: [
@@ -49,6 +56,13 @@ DealerVerificationComponent,
    RouteSelectionComponent,
    RouteDetailsComponent,
    BusMemberOnStopsComponent,
+   StudentsOnRouteComponent,
+   FacultiesOnRouteComponent,
+   StudentVerificationComponent,
+   StudentVehicleInformationComponent,
+   FacultyVerificationComponent,
+   FacultyVehicleInformationComponent,
+
 
 
   ],

@@ -75,7 +75,7 @@
             </table>
           </td>
           <td>
-            <!-- Faculty Table -->
+            <!-- Employee Table -->
             <table class="dataTableEx">
               <thead>
                 <tr>
@@ -85,22 +85,22 @@
                 </tr>
               </thead>
               <tbody>
-                <tr *ngIf="!paginatedFaculty.length">
+                <tr *ngIf="!paginatedEmployees.length">
                   <td colspan="3">No faculty found.</td>
                 </tr>
-                <tr *ngFor="let faculty of paginatedFaculty; let i = index" [ngClass]="i % 2 === 0 ? 'rowClass1' : 'rowClass2'">
-                  <td>{{ faculty.empId || 'N/A' }}</td>
-                  <td>{{ faculty.firstName || 'N/A' }}</td>
-                  <td>{{ faculty.lastName || 'N/A' }}</td>
+                <tr *ngFor="let employee of paginatedEmployees; let i = index" [ngClass]="i % 2 === 0 ? 'rowClass1' : 'rowClass2'">
+                  <td>{{ employee.empId || 'N/A' }}</td>
+                  <td>{{ employee.firstName || 'N/A' }}</td>
+                  <td>{{ employee.lastName || 'N/A' }}</td>
                 </tr>
               </tbody>
               <tfoot>
                 <tr>
                   <td colspan="3">
                     <div class="panelBox">
-                      <button class="pagerButton" [disabled]="facultyPage === 1" (click)="onFacultyPageChange(facultyPage - 1)">Previous</button>
-                      <span>Page {{ facultyPage }} of {{ Math.ceil(facultyTotalItems / facultyPageSize) || 1 }}</span>
-                      <button class="pagerButton" [disabled]="facultyPage * facultyPageSize >= facultyTotalItems" (click)="onFacultyPageChange(facultyPage + 1)">Next</button>
+                      <button class="pagerButton" [disabled]="employeePage === 1" (click)="onFacultyPageChange(employeePage - 1)">Previous</button>
+                      <span>Page {{ employeePage }} of {{ Math.ceil(employeeTotalItems / employeePageSize) || 1 }}</span>
+                      <button class="pagerButton" [disabled]="employeePage * employeePageSize >= employeeTotalItems" (click)="onFacultyPageChange(employeePage + 1)">Next</button>
                     </div>
                   </td>
                 </tr>

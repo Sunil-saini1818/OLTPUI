@@ -1,0 +1,27 @@
+<div class="form">
+  <form [formGroup]="verificationForm" (ngSubmit)="onSubmit()">
+    <table>
+      <tbody>
+        <tr>
+          <td width="268" height="34">
+            <label class="outputLabel" for="studentId">Student ID</label>
+          </td>
+          <td width="277" height="34">
+            <input type="text" class="inputText" id="studentId" formControlName="studentId">
+          </td>
+          <td width="277" height="34">
+            <span class="message" *ngIf="verificationForm.get('studentId')?.touched && verificationForm.get('studentId')?.hasError('required')">
+              Enter the student ID
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td width="268" height="48"></td>
+          <td width="277" height="48" colspan="2">
+            <button type="submit" class="commandExButton" [disabled]="verificationForm.invalid">Get Details</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+</div>

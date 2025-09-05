@@ -5,20 +5,22 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { UserSession } from 'src/app/homeInterfaces/userSession'; // Adjust path
 
 interface Student {
-  regNo: string;
+  regNo: number;
   firstName: string;
   lastName: string;
+  // Include other fields if needed for future use
 }
 
-interface Faculty {
+interface Employee {
   empId: string;
   firstName: string;
   lastName: string;
+  // Include other fields if needed
 }
 
 interface BusMemberData {
-  students: Student[];
-  faculty: Faculty[];
+  student: Student[];
+  employee: Employee[];
   stops: string[];
 }
 
@@ -39,10 +41,10 @@ export class BusMemberOnStopsComponent implements OnInit {
   studentPageSize: number = 10;
   studentTotalItems: number = 0;
 
-  // Pagination for faculty
-  facultyPage: number = 1;
-  facultyPageSize: number = 10;
-  facultyTotalItems: number = 0;
+  // Pagination for employees
+  employeePage: number = 1;
+  employeePageSize: number = 10;
+  employeeTotalItems: number = 0;
 
   // Expose Math for template
   Math = Math;
@@ -75,15 +77,19 @@ export class BusMemberOnStopsComponent implements OnInit {
 
   loadStops(routeId: string, collegeId: string) {
     this.loading = true;
-    this.tmsService.getBusMemberOnStops(routeId, collegeId, null).subscribe(
-      (data: BusMemberData) => {
-        console.log('Fetched stops:', data);
-        this.busMemberData = data;
-        this.selectedStop = data.stops && data.stops.length > 0 ? data.stops[0] : null;
-        this.studentTotalItems = data.students ? data.students.length : 0;
-        this.facultyTotalItems = data.faculty ? data.faculty.length : 0;
-        this.errorMessage = null;
-        this.loading = false;
+    this.tmsService.getStopList(routeId, collegeId).subscribe(
+      (stops: string[]) => {
+        console.log('Fetched stops:', stops);
+        this.busMemberData = { student: [], employee: [], stops };
+        this.selectedStop = stops && stops.length > 0 ? stops[0] : null;
+        if (this.selectedStop) {
+          this.loadMembers(routeId, collegeId, this.selectedStop);
+        } else {
+          this.studentTotalItems = 0;
+          this.employeeTotalItems = 0;
+          this.errorMessage = stops.length === 0 ? 'No stops found for this route.' : null;
+          this.loading = false;
+        }
       },
       error => {
         console.error('Error fetching stops:', error);
@@ -105,18 +111,18 @@ export class BusMemberOnStopsComponent implements OnInit {
 
   loadMembers(routeId: string, collegeId: string, stop: string) {
     this.loading = true;
-    this.tmsService.getBusMemberOnStops(routeId, collegeId, stop).subscribe(
-      (data: BusMemberData) => {
+    this.tmsService.getStFtStop(routeId, collegeId, stop).subscribe(
+      (data: { student: Student[]; employee: Employee[] }) => {
         console.log('Fetched members for stop:', data);
         this.busMemberData = {
-          students: data.students,
-          faculty: data.faculty,
-          stops: this.busMemberData?.stops || [] // Preserve existing stops
+          student: data.student,
+          employee: data.employee,
+          stops: this.busMemberData?.stops || []
         };
-        this.studentTotalItems = data.students ? data.students.length : 0;
-        this.facultyTotalItems = data.faculty ? data.faculty.length : 0;
+        this.studentTotalItems = data.student ? data.student.length : 0;
+        this.employeeTotalItems = data.employee ? data.employee.length : 0;
         this.studentPage = 1;
-        this.facultyPage = 1;
+        this.employeePage = 1;
         this.errorMessage = null;
         this.loading = false;
       },
@@ -130,28 +136,28 @@ export class BusMemberOnStopsComponent implements OnInit {
 
   // Pagination for students
   get paginatedStudents(): Student[] {
-    if (!this.busMemberData?.students) return [];
+    if (!this.busMemberData?.student) return [];
     const start = (this.studentPage - 1) * this.studentPageSize;
-    return this.busMemberData.students.slice(start, start + this.studentPageSize);
+    return this.busMemberData.student.slice(start, start + this.studentPageSize);
   }
 
   onStudentPageChange(page: number) {
     this.studentPage = page;
   }
 
-  // Pagination for faculty
-  get paginatedFaculty(): Faculty[] {
-    if (!this.busMemberData?.faculty) return [];
-    const start = (this.facultyPage - 1) * this.facultyPageSize;
-    return this.busMemberData.faculty.slice(start, start + this.facultyPageSize);
+  // Pagination for employees
+  get paginatedEmployees(): Employee[] {
+    if (!this.busMemberData?.employee) return [];
+    const start = (this.employeePage - 1) * this.employeePageSize;
+    return this.busMemberData.employee.slice(start, start + this.employeePageSize);
   }
 
   onFacultyPageChange(page: number) {
-    this.facultyPage = page;
+    this.employeePage = page;
   }
 
   gotoOtherInquiry() {
-    this.router.navigate(['/other-inquiry']);
+    this.router.navigate(['homeMainConsole/tms/tms-detail']);
   }
 
   gotoHomePage() {
