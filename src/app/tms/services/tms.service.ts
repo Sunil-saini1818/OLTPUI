@@ -23,10 +23,23 @@ export class TmsService { // API endpoint
   getRouteDetails(routeId: string,collegeid: string): Observable<any> {
     return this.http.get<any>(`${tmsUrl}/route-details?routeId=${routeId}&collegeid=${collegeid}`);
   }
-  getBusMemberOnStops(routeId: string, collegeId: string, stop: string | null): Observable<any> {
-    const url = stop
-      ? `${tmsUrl}/bus-member-on-stops?routeId=${routeId}&collegeid=${collegeId}&stop=${stop}`
-      : `${tmsUrl}/bus-member-on-stops?routeId=${routeId}&collegeid=${collegeId}`;
-    return this.http.get<any>(url);
+  getStopList(routeId: string, collegeId: string): Observable<string[]> {
+    return this.http.get<string[]>(`${tmsUrl}/getStoplist?routeId=${routeId}&collegeid=${collegeId}`);
+  }
+
+  getStFtStop(routeId: string, collegeId: string, stop: string): Observable<any> {
+    return this.http.get<any>(`${tmsUrl}/getStFtStop?routeId=${routeId}&collegeid=${collegeId}&stopname=${stop}`);
+  }
+  getStudentsOnRoute(routeId: string, collegeId: string): Observable<any> {
+    return this.http.get<any>(`${tmsUrl}/students-on-route?routeId=${routeId}&collegeid=${collegeId}`);
+  }
+  getFacultiesOnRoute(routeId: string, collegeId: string): Observable<any> {
+    return this.http.get<any>(`${tmsUrl}/faculties-on-route?routeId=${routeId}&collegeid=${collegeId}`);
+  }
+  getStudentVehicleVerification(studentId: string): Observable<any> {
+    return this.http.get<any>(`${tmsUrl}/studentVehicleVerification?studentId=${studentId}`);
+  }
+  getFacultyVehicleVerification(empId: string): Observable<any> {
+    return this.http.get<any>(`${tmsUrl}/facultyVehicleVerification?empId=${empId}`);
   }
 }

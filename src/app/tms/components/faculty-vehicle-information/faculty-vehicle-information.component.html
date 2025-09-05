@@ -1,0 +1,96 @@
+<div class="form">
+  <div class="headerClass">
+    <h2>Faculty Vehicle Information</h2>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+  <div *ngIf="loading">
+    <p>Loading faculty vehicle information...</p>
+  </div>
+  <div *ngIf="!loading && !facultyInfo && !errorMessage">
+    <p>No information found.</p>
+  </div>
+
+  <div *ngIf="!loading && facultyInfo">
+    <!-- Debug output -->
+    <!-- <pre>{{ facultyInfo | json }}</pre> -->
+    <table>
+      <tbody>
+        <tr>
+          <td width="280" height="36">
+            <label class="outputLabel">Faculty ID</label>
+          </td>
+          <td width="272" height="36">
+            <span class="outputText">{{ facultyInfo.facultyId || 'N/A' }}</span>
+          </td>
+        </tr>
+        <tr>
+          <td width="280" height="36">
+            <label class="outputLabel">Faculty Name</label>
+          </td>
+          <td width="272" height="36">
+            <span class="outputText">{{ facultyInfo.facultyName || 'N/A' }}</span>
+          </td>
+        </tr>
+        <tr>
+          <td width="280" height="37">
+            <label class="outputLabel">Phone No</label>
+          </td>
+          <td width="272" height="37">
+            <span class="outputText">{{ facultyInfo.phoneNo || 'N/A' }}</span>
+          </td>
+        </tr>
+        <tr>
+          <td width="280" height="35">
+            <label class="outputLabel">Route ID</label>
+          </td>
+          <td width="272" height="35">
+            <span class="outputText">{{ facultyInfo.routeId || 'N/A' }}</span>
+          </td>
+        </tr>
+        <tr>
+          <td width="280" height="35">
+            <label class="outputLabel">Station Code</label>
+          </td>
+          <td width="272" height="35">
+            <span class="outputText">{{ facultyInfo.stopCode || 'N/A' }}</span>
+          </td>
+        </tr>
+        <tr>
+          <td width="280" height="38">
+            <label class="outputLabel">Station Name</label>
+          </td>
+          <td width="272" height="38">
+            <span class="outputText">{{ facultyInfo.stopName || 'N/A' }}</span>
+          </td>
+        </tr>
+        <tr>
+          <td width="280" height="39">
+            <label class="outputLabel">Arrival Time</label>
+          </td>
+          <td width="272" height="39">
+            <span class="outputText">{{ facultyInfo.arrivalTime || 'N/A' }}</span>
+          </td>
+        </tr>
+        <tr>
+          <td width="280" height="30">
+            <label class="outputLabel">Departure Time</label>
+          </td>
+          <td width="272" height="30">
+            <span class="outputText">{{ facultyInfo.departureTime || 'N/A' }}</span>
+          </td>
+        </tr>
+        <tr>
+          <td width="280" height="30">
+            <button class="commandExButton" (click)="gotoHomePage()">Home</button>
+          </td>
+          <td width="272" height="30">
+            <button class="commandExButton" (click)="gotoOtherInquiry()">Other Inquiry</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

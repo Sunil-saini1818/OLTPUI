@@ -15,6 +15,12 @@ import { VehicleListComponent } from './components/vehicle-list/vehicle-list.com
 import { RouteSelectionComponent } from './components/route-selection/route-selection.component';
 import { RouteDetailsComponent } from './components/route-details/route-details.component';
 import { BusMemberOnStopsComponent } from './components/bus-member-on-stops/bus-member-on-stops.component';
+import { StudentsOnRouteComponent } from './components/students-on-route/students-on-route.component';
+import { FacultiesOnRouteComponent } from './components/faculties-on-route/faculties-on-route.component';
+import { StudentVerificationComponent } from './components/student-verification/student-verification.component';
+import { StudentVehicleInformationComponent } from './components/student-vehicle-information/student-vehicle-information.component';
+import { FacultyVerificationComponent } from './components/faculty-verification/faculty-verification.component';
+import { FacultyVehicleInformationComponent } from './components/faculty-vehicle-information/faculty-vehicle-information.component';
 
 const routes: Routes = [
   {
@@ -38,7 +44,12 @@ const routes: Routes = [
   { path: 'route-information', component: RouteSelectionComponent},
   { path: 'route-details', component: RouteDetailsComponent},
   { path: 'bus-member-on-stops', component: BusMemberOnStopsComponent },
-
+  { path: 'students-on-route', component: StudentsOnRouteComponent},
+  { path: 'faculties-on-route', component: FacultiesOnRouteComponent},
+  { path: 'student-verification', component: StudentVerificationComponent },
+  { path: 'student-vehicle-information', component: StudentVehicleInformationComponent },
+  { path: 'faculty-verification', component: FacultyVerificationComponent },
+  { path: 'faculty-vehicle-information', component: FacultyVehicleInformationComponent },
 ];
 
 

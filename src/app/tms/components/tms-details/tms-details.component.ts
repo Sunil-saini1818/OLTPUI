@@ -14,7 +14,7 @@ export class TmsDetailsComponent implements AfterViewInit {
   chartError: string | null = null;
   @ViewChild('tmsChart', { static: false }) chartCanvas!: ElementRef<HTMLCanvasElement>;
 
-  constructor(private tmsService: TmsService, private cdr: ChangeDetectorRef) {}
+  constructor(private tmsService: TmsService, private cdr: ChangeDetectorRef, private router: Router) {}
 
   ngOnInit() {
     this.loadTmsDetails();
@@ -146,9 +146,11 @@ export class TmsDetailsComponent implements AfterViewInit {
 
   gotoHomePage() {
     // Implement navigation logic
+    // this.router.navigate(['homeMainConsole/tms/tms-detail']);
   }
 
   gotoOtherInquiry() {
     // Implement navigation logic
+    this.router.navigate(['/']);
   }
 }

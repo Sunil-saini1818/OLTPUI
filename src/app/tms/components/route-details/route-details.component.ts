@@ -83,15 +83,15 @@ export class RouteDetailsComponent implements OnInit {
   }
 
   gotoStudentsOnRoute() {
-    this.router.navigate(['/students-on-route']);
+    this.router.navigate(['homeMainConsole/tms/students-on-route'],{ queryParams: { routeId: this.selectedRouteId } });
   }
 
   gotoFacultiesOnRoute() {
-    this.router.navigate(['/faculties-on-route']);
+    this.router.navigate(['homeMainConsole/tms/faculties-on-route'],{ queryParams: { routeId: this.selectedRouteId } });
   }
 
   gotoOtherInquiry() {
-    this.router.navigate(['/other-inquiry']);
+    this.router.navigate(['homeMainConsole/tms/tms-detail']);
   }
 
   gotoHomePage() {

@@ -41,7 +41,8 @@ export class StartCollegeComponent {
       next: () => {
         this.snackBar.open('College day started successfully!', 'Close', { duration: 3000 });
         setTimeout(() => {
-          this.router.navigate(['/login']);
+          this.authService.clearSession();
+          this.router.navigate(['/home/login']);
         }, 2000);
       },
       error: (err) => {

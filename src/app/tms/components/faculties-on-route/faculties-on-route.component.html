@@ -1,0 +1,78 @@
+<p>faculties-on-route works!</p>
+<div class="form">
+  <table>
+    <tbody>
+      <tr>
+        <td class="headerClass">
+          <h2>Faculties On This Route</h2>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+  <div *ngIf="loading">
+    <p>Loading faculty details...</p>
+  </div>
+  <div *ngIf="!loading && !faculties && !errorMessage">
+    <p>No faculties found.</p>
+  </div>
+
+  <div *ngIf="!loading && faculties">
+    <!-- Debug output -->
+    <!-- <pre>{{ faculties | json }}</pre> -->
+    <table>
+      <tbody>
+        <tr>
+          <td>
+            <table class="dataTableEx">
+              <thead>
+                <tr>
+                  <th class="headerClass">Faculty Id</th>
+                  <th class="headerClass">Faculty FirstName</th>
+                  <th class="headerClass">Faculty LastName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="!paginatedFaculties.length">
+                  <td colspan="3">No faculties found.</td>
+                </tr>
+                <tr *ngFor="let faculty of paginatedFaculties; let i = index" [ngClass]="i % 2 === 0 ? 'rowClass1' : 'rowClass2'">
+                  <td>{{ faculty.empId || 'N/A' }}</td>
+                  <td>{{ faculty.firstName || 'N/A' }}</td>
+                  <td>{{ faculty.lastName || 'N/A' }}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">
+                    <div class="panelBox">
+                      <button class="pagerButton" [disabled]="page === 1" (click)="onPageChange(page - 1)">Previous</button>
+                      <span>Page {{ page }} of {{ Math.ceil(totalItems / pageSize) || 1 }}</span>
+                      <button class="pagerButton" [disabled]="page * pageSize >= totalItems" (click)="onPageChange(page + 1)">Next</button>
+                    </div>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table>
+      <tbody>
+        <tr>
+          <td width="263" height="38">
+            <button class="commandExButton" (click)="gotoOtherInquiry()">Other Inquiry</button>
+          </td>
+          <td width="293" height="38">
+            <button class="commandExButton" (click)="gotoHomePage()">Home</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
