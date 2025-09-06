@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { BASE_URL } from '../../shared/helper1';
+import smsUrl from '../helper';
 
 export interface SecurityStaffSchedule {
   scheduleId: number;
@@ -20,7 +20,7 @@ export interface SecurityStaffSchedule {
   providedIn: 'root',
 })
 export class AddScheduleService {
-  private apiUrl = `${BASE_URL}/admin/setSchedule`;
+  private apiUrl = `${smsUrl}/sms/admin/setSchedule`;
 
   constructor(private http: HttpClient) {}
 

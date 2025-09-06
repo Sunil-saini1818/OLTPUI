@@ -25,6 +25,7 @@ import { CollegeRequestComponent } from './components/college-request/college-re
 import { CreateCollegeIdComponent } from './components/create-college-id/create-college-id.component';
 import { ViewMasterPlanComponent } from './components/view-master-plan/view-master-plan.component';
 import { ChangepasswordComponent } from './components/changepassword/changepassword.component';
+import { EditprofileComponent } from './components/editprofile/editprofile.component';
 
 
 
@@ -40,7 +41,8 @@ import { ChangepasswordComponent } from './components/changepassword/changepassw
     CollegeRequestComponent,
     CreateCollegeIdComponent,
     ViewMasterPlanComponent,
-    ChangepasswordComponent
+    ChangepasswordComponent,
+    EditprofileComponent,
   ],
   imports: [
     CommonModule,

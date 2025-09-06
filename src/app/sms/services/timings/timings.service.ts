@@ -2,12 +2,13 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import smsUrl from '../helper';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TimingsService {
-  private baseUrl = 'http://localhost:8090/sms/timing';
+  private baseUrl = `${smsUrl}/sms/timing`;
 
   constructor(private http: HttpClient) {}
 

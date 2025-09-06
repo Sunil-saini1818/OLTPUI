@@ -1,11 +1,12 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import smsUrl from './helper';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthVehicleEntryService {
-  private baseUrl = 'http://localhost:8090/sms/auth'; // Change to your base URL
+  private baseUrl = `${smsUrl}/sms/auth`; // Change to your base URL
 
   constructor(private http: HttpClient) {}
 enterVehicle(no: string, category: string, id: string) {
