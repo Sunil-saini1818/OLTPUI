@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { BASE_URL } from '../../shared/helper1';
+import smsUrl from '../helper';
 
 export interface SecurityReport {
   reportId: string;
@@ -24,7 +24,7 @@ export interface SecurityReport {
   providedIn: 'root'
 })
 export class EditReportService {
-  private apiUrl = `${BASE_URL}/report/editReport`;
+  private apiUrl = `${smsUrl}/sms/report/editReport`;
 
   constructor(private http: HttpClient) {}
 

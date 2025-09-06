@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import smsUrl from './helper';
 
 export interface VehicleEntryResponse {
   // Define response properties if you know them, e.g.:
@@ -14,7 +15,7 @@ export interface VehicleEntryResponse {
 })
 export class VehicleEntryService {
 
-  private baseUrl = 'http://localhost:8090/sms/regvehicle';
+  private baseUrl = `${smsUrl}/sms/regvehicle`;
 
   constructor(private http: HttpClient) {}
 

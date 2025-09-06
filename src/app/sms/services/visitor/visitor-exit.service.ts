@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import smsUrl from '../helper';
 
 @Injectable({
   providedIn: 'root'
 })
 export class VisitorExitService {
-  private baseUrl = 'http://localhost:8090/sms/visitor'; 
+  private baseUrl = `${smsUrl}/sms/visitor`; 
 
   constructor(private http: HttpClient) {}
 

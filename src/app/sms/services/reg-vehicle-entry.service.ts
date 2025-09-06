@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import smsUrl from './helper';
 
 export interface RegVehicleResponse {
   status: string;   // e.g. "success", "failure", "exit not done", "wrong no"
@@ -12,7 +13,7 @@ export interface RegVehicleResponse {
 })
 export class RegVehicleEntry {
 
-  private baseUrl = 'http://localhost:8090/sms/regvehicle';
+  private baseUrl = `${smsUrl}/sms/regvehicle`;
 
   constructor(private http: HttpClient) {}
 registerVehicle(vehicleNo: string): Observable<string> {

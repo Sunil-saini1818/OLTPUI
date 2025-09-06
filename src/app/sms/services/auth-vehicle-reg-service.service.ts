@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import smsUrl from './helper';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthVehicleRegService {
 
-  private baseUrl = 'http://localhost:8090/sms/vehicle/registerVehicle';
+  private baseUrl = `${smsUrl}/sms/vehicle/registerVehicle`;
 
   constructor(private http: HttpClient) {}
 

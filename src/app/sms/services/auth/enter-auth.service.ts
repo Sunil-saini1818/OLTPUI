@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { BASE_URL } from '../../shared/helper1';
+import smsUrl from '../helper';
 
 
 @Injectable({
   providedIn: 'root'
 })
 export class EnterAuthService {
-  private baseUrl = `${BASE_URL}/auth/enterAuth`; // dynamically append endpoint
+  private baseUrl = `${smsUrl}/sms/auth/enterAuth`; // dynamically append endpoint
 
   constructor(private http: HttpClient) {}
 
