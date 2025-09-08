@@ -1,0 +1,34 @@
+<div class="form">
+  <div class="headerClass">
+    <h2>New Hostel Requests</h2>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+  <div *ngIf="loading">
+    <p>Loading hostel requests...</p>
+  </div>
+  <div *ngIf="!loading && !hostelRequests.length && !errorMessage">
+    <p>No hostel requests found.</p>
+  </div>
+
+  <div *ngIf="!loading && hostelRequests.length">
+    <table class="dataTableEx">
+      <thead>
+        <tr>
+          <th class="headerClass">Request ID</th>
+          <th class="headerClass">College ID</th>
+          <th class="headerClass">Hostel Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let request of hostelRequests; let i = index" [ngClass]="i % 2 === 0 ? 'rowClass1' : 'rowClass2'" (click)="showDetail(request)" class="row-hover">
+          <td class="outputText">{{ request.rqId }}</td>
+          <td class="outputText">{{ request.collegeId.collegeId }}</td>
+          <td class="outputText">{{ request.hostelName }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

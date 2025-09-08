@@ -16,6 +16,9 @@ import { RoomShiftStatusComponent } from './components/room-shift-status/room-sh
 import { CreateFloorInfoComponent } from './components/create-floor-info/create-floor-info.component';
 import { ViewRoomRequestsComponent } from './components/view-room-requests/view-room-requests.component';
 import { ApproveRoomRequestComponent } from './components/approve-room-request/approve-room-request.component';
+import { ViewHostelRequestComponent } from './components/view-hostel-request/view-hostel-request.component';
+import { ApproveHostelRequestComponent } from './components/approve-hostel-request/approve-hostel-request.component';
+import { CreateMasterListComponent } from './components/create-master-list/create-master-list.component';
 
 const routes: Routes = [
   {
@@ -45,7 +48,10 @@ const routes: Routes = [
       { path: 'room-requests', component: ViewRoomRequestsComponent },
       { path: 'room-requests/approve-room-requests/:reqId', component: ApproveRoomRequestComponent }
     ]
-  }
+  },
+  { path: 'view-hostel-request', component: ViewHostelRequestComponent },
+  { path: 'approve-hostel-request', component: ApproveHostelRequestComponent },
+  { path: 'create-master-list', component: CreateMasterListComponent },
 ];
 
 

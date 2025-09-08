@@ -1,0 +1,99 @@
+.form {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.header-container {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px;
+  font-size: 1.5em;
+  border-radius: 4px 4px 0 0;
+}
+
+.table-header {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+}
+
+.dataTableEx {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dataTableEx th,
+.dataTableEx td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.rowClass1 {
+  background-color: #ffffff;
+}
+
+.rowClass2 {
+  background-color: #f2f2f2;
+}
+
+.row-hover {
+  transition: background-color 0.2s ease;
+}
+
+.row-hover:hover {
+  background-color: #e0e0e0;
+  cursor: pointer;
+}
+
+.row-hover:focus {
+  outline: 2px solid #4CAF50;
+  outline-offset: -2px;
+}
+
+.outputText {
+  padding: 8px;
+  font-size: 1em;
+  text-align: left;
+}
+
+.error-message {
+  color: #D32F2F;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+p {
+  text-align: center;
+  color: #555;
+  font-size: 1em;
+}
+
+h2 {
+  font-size: 1.5em;
+  color: #4CAF50;
+  text-align: center;
+  margin: 0 0 10px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .form {
+    max-width: 100%;
+    padding: 10px;
+  }
+
+  .dataTableEx th,
+  .dataTableEx td {
+    padding: 6px;
+    font-size: 0.9em;
+  }
+}

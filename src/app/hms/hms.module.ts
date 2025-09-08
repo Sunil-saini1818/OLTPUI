@@ -35,6 +35,9 @@ import { ViewRoomRequestsComponent } from './components/view-room-requests/view-
 import { ApproveRoomRequestComponent } from './components/approve-room-request/approve-room-request.component';
 import { MatGridList, MatGridListModule } from '@angular/material/grid-list';
 import { MatDividerModule } from '@angular/material/divider';
+import { ViewHostelRequestComponent } from './components/view-hostel-request/view-hostel-request.component';
+import { ApproveHostelRequestComponent } from './components/approve-hostel-request/approve-hostel-request.component';
+import { CreateMasterListComponent } from './components/create-master-list/create-master-list.component';
 
 @NgModule({
   declarations: [
@@ -56,6 +59,9 @@ import { MatDividerModule } from '@angular/material/divider';
    CreateFloorInfoComponent,
    ViewRoomRequestsComponent,
    ApproveRoomRequestComponent,
+   ViewHostelRequestComponent,
+   ApproveHostelRequestComponent,
+   CreateMasterListComponent,
   ],
   imports: [
     CommonModule,
