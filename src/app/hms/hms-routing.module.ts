@@ -19,6 +19,8 @@ import { ApproveRoomRequestComponent } from './components/approve-room-request/a
 import { ViewHostelRequestComponent } from './components/view-hostel-request/view-hostel-request.component';
 import { ApproveHostelRequestComponent } from './components/approve-hostel-request/approve-hostel-request.component';
 import { CreateMasterListComponent } from './components/create-master-list/create-master-list.component';
+import { HostelListComponent } from './components/hostel-list/hostel-list.component';
+import { HostelDetailsComponent } from './components/hostel-details/hostel-details.component';
 
 const routes: Routes = [
   {
@@ -52,6 +54,9 @@ const routes: Routes = [
   { path: 'view-hostel-request', component: ViewHostelRequestComponent },
   { path: 'approve-hostel-request', component: ApproveHostelRequestComponent },
   { path: 'create-master-list', component: CreateMasterListComponent },
+  { path: 'hostel-lists', component: HostelListComponent },
+  { path: 'hostel-details', component: HostelDetailsComponent },
+
 ];
 
 

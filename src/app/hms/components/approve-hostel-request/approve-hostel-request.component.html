@@ -93,13 +93,9 @@
             <span class="outputText">{{ request.collegeId.collegeId || 'N/A' }}</span>
           </td>
         </tr>
-        <tr>
-          <td width="280" height="36">
-            <button class="commandExButton" (click)="approveRequest()" [disabled]="loading">Approve</button>
-            <button class="commandExButton rejectButton" (click)="rejectRequest()" [disabled]="loading">Reject</button>
-          </td>
-        </tr>
       </tbody>
     </table>
+    <button class="commandExButton" (click)="approveRequest()" [disabled]="loading">Approve</button>
+    <button class="commandExButton rejectButton" (click)="rejectRequest()" [disabled]="loading">Reject</button>
   </div>
 </div>

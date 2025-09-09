@@ -1,0 +1,34 @@
+<div class="container" *ngIf="hostel">
+  <h2>Hostel Details</h2>
+  <table class="details-table">
+    <tbody>
+      <tr>
+        <td><strong>Hostel ID</strong></td>
+        <td>{{ hostel.hostelId }}</td>
+      </tr>
+      <tr>
+        <td><strong>Hostel Name</strong></td>
+        <td>{{ hostel.name }}</td>
+      </tr>
+      <tr>
+        <td><strong>Type</strong></td>
+        <td>{{ hostel.hostelType }}</td>
+      </tr>
+      <tr>
+        <td><strong>Address</strong></td>
+        <td>{{ hostel.address }}</td>
+      </tr>
+      <tr>
+        <td><strong>Floors</strong></td>
+        <td>{{ hostel.floors }}</td>
+      </tr>
+      <tr>
+        <td><strong>Total Rooms</strong></td>
+        <td>{{ hostel.totalRooms }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="container" *ngIf="error">
+  <p>{{ error }}</p>
+</div>
