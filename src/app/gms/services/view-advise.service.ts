@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import gmsUrl from './helper';
 
 export interface AdviserRegistration {
   emailId: string;
@@ -16,11 +17,11 @@ export interface AdviserRegistration {
   providedIn: 'root'
 })
 export class ViewAdviseService {
-  private apiUrl = 'http://localhost:8090/api/dino/getAdviserRegistration';
 
   constructor(private http: HttpClient) { }
 
   getAdviserRegistrations(): Observable<AdviserRegistration[]> {
-    return this.http.get<AdviserRegistration[]>(this.apiUrl);
+    return this.http.get<AdviserRegistration[]>(`${gmsUrl}/api/dino/getAdviserRegistration`);
+
   }
 }

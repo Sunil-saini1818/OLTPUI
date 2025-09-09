@@ -38,6 +38,8 @@ import { MatDividerModule } from '@angular/material/divider';
 import { ViewHostelRequestComponent } from './components/view-hostel-request/view-hostel-request.component';
 import { ApproveHostelRequestComponent } from './components/approve-hostel-request/approve-hostel-request.component';
 import { CreateMasterListComponent } from './components/create-master-list/create-master-list.component';
+import { HostelListComponent } from './components/hostel-list/hostel-list.component';
+import { HostelDetailsComponent } from './components/hostel-details/hostel-details.component';
 
 @NgModule({
   declarations: [
@@ -62,6 +64,8 @@ import { CreateMasterListComponent } from './components/create-master-list/creat
    ViewHostelRequestComponent,
    ApproveHostelRequestComponent,
    CreateMasterListComponent,
+   HostelListComponent,
+   HostelDetailsComponent,
   ],
   imports: [
     CommonModule,

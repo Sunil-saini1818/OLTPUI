@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import baseUrl from './helper';
 import { Observable } from 'rxjs';
+import gmsUrl from './helper';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ export class CheckStatusService {
  
   public commonList: any = [];
 
-  private baseUrl = 'http://localhost:8090/api/dino';
+  private baseUrl = `${gmsUrl}/api/dino`;
 
   constructor(private http: HttpClient) {}
 

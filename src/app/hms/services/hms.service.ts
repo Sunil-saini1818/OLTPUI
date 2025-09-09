@@ -1,9 +1,20 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import hmsUrl from './helper'; // Adjust path, e.g., const hmsUrl = 'http://localhost:8090';
 
+export interface Hostel {
+  hostelId: string;
+  name: string;
+  address: string;
+  floors: number;
+  hostelType: string;
+  totalRooms: number;
+  rId: string;
+  roomTypes: number;
+  collegeId: { collegeId: string };
+}
 @Injectable({
   providedIn: 'root'
 })
@@ -32,5 +43,14 @@ export class HmsService {
 
   rejectHostelRequest(request: any): Observable<string> {
     return this.http.post(`${hmsUrl}/rejectHostelRequest`, request, { responseType: 'text' });
+  }
+
+  getHostels(): Observable<Hostel[]> {
+    return this.http.get<Hostel[]>(`${hmsUrl}/api/HostelManagerController/getHostelList`);
+  }
+  getHostelById(id: string): Observable<Hostel> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    const params = new HttpParams().set('id', id);
+    return this.http.get<Hostel>(`${hmsUrl}/api/room-request/getHostelByHostelId`, { headers, params });
   }
 }

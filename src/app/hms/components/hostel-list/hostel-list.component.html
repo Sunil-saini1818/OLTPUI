@@ -1,0 +1,27 @@
+<div class="container">
+  <h2>HOSTEL MASTER LIST</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Hostel ID</th>
+        <th>College ID</th>
+        <th>Hostel Name</th>
+        <th>Address</th>
+        <th>Floors</th>
+        <th>Total Rooms</th>
+        <th>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let hostel of hostels" (click)="viewDetails(hostel.hostelId)" class="row-clickable">
+        <td>{{ hostel.hostelId }}</td>
+        <td>{{ hostel.collegeId.collegeId }}</td>
+        <td>{{ hostel.name }}</td>
+        <td>{{ hostel.address }}</td>
+        <td>{{ hostel.floors }}</td>
+        <td>{{ hostel.totalRooms }}</td>
+        <td>{{ hostel.hostelType }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
