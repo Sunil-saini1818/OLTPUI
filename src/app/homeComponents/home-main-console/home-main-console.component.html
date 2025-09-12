@@ -4,6 +4,18 @@
     <nav>
       <div class="navbar-content">
         <img src="assets/images/skit_logo.png" class="skit-logo" alt="SKIT Logo" />
+        <form (ngSubmit)="goToStudentLedger()" #userIdForm="ngForm" class="user-id-form" style="display:inline;">
+        <label for="userId">Enter User Id:</label>
+        <input 
+          type="text" 
+          id="userId" 
+          name="userId" 
+          [(ngModel)]="userId" 
+          required 
+          placeholder="User Id"
+        />
+        <button type="submit" [disabled]="!userIdForm.form.valid">Search</button>
+      </form>
         <!-- Sign Out Link -->
         <a href="#" class="signout-link" (click)="logout()">Sign out</a>
       </div>

@@ -30,6 +30,61 @@
   width: 100%;
 }
 
+.user-id-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto; /* push form to the right */
+  color: #fff; /* since navbar is black, label should be white */
+}
+
+.user-id-form label {
+  font-weight: 500;
+  color: #fff; /* white text on black navbar */
+  font-size: 0.9rem;
+}
+
+.user-id-form input[type="text"] {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 150px;
+  outline: none;
+  box-sizing: border-box;
+  /* subtle shadow for input in navbar */
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+}
+
+.user-id-form input[type="text"]:focus {
+  border: none;
+  box-shadow: 0 0 8px 2px #2e7d32; /* green focus glow to match signout button */
+}
+
+.user-id-form button {
+  padding: 6px 15px;
+  background: linear-gradient(90deg, #2e7d32, #388e3c);
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', 'Arial', sans-serif;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.user-id-form button:disabled {
+  background-color: #a0c4ff;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.user-id-form button:not(:disabled):hover {
+  background: linear-gradient(90deg, #4caf50, #66bb6a);
+  transform: scale(1.05);
+}
+
 .skit-logo {
   flex-shrink: 0;
   width: 40px;
