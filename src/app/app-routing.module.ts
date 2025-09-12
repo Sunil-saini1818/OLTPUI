@@ -14,6 +14,7 @@ import { ReferenceOfApplicantComponent } from './homeComponents/reference-of-app
 import { ApplicantSuccessComponent } from './homeComponents/applicant-success/applicant-success.component';
 import { CompassionateApplicantComponent } from './homeComponents/compassionate-applicant/compassionate-applicant.component';
 import { ReferalApplicantComponent } from './homeComponents/referal-applicant/referal-applicant.component';
+import { StudentLedgerComponent } from './homeComponents/student-ledger/student-ledger.component';
 const routes: Routes = [
   // { path: 'visitor-entry', component: VisitorEntryComponent },
   // { path: '', redirectTo: '/visitor-entry', pathMatch: 'full' },
@@ -39,6 +40,7 @@ const routes: Routes = [
       { path: 'sms', loadChildren: () => import('./sms/sms.module').then(m => m.SmsModule) },
       { path: 'tms', loadChildren: () => import('./tms/tms.module').then(m => m.TmsModule) },
       { path: 'tpms', loadChildren: () => import('./tpms/tpms.module').then(m => m.TpmsModule) },
+      { path: 'student-ledger', component:StudentLedgerComponent}
     ]
   },
   // {

@@ -11,7 +11,7 @@ import { AuthService } from 'src/app/homeServices/auth/auth.service';
 })
 export class HomeMainConsoleComponent implements OnInit {
   session: UserSession | null = null;
-
+  userId: string = '';
   constructor(private authService: AuthService,private router: Router) {}
 
   ngOnInit(): void {
@@ -25,4 +25,9 @@ export class HomeMainConsoleComponent implements OnInit {
     });
   }
 
+  goToStudentLedger() {
+    if (this.userId) {
+      this.router.navigate(['homeMainConsole/student-ledger'], { queryParams: { userId: this.userId } });
+    }
+  }
 }

@@ -63,6 +63,7 @@ import { ApplicantSuccessComponent } from './homeComponents/applicant-success/ap
 import { CompassionateApplicantComponent } from './homeComponents/compassionate-applicant/compassionate-applicant.component';
 import { ReferalApplicantComponent } from './homeComponents/referal-applicant/referal-applicant.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { StudentLedgerComponent } from './homeComponents/student-ledger/student-ledger.component';
 
 
 
@@ -109,6 +110,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     ApplicantSuccessComponent,
     CompassionateApplicantComponent,
     ReferalApplicantComponent,
+    StudentLedgerComponent,
 
   ],
   imports: [
