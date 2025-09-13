@@ -64,6 +64,7 @@ import { CompassionateApplicantComponent } from './homeComponents/compassionate-
 import { ReferalApplicantComponent } from './homeComponents/referal-applicant/referal-applicant.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { StudentLedgerComponent } from './homeComponents/student-ledger/student-ledger.component';
+import { MatTabsModule } from '@angular/material/tabs';
 
 
 
@@ -133,6 +134,7 @@ import { StudentLedgerComponent } from './homeComponents/student-ledger/student-
       MatListModule,
       MatSelectModule,
       MatTableModule,
+      MatTabsModule,
       MatDatepickerModule,
     MatNativeDateModule,
     MatRadioModule,

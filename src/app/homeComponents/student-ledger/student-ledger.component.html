@@ -1,1 +1,185 @@
-<p>student-ledger works!</p>
+<div class="main-container">
+
+  <!-- Main Content -->
+  <div class="content">
+    <h1>Student Ledger</h1>
+    <h2 *ngIf="ledger">Details For: {{ ledger.regno }}</h2>
+    <h2 *ngIf="!ledger && userId" class="error-message">Error: Unable to load data for User ID {{ userId }}</h2>
+    <h2 *ngIf="!ledger && !userId" class="error-message">Please provide a User ID in the URL (e.g., ?userId=19EEESKISKEE001)</h2>
+
+    <mat-tab-group class="tabbed-panel" *ngIf="ledger">
+      <!-- Personal Tab -->
+      <mat-tab label="Personal">
+        <div class="tab-content">
+          <table>
+            <tr>
+              <td class="label">First Name:</td>
+              <td>{{ ledger.firstname }}</td>
+            </tr>
+            <tr>
+              <td class="label">Last Name:</td>
+              <td>{{ ledger.lastname }}</td>
+            </tr>
+            <tr>
+              <td class="label">Email Id:</td>
+              <td>{{ ledger.emailid }}</td>
+            </tr>
+            <tr>
+              <td class="label">Phone Number:</td>
+              <td>{{ ledger.phone }}</td>
+            </tr>
+          </table>
+        </div>
+      </mat-tab>
+
+      <!-- Profile Tab -->
+      <mat-tab label="Profile">
+        <div class="tab-content">
+          <table>
+            <tr>
+              <td class="label">College:</td>
+              <td>{{ ledger.collegename }}</td>
+            </tr>
+            <tr>
+              <td class="label">Department:</td>
+              <td>{{ ledger.departmentname }}</td>
+            </tr>
+            <tr>
+              <td class="label">Branch:</td>
+              <td>{{ ledger.branchname }}</td>
+            </tr>
+            <tr>
+              <td class="label">Section:</td>
+              <td>{{ ledger.section }}</td>
+            </tr>
+            <tr>
+              <td class="label">Semester:</td>
+              <td>{{ ledger.semester || '-' }}</td>
+            </tr>
+          </table>
+        </div>
+      </mat-tab>
+
+      <!-- Attendance Tab -->
+      <mat-tab label="Attendance">
+        <div class="tab-content">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Faculty First Name</th>
+                <th>Last Name</th>
+                <th>No. of Absent</th>
+                <th>No. of Present</th>
+                <th>Percentage %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of attendance; let i = index">
+                <td>{{ item.subjectname }}</td>
+                <td>{{ item.firstname }}</td>
+                <td>{{ item.lastname }}</td>
+                <td>{{ item.count }}</td>
+                <td>{{ item.present }}</td>
+                <td>{{ item.presentPer }}</td>
+              </tr>
+              <tr *ngIf="!attendance || attendance.length === 0">
+                <td colspan="6" style="text-align: center;">No attendance data available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </mat-tab>
+
+      <!-- Awards Tab -->
+      <mat-tab label="Awards">
+        <div class="tab-content">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Subject Name</th>
+                <th>Mid 1 Thy</th>
+                <th>Mid 1 Attn</th>
+                <th>Mid 2 Thy</th>
+                <th>Mid 2 Attn</th>
+                <th>Sessional</th>
+                <th>Final Marks</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of ledger.listm; let i = index">
+                <td>{{ item.midId.subjectId.courseId.courseName }}</td>
+                <td>{{ item.mid1ThyMarks }}</td>
+                <td>{{ item.mid1AttdnMarks }}</td>
+                <td>{{ item.mid2ThyMarks }}</td>
+                <td>{{ item.mid2AttdnMarks }}</td>
+                <td>{{ item.sessionalTotal }}</td>
+                <td>{{ item.finalXam }}</td>
+                <td>{{ item.totalMarks }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </mat-tab>
+
+      <!-- Fee Record Tab -->
+      <mat-tab label="Fee Record">
+        <div class="tab-content">
+          <table>
+            <tr>
+              <td class="label">Course Fee:</td>
+              <td>{{ ledger.coursefee }}</td>
+            </tr>
+            <tr>
+              <td class="label">Hostel Fee:</td>
+              <td>{{ ledger.hostel }}</td>
+            </tr>
+            <tr>
+              <td class="label">Activity Fee:</td>
+              <td>{{ ledger.activity }}</td>
+            </tr>
+            <tr>
+              <td class="label">Transportation Fee:</td>
+              <td>{{ ledger.transport }}</td>
+            </tr>
+            <tr>
+              <td class="label">Caution Money:</td>
+              <td>{{ ledger.caution }}</td>
+            </tr>
+            <tr>
+              <td class="label">Fine:</td>
+              <td>{{ ledger.fine }}</td>
+            </tr>
+            <tr>
+              <td class="label">Exam Fee:</td>
+              <td>{{ ledger.exam }}</td>
+            </tr>
+          </table>
+        </div>
+      </mat-tab>
+
+      <!-- Library Record Tab -->
+      <mat-tab label="Library Record">
+        <div class="tab-content">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Accession No</th>
+                <th>Issue Date</th>
+                <th>Submission Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of ledger.listlib; let i = index">
+                <td>{{ item.accessionNo }}</td>
+                <td>{{ item.issueDate }}</td>
+                <td>{{ item.submissionDate }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>
