@@ -1,5 +1,6 @@
 import { College } from "./College"
 
+
 export interface UserSession{
     message : String
     userid : String

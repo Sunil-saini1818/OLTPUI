@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import eduUrl from '../edu/services/helper';
 import baseUrl from './helper';
+import { CountAttendanceResponse, StudentLedger } from '../homeInterfaces/Student-Ledger-model';
 
 interface University {
   uid: string;
@@ -38,5 +39,11 @@ export class RegisterSystemService {
         return throwError(() => new Error('Failed to submit college form. Please try again.'));
       })
     );
+  }
+  getStudentLedger(studentId: string): Observable<StudentLedger> {
+    return this.http.get<StudentLedger>(`${baseUrl}/getStudentLedger?studentId=${studentId}`);
+  }
+  getAttendance(studentId: string): Observable<CountAttendanceResponse> {
+    return this.http.get<CountAttendanceResponse>(`${baseUrl}/countAttendance?studentId=${studentId}`);
   }
 }
