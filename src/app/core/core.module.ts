@@ -26,6 +26,11 @@ import { CreateCollegeIdComponent } from './components/create-college-id/create-
 import { ViewMasterPlanComponent } from './components/view-master-plan/view-master-plan.component';
 import { ChangepasswordComponent } from './components/changepassword/changepassword.component';
 import { EditprofileComponent } from './components/editprofile/editprofile.component';
+import { TimetableGenerationComponent } from './components/timetable-generation/timetable-generation.component';
+import { TimetableXGeneratorComponent } from './components/timetable-xgenerator/timetable-xgenerator.component';
+import { RemoveTimetableComponent } from './components/remove-timetable/remove-timetable.component';
+import { UpdateTimetableComponent } from './components/update-timetable/update-timetable.component';
+import { UpdateSubjectAttendanceComponent } from './components/update-subject-attendance/update-subject-attendance.component';
 
 
 
@@ -43,6 +48,11 @@ import { EditprofileComponent } from './components/editprofile/editprofile.compo
     ViewMasterPlanComponent,
     ChangepasswordComponent,
     EditprofileComponent,
+    TimetableGenerationComponent,
+    TimetableXGeneratorComponent,
+    RemoveTimetableComponent,
+    UpdateTimetableComponent,
+    UpdateSubjectAttendanceComponent,
   ],
   imports: [
     CommonModule,
