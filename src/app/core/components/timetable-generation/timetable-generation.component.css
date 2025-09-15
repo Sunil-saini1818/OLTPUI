@@ -1,0 +1,16 @@
+/* Add your styles here, similar to the original stylesheet.css */
+table {
+  border-collapse: collapse;
+}
+
+td {
+  padding: 5px;
+}
+
+select, input[type="radio"] {
+  margin-right: 5px;
+}
+
+button {
+  padding: 5px 10px;
+}

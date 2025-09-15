@@ -12,6 +12,11 @@ import { CreateCollegeIdComponent } from './components/create-college-id/create-
 import { ViewMasterPlanComponent } from './components/view-master-plan/view-master-plan.component';
 import { EditprofileComponent } from './components/editprofile/editprofile.component';
 import { ChangepasswordComponent } from './components/changepassword/changepassword.component';
+import { TimetableXGeneratorComponent } from './components/timetable-xgenerator/timetable-xgenerator.component';
+import { RemoveTimetableComponent } from './components/remove-timetable/remove-timetable.component';
+import { UpdateTimetableComponent } from './components/update-timetable/update-timetable.component';
+import { UpdateSubjectAttendanceComponent } from './components/update-subject-attendance/update-subject-attendance.component';
+import { TimetableGenerationComponent } from './components/timetable-generation/timetable-generation.component';
 
 const routes: Routes = [{ path: '', component: CoreComponent },
   { path: 'createarea', component: CreateAreaComponent },
@@ -25,6 +30,12 @@ const routes: Routes = [{ path: '', component: CoreComponent },
   { path: 'viewMasterPlan', component:ViewMasterPlanComponent },
   { path: 'editprofile' ,component:EditprofileComponent},
   { path: 'changepassword' ,component:ChangepasswordComponent},
+  { path: 'timetable-generation' ,component:TimetableGenerationComponent},
+  { path: 'timetable-x-generator' ,component:TimetableXGeneratorComponent},
+  { path: 'remove-timetable' ,component:RemoveTimetableComponent},
+  { path: 'update-timetable' ,component:UpdateTimetableComponent},
+  { path: 'update-subject-attendance' ,component:UpdateSubjectAttendanceComponent},
+
 
 ];
 
