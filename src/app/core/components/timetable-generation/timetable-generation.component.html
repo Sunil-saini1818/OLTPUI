@@ -1,79 +1,53 @@
-<div>
-  <p>Select following data items to proceed for time table:</p>
+<div class="form-container">
+  <h2>Select Data Items for Timetable</h2>
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
-    <table>
-      <tbody>
-        <tr>
-          <td width="170">Branch:</td>
-          <td width="359">
-            <select formControlName="branch" (change)="onBranchChange()">
-              <option value="">Select Branch</option>
-              <option *ngFor="let branch of branches" [value]="branch.branchId">{{ branch.branchName }}</option>
-            </select>
-          </td>
-        </tr>
-        <tr>
-          <td width="170">Program:</td>
-          <td width="359">
-            <select formControlName="program" (change)="onProgramChange()">
-              <option value="">Select Program</option>
-              <option *ngFor="let program of programs" [value]="program.programId">{{ program.programName }}</option>
-            </select>
-          </td>
-        </tr>
-        <tr>
-          <td width="170">Semester:</td>
-          <td width="359">
-            <select formControlName="semester" (change)="onSemesterChange()">
-              <option value="">Select Semester</option>
-              <option *ngFor="let sem of semesters" [value]="sem.semesterId">{{ sem.semesterNumber }}</option>
-            </select>
-          </td>
-        </tr>
-        <tr>
-          <td width="170">Section:</td>
-          <td>
-            <select formControlName="section" (change)="onSectionChange()">
-              <option value="">Select Section</option>
-              <option *ngFor="let section of sections" [value]="section.sectionId">{{ section.sectionName }}</option>
-            </select>
-          </td>
-        </tr>
-        <tr>
-          <td width="170">Group:</td>
-          <td>
-            <select formControlName="group">
-              <option value="">Select Group</option>
-              <option *ngFor="let group of groups" [value]="group.groupId">{{ group.groupLabel }}</option>
-            </select>
-            <span *ngIf="message" style="color: red;">{{ message }}</span>
-          </td>
-        </tr>
-        <tr>
-          <td width="233">Time table type:</td>
-          <td width="525">
-            <label><input type="radio" formControlName="type" value="ct"> Create Timetable</label>
-            <label><input type="radio" formControlName="type" value="rt"> Remove Timetable</label>
-            <label><input type="radio" formControlName="type" value="ut"> Update Timetable</label>
-            <label><input type="radio" formControlName="type" value="uswt"> Update Subject Wise Timetable</label>
-          </td>
-        </tr>
-        <tr>
-          <td width="170"></td>
-          <td width="359"></td>
-        </tr>
-        <tr>
-          <td width="170"></td>
-          <td width="359">
-            <br>
-            <button type="submit">Proceed</button>
-          </td>
-        </tr>
-        <tr>
-          <td width="170"></td>
-          <td width="359"></td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="form-group">
+      <label for="branch">Branch:</label>
+      <select id="branch" formControlName="branch" (change)="onBranchChange()">
+        <option value="">Select Branch</option>
+        <option *ngFor="let branch of branches" [value]="branch.branchId">{{ branch.branchName }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="program">Program:</label>
+      <select id="program" formControlName="program" (change)="onProgramChange()">
+        <option value="">Select Program</option>
+        <option *ngFor="let program of programs" [value]="program.programId">{{ program.programName }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="semester">Semester:</label>
+      <select id="semester" formControlName="semester" (change)="onSemesterChange()">
+        <option value="">Select Semester</option>
+        <option *ngFor="let sem of semesters" [value]="sem.semesterId">{{ sem.semesterNumber }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="section">Section:</label>
+      <select id="section" formControlName="section" (change)="onSectionChange()">
+        <option value="">Select Section</option>
+        <option *ngFor="let section of sections" [value]="section.sectionId">{{ section.sectionName }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="group">Group:</label>
+      <select id="group" formControlName="group">
+        <option value="">Select Group</option>
+        <option *ngFor="let group of groups" [value]="group.groupId">{{ group.groupLabel }}</option>
+      </select>
+      <span *ngIf="message" class="error-message">{{ message }}</span>
+    </div>
+    <div class="form-group radio-group">
+      <label>Timetable Type:</label>
+      <div class="radio-options">
+        <label><input type="radio" formControlName="type" value="ct"> Create Timetable</label>
+        <label><input type="radio" formControlName="type" value="rt"> Remove Timetable</label>
+        <label><input type="radio" formControlName="type" value="ut"> Update Timetable</label>
+        <label><input type="radio" formControlName="type" value="uswt"> Update Subject Wise Timetable</label>
+      </div>
+    </div>
+    <div class="form-group submit-group">
+      <button type="submit">Proceed</button>
+    </div>
   </form>
 </div>
