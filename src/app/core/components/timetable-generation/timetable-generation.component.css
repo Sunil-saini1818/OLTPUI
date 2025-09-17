@@ -1,16 +1,127 @@
-/* Add your styles here, similar to the original stylesheet.css */
-table {
-  border-collapse: collapse;
+/* Base styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 0;
 }
 
-td {
-  padding: 5px;
+.form-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  padding: 30px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-select, input[type="radio"] {
-  margin-right: 5px;
+/* Heading */
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #333;
 }
 
-button {
-  padding: 5px 10px;
+/* Form groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+select {
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  appearance: none;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.2);
+}
+
+/* Radio buttons */
+.radio-group {
+  margin-bottom: 20px;
+}
+
+.radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.radio-options label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+}
+
+input[type="radio"] {
+  margin-right: 8px;
+  accent-color: #0066cc;
+}
+
+/* Button styling */
+.submit-group {
+  display: flex;
+  justify-content: center;
+}
+
+button[type="submit"] {
+  padding: 10px 24px;
+  font-size: 14px;
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #1b5e20;
+}
+
+button[type="submit"]:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Error message */
+.error-message {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: red;
+}
+
+/* Responsiveness */
+@media (max-width: 600px) {
+  .form-container {
+    padding: 20px;
+    margin: 20px auto;
+  }
+
+  .radio-options {
+    flex-direction: column;
+    gap: 10px;
+  }
 }

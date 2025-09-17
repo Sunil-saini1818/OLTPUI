@@ -56,6 +56,6 @@ export class TimetableService {
   }
 
   submitTimetable(groupId: string): Observable<any> {
-    return this.http.post(`${baseUrl}/submitTimetablegeneration?groupId=${groupId}`, {}, { withCredentials: true });
+    return this.http.post(`${baseUrl}/submitTimetablegeneration?groupId=${groupId}`, {}, { withCredentials: true ,responseType: 'text'});
   }
 }
