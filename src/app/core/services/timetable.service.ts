@@ -3,6 +3,41 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import baseUrl from './helper';
 
+interface Faculty {
+  facultyId: string;
+  facultyName: string;
+}
+
+interface Block {
+  blockId: number;
+  blockName: string;
+}
+
+interface Floor {
+  floorNo: number;
+  floorName: string;
+}
+
+interface Room {
+  roomId: number;
+  roomNo: string;
+}
+
+interface Subject {
+  label: string;
+  value: string;
+}
+
+interface TimeTableAddDTO {
+  ltime: string[];
+  Mondaylist: any[]; // Use TimetableEntry[] if defined
+  Tuesdaylist: any[];
+  Wednesdaylist: any[];
+  Thursdaylist: any[];
+  Fridaylist: any[];
+  Saturdaylist: any[];
+}
+
 export interface Branch {
   branchId: string;
   branchName: string;
@@ -57,5 +92,45 @@ export class TimetableService {
 
   submitTimetable(groupId: string): Observable<any> {
     return this.http.post(`${baseUrl}/submitTimetablegeneration?groupId=${groupId}`, {}, { withCredentials: true ,responseType: 'text'});
+  }
+
+  getMsgt(Day: string, sDate: string, eDate: string): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/getMsgt?Day=${Day}&sDate=${sDate}&eDate=${eDate}`, { withCredentials: true, responseType: 'text' as 'json' });
+  }
+
+  getMsgf(): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/getMsgf`, { withCredentials: true, responseType: 'text' as 'json' });
+  }
+
+  getMsgr(Day: string): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/getMsgr?Day=${Day}`, { withCredentials: true, responseType: 'text' as 'json' });
+  }
+
+  getFaculties(): Observable<Faculty[]> {
+    return this.http.get<Faculty[]>(`${baseUrl}/selectFaculty`, { withCredentials: true });
+  }
+
+  getBlocks(facultyId: string): Observable<Block[]> {
+    return this.http.get<Block[]>(`${baseUrl}/selectBlock?facultyId=${facultyId}`, { withCredentials: true });
+  }
+
+  getFloors(blockId: number): Observable<Floor[]> {
+    return this.http.get<Floor[]>(`${baseUrl}/selectFloor?blockId=${blockId}`, { withCredentials: true });
+  }
+
+  getRooms(floorNo: number): Observable<Room[]> {
+    return this.http.get<Room[]>(`${baseUrl}/selectRoom?floorNo=${floorNo}`, { withCredentials: true });
+  }
+
+  getSubjects(): Observable<Subject[]> {
+    return this.http.get<Subject[]>(`${baseUrl}/selectSubject`, { withCredentials: true });
+  }
+
+  addToTimetable(): Observable<TimeTableAddDTO> {
+    return this.http.get<TimeTableAddDTO>(`${baseUrl}/add`, { withCredentials: true });
+  }
+
+  createTimetable(): Observable<string> {
+    return this.http.post<string>(`${baseUrl}/createTimeTable`, {}, { withCredentials: true });
   }
 }
