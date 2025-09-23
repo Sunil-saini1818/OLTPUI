@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CoreRoutingModule } from './core-routing.module';
 import { CoreComponent } from './core.component';
 import { CreateAreaComponent } from './components/create-area/create-area.component';
@@ -31,6 +31,7 @@ import { TimetableXGeneratorComponent } from './components/timetable-xgenerator/
 import { RemoveTimetableComponent } from './components/remove-timetable/remove-timetable.component';
 import { UpdateTimetableComponent } from './components/update-timetable/update-timetable.component';
 import { UpdateSubjectAttendanceComponent } from './components/update-subject-attendance/update-subject-attendance.component';
+
 
 
 
@@ -70,6 +71,7 @@ import { UpdateSubjectAttendanceComponent } from './components/update-subject-at
     MatTabsModule,
     MatTableModule,
     RouterModule,
+    FormsModule,
 
   ]
 })

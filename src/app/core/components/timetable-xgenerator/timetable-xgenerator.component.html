@@ -1,1 +1,94 @@
-<p>timetable-xgenerator works!</p>
+<div class="container">
+  <h2>Timetable x Generator</h2>
+  <p>Create timetable by selecting/entering following data items:</p>
+
+  <div class="form-group">
+    <label>Select A Day:</label>
+    <select [(ngModel)]="selectedDay" (change)="onTimeOrDayChange()">
+      <option *ngFor="let day of days" [value]="day.value">{{day.label}}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Enter Start Time:</label>
+    <input type="time" [(ngModel)]="startTime" (change)="onTimeOrDayChange()">
+  </div>
+
+  <div class="form-group">
+    <label>Enter End Time:</label>
+    <input type="time" [(ngModel)]="endTime" (change)="onTimeOrDayChange()">
+    <span class="message" *ngIf="msgt">{{ msgt }}</span>
+  </div>
+
+  <div class="form-group">
+    <label>Select Faculty Member:</label>
+    <select [(ngModel)]="selectedFacultyId" (change)="onFacultyChange()">
+      <option value="">Select Faculty</option>
+      <option *ngFor="let faculty of faculties" [value]="faculty.facultyId">{{faculty.facultyName}}</option>
+    </select>
+    <span class="message" *ngIf="msgf">{{ msgf }}</span>
+  </div>
+
+  <div class="form-group">
+    <label>Select Block:</label>
+    <select [(ngModel)]="selectedBlockId" (change)="onBlockChange()">
+      <option value="">Select Block</option>
+      <option *ngFor="let block of blocks" [value]="block.blockId">{{block.blockName}}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Select Floor:</label>
+    <select [(ngModel)]="selectedFloorNo" (change)="onFloorChange()">
+      <option value="">Select Floor</option>
+      <option *ngFor="let floor of floors" [value]="floor.floorNo">{{floor.floorName}}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Select Room:</label>
+    <select [(ngModel)]="selectedRoomId" (change)="onRoomChange()">
+      <option value="">Select Room</option>
+      <option *ngFor="let room of rooms" [value]="room.roomId">{{room.roomNo}}</option>
+    </select>
+    <span class="message" *ngIf="msgr">{{ msgr }}</span>
+  </div>
+
+  <div class="form-group">
+    <label>Select Subject:</label>
+    <select [(ngModel)]="selectedSubjectId">
+      <option value="">Select Subject</option>
+      <option *ngFor="let subject of subjects" [value]="subject.value">{{subject.label}}</option>
+    </select>
+  </div>
+
+  <button (click)="addToTimetable()" [disabled]="msgt !== 'ALLOWED' || msgf !== 'ALLOWED' || msgr !== 'ALLOWED'">Add</button>
+
+  <h3>Generated Timetable</h3>
+  <table *ngIf="ltime.length > 0">
+    <thead>
+      <tr>
+        <th>Lecture Time</th>
+        <th>Monday</th>
+        <th>Tuesday</th>
+        <th>Wednesday</th>
+        <th>Thursday</th>
+        <th>Friday</th>
+        <th>Saturday</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let time of ltime">
+        <td [innerHTML]="time"></td>
+        <td [innerHTML]="getEntryForTimeAndDay(time, mondayList)"></td>
+        <td [innerHTML]="getEntryForTimeAndDay(time, tuesdayList)"></td>
+        <td [innerHTML]="getEntryForTimeAndDay(time, wednesdayList)"></td>
+        <td [innerHTML]="getEntryForTimeAndDay(time, thursdayList)"></td>
+        <td [innerHTML]="getEntryForTimeAndDay(time, fridayList)"></td>
+        <td [innerHTML]="getEntryForTimeAndDay(time, saturdayList)"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button (click)="submitTimetable()">Create Timetable</button>
+</div>
