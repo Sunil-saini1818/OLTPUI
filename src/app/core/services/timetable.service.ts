@@ -122,12 +122,12 @@ export class TimetableService {
     return this.http.get<Room[]>(`${baseUrl}/selectRoom?floorNo=${floorNo}`, { withCredentials: true });
   }
 
-  getSubjects(): Observable<Subject[]> {
-    return this.http.get<Subject[]>(`${baseUrl}/selectSubject`, { withCredentials: true });
+  getSubjects(roomId: number): Observable<Subject[]> {
+    return this.http.get<Subject[]>(`${baseUrl}/selectSubject?roomId=${roomId}`, { withCredentials: true });
   }
 
-  addToTimetable(): Observable<TimeTableAddDTO> {
-    return this.http.get<TimeTableAddDTO>(`${baseUrl}/add`, { withCredentials: true });
+  addToTimetable(subjectId:string): Observable<TimeTableAddDTO> {
+    return this.http.get<TimeTableAddDTO>(`${baseUrl}/add?subjectId=${subjectId}`, { withCredentials: true });
   }
 
   createTimetable(): Observable<string> {

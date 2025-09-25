@@ -59,7 +59,6 @@ export class TimetableXGeneratorComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadFaculties();
-    this.loadSubjects();
   }
 
   loadFaculties(): void {
@@ -102,7 +101,11 @@ export class TimetableXGeneratorComponent implements OnInit {
   onRoomChange(): void {
     if (this.selectedRoomId !== null) {
       // Call getMsgr after room selection
+      
       this.checkMsgr();
+      this.timetableService.getSubjects(this.selectedRoomId).subscribe(data => {
+        this.subjects = data;
+      });
     }
   }
 
@@ -113,11 +116,11 @@ export class TimetableXGeneratorComponent implements OnInit {
     }
   }
 
-  loadSubjects(): void {
-    this.timetableService.getSubjects().subscribe(data => {
-      this.subjects = data;
-    });
-  }
+  // loadSubjects(): void {
+  //   this.timetableService.getSubjects(7).subscribe(data => {
+  //     this.subjects = data;
+  //   });
+  // }
 
   checkMsgt(): void {
     this.timetableService.getMsgt(this.selectedDay.toString(), this.startTime, this.endTime).subscribe(response => {
@@ -145,7 +148,7 @@ export class TimetableXGeneratorComponent implements OnInit {
 
   addToTimetable(): void {
     if (this.msgt === 'ALLOWED' && this.msgf === 'ALLOWED' && this.msgr === 'ALLOWED') {
-      this.timetableService.addToTimetable().subscribe(data => {
+      this.timetableService.addToTimetable(this.selectedSubjectId).subscribe(data => {
         this.updateTimetableDisplay(data);
         // Reset messages after add
         this.msgt = '';
