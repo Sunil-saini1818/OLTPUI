@@ -131,6 +131,38 @@ export class TimetableService {
   }
 
   createTimetable(): Observable<string> {
-    return this.http.post<string>(`${baseUrl}/createTimeTable`, {}, { withCredentials: true });
+    return this.http.post<string>(`${baseUrl}/createTimeTable`, {}, { withCredentials: true ,responseType: 'text' as 'json'});
+  }
+
+  getTimetable(): Observable<any> {
+    return this.http.get<any>(`${baseUrl}/getTimeTable`, { withCredentials: true });
+  }
+
+  removeMonday(row: number): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/monday/action?row=${row}`, { withCredentials: true, responseType: 'text' as 'json' });
+  }
+
+  removeTuesday(row: number): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/tuesday/action?row=${row}`, { withCredentials: true, responseType: 'text' as 'json' });
+  }
+
+  removeWednesday(row: number): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/wednesday/action?row=${row}`, { withCredentials: true, responseType: 'text' as 'json' });
+  }
+
+  removeThursday(row: number): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/thursday/action?row=${row}`, { withCredentials: true, responseType: 'text' as 'json' });
+  }
+
+  removeFriday(row: number): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/friday/action?row=${row}`, { withCredentials: true, responseType: 'text' as 'json' });
+  }
+
+  removeSaturday(row: number): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/saturday/action?row=${row}`, { withCredentials: true, responseType: 'text' as 'json' });
+  }
+
+  submitRemove(): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/removeTimeTable`, { withCredentials: true, responseType: 'text' as 'json' });
   }
 }
