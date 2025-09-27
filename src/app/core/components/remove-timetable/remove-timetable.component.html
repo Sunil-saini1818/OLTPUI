@@ -1,1 +1,31 @@
-<p>remove-timetable works!</p>
+<div class="container">
+  <h2>Remove Timetable</h2>
+  <span class="message" *ngIf="msg" [innerHTML]="msg" style="color: red; font-family: Verdana, sans-serif; font-size: 12pt;"></span>
+
+  <table *ngIf="ltime.length > 0" border="2" cellpadding="2" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Lecture Time</th>
+        <th>Monday</th>
+        <th>Tuesday</th>
+        <th>Wednesday</th>
+        <th>Thursday</th>
+        <th>Friday</th>
+        <th>Saturday</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let time of ltime">
+        <td [innerHTML]="time"></td>
+        <td (click)="remove('monday', time)" [innerHTML]="getEntryForTimeAndDay(time, mondayList)" style="text-align: center; vertical-align: middle;"></td>
+        <td (click)="remove('tuesday', time)" [innerHTML]="getEntryForTimeAndDay(time, tuesdayList)" style="text-align: center; vertical-align: middle;"></td>
+        <td (click)="remove('wednesday', time)" [innerHTML]="getEntryForTimeAndDay(time, wednesdayList)" style="text-align: center; vertical-align: middle;"></td>
+        <td (click)="remove('thursday', time)" [innerHTML]="getEntryForTimeAndDay(time, thursdayList)" style="text-align: center; vertical-align: middle;"></td>
+        <td (click)="remove('friday', time)" [innerHTML]="getEntryForTimeAndDay(time, fridayList)" style="text-align: center; vertical-align: middle;"></td>
+        <td (click)="remove('saturday', time)" [innerHTML]="getEntryForTimeAndDay(time, saturdayList)" style="text-align: center; vertical-align: middle;"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button (click)="submit()">Submit</button>
+</div>

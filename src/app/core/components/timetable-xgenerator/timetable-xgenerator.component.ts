@@ -1,14 +1,47 @@
 import { Component, OnInit } from '@angular/core';
 import { TimetableService } from '../../services/timetable.service';
 
+interface RoomId {
+  roomId: number;
+  roomNo: string;
+  floorNum: number;
+}
+
+interface BatchSemId {
+  batchSemId: number;
+}
+
+interface SectionId {
+  sectionId: number;
+  section: string;
+}
+
+interface FacultyId {
+  empId: string;
+}
+
+interface SubjectId {
+  collegeCourseId: string;
+}
+
+interface CollegeId {
+  collegeId: string;
+}
+
 interface TimetableEntry {
-  startTime: string; // Assuming string for simplicity, e.g., 'HH:mm'
-  endTime: string;
+  lectureId: number;
   dayOfWeek: number;
-  facultyId: { empId: string; firstName?: string };
-  roomId: { roomId: number; roomNo: string };
-  subjectId: { collegeCourseId: string; courseId: { courseName: string } };
-  // Add other fields as needed based on backend
+  startTime: string | null;
+  endTime: string | null;
+  counter: number;
+  status: string | null;
+  roomId: RoomId;
+  batchSemId: BatchSemId | null;
+  sectionId: SectionId | null;
+  facultyId: FacultyId | null;
+  subjectId: SubjectId | null;
+  groupName: string | null;
+  collegeId: CollegeId | null;
 }
 
 @Component({
@@ -55,6 +88,9 @@ export class TimetableXGeneratorComponent implements OnInit {
     { value: 6, label: 'Saturday' }
   ];
 
+  facultyNames: Map<string, string> = new Map();
+  subjectNames: Map<string, string> = new Map();
+
   constructor(private timetableService: TimetableService) {}
 
   ngOnInit(): void {
@@ -64,6 +100,7 @@ export class TimetableXGeneratorComponent implements OnInit {
   loadFaculties(): void {
     this.timetableService.getFaculties().subscribe(data => {
       this.faculties = data;
+      data.forEach((f: any) => this.facultyNames.set(f.facultyId, f.facultyName));
     });
   }
 
@@ -101,10 +138,10 @@ export class TimetableXGeneratorComponent implements OnInit {
   onRoomChange(): void {
     if (this.selectedRoomId !== null) {
       // Call getMsgr after room selection
-      
       this.checkMsgr();
       this.timetableService.getSubjects(this.selectedRoomId).subscribe(data => {
         this.subjects = data;
+        data.forEach((s: any) => this.subjectNames.set(s.value, s.label));
       });
     }
   }
@@ -115,12 +152,6 @@ export class TimetableXGeneratorComponent implements OnInit {
       this.checkMsgt();
     }
   }
-
-  // loadSubjects(): void {
-  //   this.timetableService.getSubjects(7).subscribe(data => {
-  //     this.subjects = data;
-  //   });
-  // }
 
   checkMsgt(): void {
     this.timetableService.getMsgt(this.selectedDay.toString(), this.startTime, this.endTime).subscribe(response => {
@@ -150,7 +181,19 @@ export class TimetableXGeneratorComponent implements OnInit {
     if (this.msgt === 'ALLOWED' && this.msgf === 'ALLOWED' && this.msgr === 'ALLOWED') {
       this.timetableService.addToTimetable(this.selectedSubjectId).subscribe(data => {
         this.updateTimetableDisplay(data);
-        // Reset messages after add
+        // Reset selections and messages after add
+        this.selectedFacultyId = '';
+        this.selectedBlockId = null;
+        this.selectedFloorNo = null;
+        this.selectedRoomId = null;
+        this.selectedSubjectId = '';
+        this.selectedDay = 1;
+        this.startTime = '';
+        this.endTime = '';
+        this.blocks = [];
+        this.floors = [];
+        this.rooms = [];
+        this.subjects = [];
         this.msgt = '';
         this.msgf = '';
         this.msgr = '';
@@ -171,25 +214,40 @@ export class TimetableXGeneratorComponent implements OnInit {
   }
 
   updateTimetableDisplay(dto: any): void {
-    this.ltime = dto.ltime;
-    this.mondayList = dto.Mondaylist;
-    this.tuesdayList = dto.Tuesdaylist;
-    this.wednesdayList = dto.Wednesdaylist;
-    this.thursdayList = dto.Thursdaylist;
-    this.fridayList = dto.Fridaylist;
-    this.saturdayList = dto.Saturdaylist;
+    this.mondayList = dto.mondaylist.filter((e: TimetableEntry) => e.startTime !== null);
+    this.tuesdayList = dto.tuesdaylist.filter((e: TimetableEntry) => e.startTime !== null);
+    this.wednesdayList = dto.wednesdaylist.filter((e: TimetableEntry) => e.startTime !== null);
+    this.thursdayList = dto.thursdaylist.filter((e: TimetableEntry) => e.startTime !== null);
+    this.fridayList = dto.fridaylist.filter((e: TimetableEntry) => e.startTime !== null);
+    this.saturdayList = dto.saturdaylist.filter((e: TimetableEntry) => e.startTime !== null);
+
+    const timeSet = new Set<string>();
+    [this.mondayList, this.tuesdayList, this.wednesdayList, this.thursdayList, this.fridayList, this.saturdayList].forEach(list => {
+      list.forEach((e: TimetableEntry) => {
+        if (e.startTime && e.endTime) {
+          timeSet.add(`${e.startTime}--${e.endTime}`);
+        }
+      });
+    });
+    this.ltime = Array.from(timeSet).sort((a, b) => {
+      const startA = a.split('--')[0];
+      const startB = b.split('--')[0];
+      return startA.localeCompare(startB);
+    });
   }
 
   // Helper to get entry for a time slot and day
   getEntryForTimeAndDay(time: string, dayList: TimetableEntry[]): string {
     const [start, end] = time.split('--');
     const entry = dayList.find(e => e.startTime === start && e.endTime === end);
-    if (entry) {
-      if (entry.subjectId.courseId.courseName === 'FREE') {
-        return 'FREE';
-      }
-      return `${entry.subjectId.courseId.courseName}<br>${entry.facultyId.firstName}<br>${entry.roomId.roomNo}`;
+    if (!entry) {
+      return 'FREE';
     }
-    return '';
+    const courseId = entry.subjectId?.collegeCourseId || '';
+    const courseName = this.subjectNames.get(courseId) || courseId;
+    const empId = entry.facultyId?.empId || '';
+    const firstName = this.facultyNames.get(empId) || empId;
+    const roomNo = entry.roomId?.roomNo || '';
+    return `${courseName}<br>${firstName}<br>${roomNo}`;
   }
 }
