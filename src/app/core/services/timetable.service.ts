@@ -165,4 +165,25 @@ export class TimetableService {
   submitRemove(): Observable<string> {
     return this.http.get<string>(`${baseUrl}/removeTimeTable`, { withCredentials: true, responseType: 'text' as 'json' });
   }
+  getPreviousTimetable(): Observable<any> {
+    return this.http.get<any>(`${baseUrl}/getpreviousTimeTable`,{ withCredentials: true});
+  }
+
+  selectDay(day: string, row: number): Observable<string> {
+    return this.http.get<string>(`${baseUrl}/${day}/update`, {withCredentials: true,
+      params: { row: row.toString() }
+    });
+  }
+
+  swap(): Observable<string> {
+    return this.http.post<string>(`${baseUrl}/swap`, {withCredentials: true});
+  }
+
+  clearT1(): Observable<string> {
+    return this.http.post<string>(`${baseUrl}/clearT1`, {withCredentials: true});  // Assume endpoint exists based on JSF logic
+  }
+
+  clearT2(): Observable<string> {
+    return this.http.post<string>(`${baseUrl}/clearT2`, {withCredentials: true});  // Assume endpoint exists based on JSF logic
+  }
 }

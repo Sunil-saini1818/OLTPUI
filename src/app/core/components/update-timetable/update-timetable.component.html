@@ -1,1 +1,119 @@
-<p>update-timetable works!</p>
+<!-- update-timetable.component.html -->
+<div class="container">
+  <p class="message" *ngIf="msg">{{ msg }}</p>
+
+  <mat-table [dataSource]="dataSource" class="mat-elevation-z8 timetable-table">
+    <!-- Time Column -->
+    <ng-container matColumnDef="time">
+      <mat-header-cell *matHeaderCellDef>Lecture No.</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.time }}</mat-cell>
+    </ng-container>
+
+    <!-- Monday Column -->
+    <ng-container matColumnDef="monday">
+      <mat-header-cell *matHeaderCellDef>Monday</mat-header-cell>
+      <mat-cell *matCellDef="let row; let i = index" (click)="select('monday', i)" class="clickable-cell">
+        <div *ngIf="row.monday" class="lecture-info">
+          {{ row.monday.subjectId?.collegeCourseId || '' }}<br>
+          {{ row.monday.facultyId?.empId || '' }}<br>
+          {{ row.monday.roomId?.roomNo || '' }}
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Tuesday Column -->
+    <ng-container matColumnDef="tuesday">
+      <mat-header-cell *matHeaderCellDef>Tuesday</mat-header-cell>
+      <mat-cell *matCellDef="let row; let i = index" (click)="select('tuesday', i)" class="clickable-cell">
+        <div *ngIf="row.tuesday" class="lecture-info">
+          {{ row.tuesday.subjectId?.collegeCourseId || '' }}<br>
+          {{ row.tuesday.facultyId?.empId || '' }}<br>
+          {{ row.tuesday.roomId?.roomNo || '' }}
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Wednesday Column -->
+    <ng-container matColumnDef="wednesday">
+      <mat-header-cell *matHeaderCellDef>Wednesday</mat-header-cell>
+      <mat-cell *matCellDef="let row; let i = index" (click)="select('wednesday', i)" class="clickable-cell">
+        <div *ngIf="row.wednesday" class="lecture-info">
+          {{ row.wednesday.subjectId?.collegeCourseId || '' }}<br>
+          {{ row.wednesday.facultyId?.empId || '' }}<br>
+          {{ row.wednesday.roomId?.roomNo || '' }}
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Thursday Column -->
+    <ng-container matColumnDef="thursday">
+      <mat-header-cell *matHeaderCellDef>Thursday</mat-header-cell>
+      <mat-cell *matCellDef="let row; let i = index" (click)="select('thursday', i)" class="clickable-cell">
+        <div *ngIf="row.thursday" class="lecture-info">
+          {{ row.thursday.subjectId?.collegeCourseId || '' }}<br>
+          {{ row.thursday.facultyId?.empId || '' }}<br>
+          {{ row.thursday.roomId?.roomNo || '' }}
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Friday Column -->
+    <ng-container matColumnDef="friday">
+      <mat-header-cell *matHeaderCellDef>Friday</mat-header-cell>
+      <mat-cell *matCellDef="let row; let i = index" (click)="select('friday', i)" class="clickable-cell">
+        <div *ngIf="row.friday" class="lecture-info">
+          {{ row.friday.subjectId?.collegeCourseId || '' }}<br>
+          {{ row.friday.facultyId?.empId || '' }}<br>
+          {{ row.friday.roomId?.roomNo || '' }}
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Saturday Column -->
+    <ng-container matColumnDef="saturday">
+      <mat-header-cell *matHeaderCellDef>Saturday</mat-header-cell>
+      <mat-cell *matCellDef="let row; let i = index" (click)="select('saturday', i)" class="clickable-cell">
+        <div *ngIf="row.saturday" class="lecture-info">
+          {{ row.saturday.subjectId?.collegeCourseId || '' }}<br>
+          {{ row.saturday.facultyId?.empId || '' }}<br>
+          {{ row.saturday.roomId?.roomNo || '' }}
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
+
+  <div class="centered-section">
+  <div class="swap-container">
+    <mat-card *ngIf="t1" class="swap-card">
+      <mat-card-header>
+        <mat-card-title>{{ t1time }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        {{ t1.subjectId.collegeCourseId || '' }}<br>
+        {{ t1.facultyId.empId || '' }}<br>
+        {{ t1.roomId.roomNo || '' }}
+      </mat-card-content>
+    </mat-card>
+
+    <button mat-raised-button color="primary" (click)="swap()">&lt;&lt;swap&gt;&gt;</button>
+
+    <mat-card *ngIf="t2" class="swap-card">
+      <mat-card-header>
+        <mat-card-title>{{ t2time }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        {{ t2.subjectId.collegeCourseId || '' }}<br>
+        {{ t2.facultyId.empId || '' }}<br>
+        {{ t2.roomId.roomNo || '' }}
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="clear-buttons">
+    <button mat-button (click)="clearT1()">Clear T1</button>
+    <button mat-button (click)="clearT2()">Clear T2</button>
+  </div>
+</div>
