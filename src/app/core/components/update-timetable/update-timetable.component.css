@@ -1,0 +1,50 @@
+/* update-timetable.component.css */
+.container {
+  padding: 16px;
+}
+
+.message {
+  color: red;
+  font-family: Verdana, sans-serif;
+  font-size: 12pt;
+  margin-bottom: 16px;
+}
+
+.timetable-table {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.clickable-cell {
+  cursor: pointer;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.lecture-info {
+  padding: 8px;
+}
+
+.centered-section {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.swap-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.swap-card {
+  width: 200px;
+  text-align: center;
+}
+
+.clear-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
