@@ -176,8 +176,10 @@ export class TimetableService {
   }
 
   swap(): Observable<string> {
-    return this.http.post<string>(`${baseUrl}/swap`, {withCredentials: true});
-  }
+   return this.http.post(`${baseUrl}/swap`, null, {
+    responseType: 'text', // <-- expect plain text from backend
+    withCredentials: true
+  });}
 
   clearT1(): Observable<string> {
     return this.http.post<string>(`${baseUrl}/clearT1`, {withCredentials: true});  // Assume endpoint exists based on JSF logic
