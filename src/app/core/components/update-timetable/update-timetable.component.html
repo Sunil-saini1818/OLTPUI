@@ -98,7 +98,7 @@
       </mat-card-content>
     </mat-card>
 
-    <button mat-raised-button color="primary" (click)="swap()">&lt;&lt;swap&gt;&gt;</button>
+    <button mat-raised-button color="primary" (click)="swap()">swap</button>
 
     <mat-card *ngIf="t2" class="swap-card">
       <mat-card-header>
@@ -113,7 +113,7 @@
   </div>
 
   <div class="clear-buttons">
-    <button mat-button (click)="clearT1()">Clear T1</button>
     <button mat-button (click)="clearT2()">Clear T2</button>
+    <button mat-button (click)="clearT1()">Clear T1</button>
   </div>
 </div>

@@ -2,6 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { TimetableService } from '../../services/timetable.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 interface Lecture {
   lectureId: number;
@@ -55,7 +56,7 @@ export class UpdateTimetableComponent implements OnInit {
   dataSource: MatTableDataSource<TimetableRow> = new MatTableDataSource<TimetableRow>([]);
   displayedColumns: string[] = ['time', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
-  constructor(private service: TimetableService) {}
+  constructor(private service: TimetableService,private snackBar: MatSnackBar) {}
 
   ngOnInit(): void {
     this.loadData();
@@ -71,10 +72,10 @@ export class UpdateTimetableComponent implements OnInit {
       this.fridaylist = data.fridaylist || [];
       this.saturdaylist = data.saturdaylist || [];
       // Assume backend includes these in the response JSON for display purposes
-      this.t1 = data.t1 || null;
-      this.t1time = data.t1time || '';
-      this.t2 = data.t2 || null;
-      this.t2time = data.t2time || '';
+      // this.t1 = data.t1 || null;
+      // this.t1time = data.t1time || '';
+      // this.t2 = data.t2 || null;
+      // this.t2time = data.t2time || '';
       this.msg = data.msg || '';
 
       const rows: TimetableRow[] = this.ltime.map((time, index) => ({
@@ -87,33 +88,101 @@ export class UpdateTimetableComponent implements OnInit {
         saturday: this.saturdaylist[index] || null
       }));
       this.dataSource.data = rows;
+      
+      
     });
   }
 
   select(day: string, index: number): void {
-    this.service.selectDay(day, index).subscribe(() => {
-      this.loadData();  // Refresh data to reflect session changes (t1/t2)
-    });
+  // Get the selected row from dataSource
+  const row = this.dataSource.data[index];
+  if (!row) return;
+
+  // Get the lecture for the selected day
+  const selectedLecture = row[day as keyof TimetableRow] as Lecture | null;
+
+  if (!selectedLecture) {
+    // No lecture in this cell, ignore or maybe clear selection?
+    return;
   }
+
+  const selectedTime = row.time;
+
+  // Assign to t1 if empty, else to t2 (if the same lecture is selected, maybe clear)
+  if (!this.t1 || (this.t1 && this.t2)) {
+    // If both t1 and t2 are selected, reset and set t1 to new selection
+    this.t1 = selectedLecture;
+    this.t1time = selectedTime;
+    this.t2 = null;
+    this.t2time = '';
+  } else if (!this.t2) {
+    // t1 selected, assign t2
+    // Optional: prevent selecting the same lecture twice
+    if (this.t1.lectureId === selectedLecture.lectureId) {
+      // Same lecture selected, maybe ignore or reset t2
+      return;
+    }
+    this.t2 = selectedLecture;
+    this.t2time = selectedTime;
+  }
+  this.service.selectDay(day, index).subscribe({});
+}
+
 
   swap(): void {
-    if (confirm('Are You Confirm To Swap')) {
-      this.service.swap().subscribe(() => {
-        this.loadData();  // Refresh data after swap
-        // If full page reload is required per user note: window.location.reload();
-      });
-    }
-  }
+  if (confirm('Are You Sure You Want To Swap?')) {
+    this.service.swap().subscribe({
+      next: (res) => {
+        this.snackBar.open(res, 'Close', {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'bottom',
+          panelClass: ['snackbar-success']
+        });
 
-  clearT1(): void {
-    this.service.clearT1().subscribe(() => {
-      this.loadData();
+        this.clearT1();
+        this.clearT2();
+
+        setTimeout(() => {
+          window.location.reload();
+        }, 500);
+      },
+      error: (err) => {
+        console.error('Swap failed', err);
+        this.snackBar.open('Swap failed. Please try again.', 'Close', {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'bottom',
+          panelClass: ['snackbar-error']
+        });
+      }
     });
   }
+}
 
-  clearT2(): void {
-    this.service.clearT2().subscribe(() => {
-      this.loadData();
-    });
-  }
+
+
+
+ clearT1(): void {
+  // clear immediately in UI
+  this.t1 = null;
+  this.t1time = '';
+
+  this.service.clearT1().subscribe(() => {
+    this.loadData(); // reload after clearing
+  });
+}
+
+clearT2(): void {
+  // clear immediately in UI
+  this.t2 = null;
+  this.t2time = '';
+
+  this.service.clearT2().subscribe(() => {
+    this.loadData(); // reload after clearing
+  });
+}
+
+
+
 }
