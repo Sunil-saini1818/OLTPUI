@@ -31,6 +31,8 @@ import { TimetableXGeneratorComponent } from './components/timetable-xgenerator/
 import { RemoveTimetableComponent } from './components/remove-timetable/remove-timetable.component';
 import { UpdateTimetableComponent } from './components/update-timetable/update-timetable.component';
 import { UpdateSubjectAttendanceComponent } from './components/update-subject-attendance/update-subject-attendance.component';
+import { StudentProvisionalRegistrationComponent } from './components/student-provisional-registration/student-provisional-registration.component';
+import { SuccessComponent } from './components/success/success.component';
 
 
 
@@ -54,6 +56,9 @@ import { UpdateSubjectAttendanceComponent } from './components/update-subject-at
     RemoveTimetableComponent,
     UpdateTimetableComponent,
     UpdateSubjectAttendanceComponent,
+    StudentProvisionalRegistrationComponent,
+    SuccessComponent,
+
   ],
   imports: [
     CommonModule,

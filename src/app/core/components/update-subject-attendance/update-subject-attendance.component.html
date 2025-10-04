@@ -1,1 +1,121 @@
-<p>update-subject-attendance works!</p>
+<div class="update-container">
+  <h2>Update Subject Attendance</h2>
+
+  <p *ngIf="msg" class="message">{{ msg }}</p>
+
+  <table class="styled-table">
+  <thead>
+    <tr>
+      <th>Select</th>
+      <th>Time</th>
+      <th>Day</th>
+      <th>Subjects</th>
+      <th>Faculty</th>
+      <th>Room</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let lecture of timetable" 
+        (click)="selectLecture(lecture)" 
+        [class.selected]="lecture === selectedLecture">
+      <td><input type="radio" name="lectureSelect" [checked]="lecture === selectedLecture"></td>
+      <td>{{ lecture.startTime }} - {{ lecture.endTime }}</td>
+      <td>{{ lecture.dayOfWeek }}</td>
+      <td>{{ lecture.subjectId.collegeCourseId }}</td>
+      <td>{{ lecture.facultyId.firstName }} {{ lecture.facultyId.lastName }}</td>
+      <td>{{ lecture.roomId.roomNo }}</td>
+    </tr>
+  </tbody>
+</table>
+
+  <div *ngIf="selectedLecture" class="update-form">
+  <h3>Update for Selected Subject</h3>
+  <form [formGroup]="form">
+    <table class="form-table">
+      <tr>
+        <th>Original Value</th>
+        <th>Changed Value</th>
+      </tr>
+
+      <!-- Day -->
+      <tr>
+        <td>{{selectedLecture.dayOfWeek}}</td>
+        <td>
+          <label class="dropdown-label">Day</label>
+          <select formControlName="day">
+            <option value="1">Monday</option>
+            <option value="2">Tuesday</option>
+            <option value="3">Wednesday</option>
+            <option value="4">Thursday</option>
+            <option value="5">Friday</option>
+            <option value="6">Saturday</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- Time -->
+      <tr>
+        <td>{{selectedLecture.startTime}} to {{selectedLecture.endTime}}</td>
+        <td>
+          <label class="dropdown-label">Time</label>
+          <div class="time-row">
+            <input type="time" formControlName="startTime">
+            <span>to</span>
+            <input type="time" formControlName="endTime">
+          </div>
+        </td>
+      </tr>
+
+      <!-- Faculty -->
+      <tr>
+        <td>{{selectedLecture.facultyId.firstName}} {{selectedLecture.facultyId.lastName}}</td>
+        <td>
+          <label class="dropdown-label">Faculty</label>
+          <select formControlName="facultyId">
+            <option *ngFor="let f of faculties" [value]="f.facultyId">{{ f.facultyName }}</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- Block -->
+      <tr>
+        <td>{{selectedLecture.roomId.blockId.blockName}}</td>
+        <td>
+          <label class="dropdown-label">Block</label>
+          <select formControlName="blockId">
+            <option *ngFor="let b of blocks" [value]="b.blockId">{{ b.blockName }}</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- Floor -->
+      <tr>
+        <td>{{selectedLecture.roomId.floorNum}}</td>
+        <td>
+          <label class="dropdown-label">Floor</label>
+          <select formControlName="floorNo">
+            <option *ngFor="let fl of floors" [value]="fl.floorNo">{{ fl.floorName }}</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- Room -->
+      <tr>
+        <td>{{selectedLecture.roomId.roomNo}}</td>
+        <td>
+          <label class="dropdown-label">Room</label>
+          <select formControlName="roomId">
+            <option *ngFor="let r of rooms" [value]="r.roomId">{{ r.roomNo }}</option>
+          </select>
+        </td>
+      </tr>
+    </table>
+
+    <div class="btn-container">
+      <button type="button" (click)="update()" class="btn-update">Update</button>
+      <button type="button" (click)="checkClash()" class="btn-clash">Check Clash</button>
+    </div>
+  </form>
+</div>
+
+</div>
