@@ -35,6 +35,7 @@ export class TimetableGenerationComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadBranches();
+    // this.timetableService.getFaculties().subscribe(faculties => {});
   }
 
   loadBranches(): void {

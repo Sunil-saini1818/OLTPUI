@@ -17,6 +17,8 @@ import { RemoveTimetableComponent } from './components/remove-timetable/remove-t
 import { UpdateTimetableComponent } from './components/update-timetable/update-timetable.component';
 import { UpdateSubjectAttendanceComponent } from './components/update-subject-attendance/update-subject-attendance.component';
 import { TimetableGenerationComponent } from './components/timetable-generation/timetable-generation.component';
+import { StudentProvisionalRegistrationComponent } from './components/student-provisional-registration/student-provisional-registration.component';
+import { SuccessComponent } from './components/success/success.component';
 
 const routes: Routes = [{ path: '', component: CoreComponent },
   { path: 'createarea', component: CreateAreaComponent },
@@ -35,6 +37,8 @@ const routes: Routes = [{ path: '', component: CoreComponent },
   { path: 'remove-timetable' ,component:RemoveTimetableComponent},
   { path: 'update-timetable' ,component:UpdateTimetableComponent},
   { path: 'update-subject-attendance' ,component:UpdateSubjectAttendanceComponent},
+  {path: 'student-registration' , component: StudentProvisionalRegistrationComponent},
+  { path: 'success', component: SuccessComponent }
 
 
 ];
