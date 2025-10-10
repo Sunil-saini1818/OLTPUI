@@ -19,6 +19,11 @@ import { UpdateSubjectAttendanceComponent } from './components/update-subject-at
 import { TimetableGenerationComponent } from './components/timetable-generation/timetable-generation.component';
 import { StudentProvisionalRegistrationComponent } from './components/student-provisional-registration/student-provisional-registration.component';
 import { SuccessComponent } from './components/success/success.component';
+import { StudentUploadComponent } from './components/student-upload/student-upload.component';
+import { ShowStudentsComponent } from './components/show-students/show-students.component';
+import { StudentListFormatComponent } from './components/student-list-format/student-list-format.component';
+import { BatchListComponent } from './components/batch-list/batch-list.component';
+import { SendStudentListComponent } from './components/send-student-list/send-student-list.component';
 
 const routes: Routes = [{ path: '', component: CoreComponent },
   { path: 'createarea', component: CreateAreaComponent },
@@ -38,8 +43,12 @@ const routes: Routes = [{ path: '', component: CoreComponent },
   { path: 'update-timetable' ,component:UpdateTimetableComponent},
   { path: 'update-subject-attendance' ,component:UpdateSubjectAttendanceComponent},
   {path: 'student-registration' , component: StudentProvisionalRegistrationComponent},
-  { path: 'success', component: SuccessComponent }
-
+  { path: 'success', component: SuccessComponent },
+  { path: 'registration-upload', component: StudentUploadComponent },
+  { path: 'show-students', component: ShowStudentsComponent },
+  { path: 'student-list-format', component: StudentListFormatComponent },
+  { path: 'enrollment-request', component: BatchListComponent },
+  { path: 'send-student-list', component: SendStudentListComponent },
 
 ];
 

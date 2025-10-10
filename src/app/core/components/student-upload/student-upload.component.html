@@ -1,0 +1,46 @@
+<!-- student-upload.component.html -->
+<form (ngSubmit)="onSubmit()">
+  <table>
+    <tr>
+      <td colspan="4" align="center">
+        <label>Student Provisional Registration</label>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <label>Select Branch</label>
+      </td>
+      <td colspan="2">
+        <select name="selectedBranch" [(ngModel)]="selectedBranch" (ngModelChange)="onBranchChange()" required>
+          <option value="">Select Branch</option>
+          <option *ngFor="let branch of branches" [value]="branch.id">{{ branch.name }}</option>
+        </select>
+
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <label>Select Program</label>
+      </td>
+      <td colspan="2">
+        <select name="selectedProgram" [(ngModel)]="selectedProgram" required [disabled]="!selectedBranch">
+          <option value="">Select Program</option>
+          <option *ngFor="let program of programs" [value]="program.id">{{ program.name }}</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <label>Upload List</label>
+      </td>
+      <td>
+        <input type="file" (change)="onFileChange($event)" required />
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4">
+        <button type="submit">Submit</button>
+      </td>
+    </tr>
+  </table>
+</form>

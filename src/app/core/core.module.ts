@@ -33,6 +33,11 @@ import { UpdateTimetableComponent } from './components/update-timetable/update-t
 import { UpdateSubjectAttendanceComponent } from './components/update-subject-attendance/update-subject-attendance.component';
 import { StudentProvisionalRegistrationComponent } from './components/student-provisional-registration/student-provisional-registration.component';
 import { SuccessComponent } from './components/success/success.component';
+import { StudentUploadComponent } from './components/student-upload/student-upload.component';
+import { ShowStudentsComponent } from './components/show-students/show-students.component';
+import { StudentListFormatComponent } from './components/student-list-format/student-list-format.component';
+import { BatchListComponent } from './components/batch-list/batch-list.component';
+import { SendStudentListComponent } from './components/send-student-list/send-student-list.component';
 
 
 
@@ -58,6 +63,11 @@ import { SuccessComponent } from './components/success/success.component';
     UpdateSubjectAttendanceComponent,
     StudentProvisionalRegistrationComponent,
     SuccessComponent,
+    StudentUploadComponent,
+    ShowStudentsComponent,
+    StudentListFormatComponent,
+    BatchListComponent,
+    SendStudentListComponent,
 
   ],
   imports: [
