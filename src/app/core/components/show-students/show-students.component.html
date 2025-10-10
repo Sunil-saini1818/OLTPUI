@@ -1,0 +1,24 @@
+<!-- show-students.component.html -->
+<div>
+  <label>Successfully Uploaded (Please Note These Registration No. With Student Name)</label>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Registration No.</th>
+        <th>Student First Name</th>
+        <th>Student Last Name</th>
+        <th>Father's Name</th>
+        <th>Mother's Name</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>{{ student.regNo }}</td>
+        <td>{{ student.firstName }}</td>
+        <td>{{ student.lastName }}</td>
+        <td>{{ student.fathersName }}</td>
+        <td>{{ student.mothersName }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

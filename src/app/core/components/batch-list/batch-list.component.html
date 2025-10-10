@@ -1,0 +1,20 @@
+<!-- batch-list.component.html (updated) -->
+<div>
+  <label>Enrollment Request</label>
+  <table>
+    <thead>
+      <tr>
+        <th>Batch ID</th>
+        <th>Branch</th>
+        <th>Program</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let batch of batches; let i = index" (click)="onSelectBatch(i + 1)" style="cursor: pointer;">
+        <td>{{ batch.batchId }}</td>
+        <td>{{ batch.branchId.branchName }}</td>
+        <td>{{ batch.mappingId.programId.programName }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

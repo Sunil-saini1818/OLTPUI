@@ -1,0 +1,87 @@
+/* General styling for the form */
+form {
+  width: 60%;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 10px;
+  vertical-align: middle;
+}
+
+label {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #333;
+}
+
+select,
+input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+select:disabled {
+  background-color: #f0f0f0;
+}
+
+button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+/* Styling for header */
+label[for="selectBranch"], label[for="selectProgram"], label[for="uploadList"] {
+  font-size: 1.2rem;
+  color: #4CAF50;
+  text-align: center;
+}
+
+/* Center the form header */
+td[colspan="4"] {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #4CAF50;
+  padding-bottom: 15px;
+}
+
+/* Input fields style */
+input[type="file"] {
+  padding: 6px;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  form {
+    width: 90%;
+  }
+
+  table {
+    width: 100%;
+  }
+}
