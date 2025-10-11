@@ -3,8 +3,8 @@
         <mat-panel-title>Unauth</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Visitor Entry</button>
-        <button mat-button color="primary">Visitor Exit</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/visitor-entry']">Visitor Entry</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/visitor-exit']">Visitor Exit</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -12,8 +12,8 @@
         <mat-panel-title>View</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">View Staff</button>
-        <button mat-button color="primary">View Schedule</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/']">View Staff</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/view-schedule']">View Schedule</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -21,8 +21,8 @@
         <mat-panel-title>Schedule</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Add Schedule</button>
-        <button mat-button color="primary">Edit Schedule</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/add-schedule']">Add Schedule</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/edit-schedule']">Edit Schedule</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -30,8 +30,8 @@
         <mat-panel-title>Auth</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Entry</button>
-        <button mat-button color="primary">Exit</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/enter-auth']">Entry</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/exit-auth']">Exit</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -39,8 +39,8 @@
         <mat-panel-title>Vehile</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Auth Vehicle Entry</button>
-        <button mat-button color="primary">Auth Vehicle Exit</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/auth-vehicle-entry']">Auth Vehicle Entry</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/auth-vehicle-exit']">Auth Vehicle Exit</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -48,7 +48,7 @@
         <mat-panel-title>Report</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Security Notice</button>
-        <button mat-button color="primary">Report to Admin</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/add-notice']">Security Notice</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/sms/submit-report']">Report to Admin</button>
     </div>
 </mat-expansion-panel>

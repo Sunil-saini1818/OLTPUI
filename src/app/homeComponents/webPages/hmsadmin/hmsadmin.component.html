@@ -3,8 +3,8 @@
         <mat-panel-title>Manage Hostel</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Request New Hostel</button>
-        <button mat-button color="primary">View Hostel Details</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/new-hostel']">Request New Hostel</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/hostel-list']">View Hostel Details</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -12,7 +12,7 @@
         <mat-panel-title>Create Floor</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Create Floors Info</button>
+        <button mat-button color="primary"  [routerLink]="['/homeMainConsole/hms/create-floor']">Create Floors Info</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -20,7 +20,7 @@
         <mat-panel-title>Room Allotment</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">View Requests</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/room-requests']">View Requests</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -28,9 +28,9 @@
         <mat-panel-title>Visitor Section</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Visitor Entry</button>
-        <button mat-button color="primary">Visitor Exit</button>
-        <button mat-button color="primary">View Visitor List</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/visitor-entry']">Visitor Entry</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/visitor-exit']">Visitor Exit</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/visitor-list']">View Visitor List</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -38,9 +38,9 @@
         <mat-panel-title>Events</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Organize Event</button>
-        <button mat-button color="primary">View Event List</button>
-        <button mat-button color="primary">View Winner List</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/organize-event']">Organize Event</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/event-list']">View Event List</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/winner-list']">View Winner List</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -48,7 +48,7 @@
         <mat-panel-title>Leave Action</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Approve/Deny Leave</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/leave-approval']">Approve/Deny Leave</button>
     </div>
 </mat-expansion-panel>
 <mat-expansion-panel>
@@ -56,6 +56,6 @@
         <mat-panel-title>Room Shift Action</mat-panel-title>
     </mat-expansion-panel-header>
     <div class="button-group">
-        <button mat-button color="primary">Approve/Deny Room Shift Form</button>
+        <button mat-button color="primary" [routerLink]="['/homeMainConsole/hms/room-shift-approval']">Approve/Deny Room Shift Form</button>
     </div>
 </mat-expansion-panel>

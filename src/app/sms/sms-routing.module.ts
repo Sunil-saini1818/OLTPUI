@@ -28,11 +28,35 @@ import { AuthVehicleEntryComponent } from './components/vehicle/auth-vehicle-ent
 import { AuthVehicleExitComponent } from './components/vehicle/auth-vehicle-exit/auth-vehicle-exit.component';
 
 const routes: Routes = [
-  {
-    path: '',
-    component: SmsComponent,
-    children: [
-      { path: 'visitor-entry', component: VisitorEntryComponent },
+  // {
+    // path: '',
+    // component: SmsComponent,
+    // children: [
+    //   { path: 'visitor-entry', component: VisitorEntryComponent },
+    //   { path: 'visitor-exit', component: VisitorExitComponent },
+    //   { path: 'view-schedule', component: ViewScheduleComponent },
+    //   { path: 'auth-vehicle-entry', component: AuthVehicleEntryComponent },
+    //   { path: 'auth-vehicle-exit', component: AuthVehicleExitComponent },
+    //   { path: 'add-notice', component: AddNoticeComponent },
+    //   { path: 'enter-auth', component: EnterAuthComponent },
+    //   { path: 'exit-auth', component: ExitAuthComponent },
+    //   {path:'add-notice', component:AddNoticeComponent},
+    //    { path: 'reg-vehicle-entry', component: RegVehicleEntryComponent },
+    //     { path: 'visitor-vehicle-entry', component: VisitorVehicleEntryComponent },
+    //     { path: 'visitor-vehicle-exit', component: VisitorVehicleExitComponent },
+    //      { path: 'reg-vehicle-exit', component: RegVehicleExitComponent },
+    //      { path: 'timings', component: TimingsComponent },
+         
+    //      { path: 'add-schedule',component: AddScheduleComponent},
+    //       { path: 'edit-schedule',component: EditScheduleComponent},
+         
+    //      { path: 'submit-report', component: SubmitReportComponent },
+    //        { path: 'edit-report', component: EditReportComponent },
+    //   { path: '', redirectTo: 'visitor-entry', pathMatch: 'full' },
+    //   { path: '**', redirectTo: 'visitor-entry' }
+    // ]
+  // }
+  { path: 'visitor-entry', component: VisitorEntryComponent },
       { path: 'visitor-exit', component: VisitorExitComponent },
       { path: 'view-schedule', component: ViewScheduleComponent },
       { path: 'auth-vehicle-entry', component: AuthVehicleEntryComponent },
@@ -52,10 +76,6 @@ const routes: Routes = [
          
          { path: 'submit-report', component: SubmitReportComponent },
            { path: 'edit-report', component: EditReportComponent },
-      { path: '', redirectTo: 'visitor-entry', pathMatch: 'full' },
-      { path: '**', redirectTo: 'visitor-entry' }
-    ]
-  }
 ];
 
 @NgModule({
