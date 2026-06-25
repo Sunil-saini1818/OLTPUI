@@ -12,7 +12,7 @@ export interface BuiltUpAreaData {
   administrativeArea: number;
   amenitiesArea: number;
   circulationArea: number;
-  collegeId: CollegeId;
+  collegeId: CollegeId; 
 }
 
 @Injectable({
@@ -23,8 +23,16 @@ export class BuiltupareaService {
   constructor(private http: HttpClient) {}
 
 getCollegeBuildAreaByCollegeId(collegeId: string): Observable<BuiltUpAreaData[]> {
-  return this.http.get<BuiltUpAreaData[]>(`${baseUrl}/admin/collegeBuildAreaa/${collegeId}`);
+  return this.http.get<BuiltUpAreaData[]>(`${baseUrl}/admin/collegeBuildArea/${collegeId}`);
 }
+// getCollegeBuildAreaByBaId(
+//     collegeBaId: string
+// ): Observable<BuiltUpAreaData> {
+
+//   return this.http.get<BuiltUpAreaData>(
+//     `${baseUrl}/admin/collegeBuildAreaByBaId/${collegeBaId}`
+//   );
+// }
 
 
 }

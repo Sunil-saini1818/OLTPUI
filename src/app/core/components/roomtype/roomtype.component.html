@@ -1,8 +1,14 @@
 <!-- room-type.component.html -->
 
-<h2>Create Room Type</h2>
+<div class="container">
 
-<form [formGroup]="roomTypeForm" (ngSubmit)="onSubmit()">
+  <h2>Create Room Type</h2>
+
+  <div *ngIf="statusMessage" class="success-message">
+    {{ statusMessage }}
+  </div>
+
+  <form [formGroup]="roomTypeForm" (ngSubmit)="onSubmit()">
   <mat-form-field appearance="fill" class="full-width">
     <mat-label>Area Type</mat-label>
     <mat-select formControlName="areaType" required>
@@ -28,3 +34,4 @@
     Create Room
   </button>
 </form>
+</div>

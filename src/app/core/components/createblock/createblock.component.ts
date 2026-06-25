@@ -9,8 +9,8 @@ import { CreateblockService, Block } from '../../services/createblock.service';
 })
 export class CreateblockComponent {
 
- n!:number;
- blockForm!: FormGroup;
+  n!: number;
+  blockForm!: FormGroup;
   statusMessage: string = '';
   locations: string[] = [
     'EAST', 'WEST', 'NORTH', 'SOUTH',
@@ -18,7 +18,7 @@ export class CreateblockComponent {
     'SOUTH-EAST', 'SOUTH-WEST'
   ];
 
-  constructor(private fb: FormBuilder,private blockService: CreateblockService) {}
+  constructor(private fb: FormBuilder, private blockService: CreateblockService) { }
 
 
   ngOnInit(): void {
@@ -28,20 +28,30 @@ export class CreateblockComponent {
       carpetArea: ['', [Validators.required, Validators.min(1)]],
       noOfFloor: ['', [Validators.required, Validators.min(1)]],
       roomsPerFloor: ['', [Validators.required, Validators.min(1)]],
-      collegeId:{
-        collegeId:'skit'
-      },
-      blockId:179
+      collegeId: this.fb.group({
+        collegeId: ['skit']
+      })
     });
   }
 
- onSubmit(): void {
+  onSubmit(): void {
     if (this.blockForm.valid) {
       const block: Block = this.blockForm.value;
       this.blockService.createBlock(block).subscribe({
         next: (response) => {
-          this.statusMessage = response;
+          
+          this.statusMessage = 'Block data saved successfully!';
+
           this.blockForm.reset();
+
+          this.blockForm.patchValue({
+            collegeId: {
+              collegeId: 'skit'
+            }
+          });
+          setTimeout(() => {
+            this.statusMessage = '';
+            }, 3000);
         },
         error: (err) => {
           this.statusMessage = 'Failed to create block. Please try again.';

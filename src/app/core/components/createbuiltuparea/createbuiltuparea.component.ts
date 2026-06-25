@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import {AreaService,Area} from '../../services/area.service';
+import { AreaService, Area } from '../../services/area.service';
 @Component({
   selector: 'app-createbuiltuparea',
   templateUrl: './createbuiltuparea.component.html',
@@ -17,10 +17,10 @@ export class CreatebuiltupareaComponent {
       administrativeArea: [null, [Validators.required, Validators.min(0)]],
       amenitiesArea: [null, [Validators.required, Validators.min(0)]],
       circulationArea: [null, [Validators.required, Validators.min(0)]],
-      collegeId:{
-        collegeId:'skit'
-      },
-       collegeBaId:'15'
+
+      collegeId: this.fb.group({
+        collegeId: ['skit']
+      })
     });
   }
 
@@ -30,9 +30,14 @@ export class CreatebuiltupareaComponent {
 
       this.areaService.createArea(areaData).subscribe({
         next: (response) => {
-           this.successMessage = 'Area data saved successfully!';
+          this.successMessage = 'Area data saved successfully!';
           this.errorMessage = null;
           this.areaForm.reset();
+          this.areaForm.patchValue({
+            collegeId: {
+              collegeId: 'skit'
+            }
+          });
         },
         error: (error) => {
           console.error('Error creating area:', error);

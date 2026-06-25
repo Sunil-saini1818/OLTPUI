@@ -57,5 +57,4 @@ loadBuiltUpAreaData(): void {
   });
 }
 
-
 }

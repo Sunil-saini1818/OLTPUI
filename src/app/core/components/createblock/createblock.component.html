@@ -1,6 +1,8 @@
 <div class="create-block-container">
   <h2>Create Block</h2>
-
+   <div *ngIf="statusMessage" class="success-message">
+    {{ statusMessage }}
+  </div>
   <form [formGroup]="blockForm" (ngSubmit)="onSubmit()">
     <mat-card class="form-card">
 
@@ -37,7 +39,7 @@
         Create Block
       </button>
 
-      <p class="status-message" *ngIf="statusMessage">{{ statusMessage }}</p>
+    
     </mat-card>
   </form>
 </div>

@@ -21,6 +21,12 @@ export class AreaService {
     responseType: 'text' as 'json'  // Force text parsing
   });
 }
+  getCollegeBuildAreaByBaId(collegeBaId: string): Observable<any> {
+  return this.http.get<any>(
+    `${baseUrl}/admin/collegeBuildAreaByBaId/${collegeBaId}`
+  );
+}
+
 
 
 }
