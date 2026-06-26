@@ -23,6 +23,18 @@ export class CreatebuiltupareaComponent {
       })
     });
   }
+  get formProgress(): number {
+
+  let progress = 0;
+
+  if (this.areaForm.get('instructionalArea')?.value) progress += 25;
+  if (this.areaForm.get('administrativeArea')?.value) progress += 25;
+  if (this.areaForm.get('amenitiesArea')?.value) progress += 25;
+  if (this.areaForm.get('circulationArea')?.value) progress += 25;
+
+  return progress;
+
+}
 
   onSubmit(): void {
     if (this.areaForm.valid) {

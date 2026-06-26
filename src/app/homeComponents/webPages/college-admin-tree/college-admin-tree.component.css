@@ -1,5 +1,26 @@
 .button-group {
-  padding: 0 16px 16px; /* Add bottom padding for breathing space */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.menu-btn {
+
+  justify-content: flex-start;
+
+  height: 45px;
+
+  border-radius: 10px;
+
+  font-size: 15px;
+
+  font-weight: 500;
+
+  transition: all .3s ease;
+
+  box-shadow: 0 2px 5px rgba(0,0,0,.08);
+
 }
 
 .button-group button {
@@ -8,4 +29,32 @@
   margin-bottom: 8px;
   box-sizing: border-box; /* ensures padding and border are included in width */
   text-align: left; /* optional: align button text to left */
+}
+.blue-theme{
+
+    background:#E3F2FD;
+
+    color:#1565C0;
+
+}
+.green-theme{
+
+    background:#E8F5E9;
+
+    color:#2E7D32;
+
+}
+.menu-btn:hover{
+
+    transform:translateX(5px);
+
+    box-shadow:0 5px 12px rgba(0,0,0,.15);
+
+}
+.active-menu{
+
+    background:#673AB7 !important;
+
+    color:white !important;
+
 }

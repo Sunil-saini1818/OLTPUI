@@ -1,37 +1,191 @@
-<!-- room-type.component.html -->
+<div class="page-container">
 
-<div class="container">
+  <!-- Header -->
 
-  <h2>Create Room Type</h2>
+  <mat-card class="header-card">
+
+    <div class="header-left">
+
+      <div class="header-icon">
+        <mat-icon>meeting_room</mat-icon>
+      </div>
+
+      <div>
+        <h1>Create Room Type</h1>
+        <p>Create room categories for different institutional areas.</p>
+      </div>
+
+    </div>
+
+  </mat-card>
+
+  <!-- Success -->
 
   <div *ngIf="statusMessage" class="success-message">
-    {{ statusMessage }}
+
+    <mat-icon>check_circle</mat-icon>
+
+    {{statusMessage}}
+
   </div>
 
-  <form [formGroup]="roomTypeForm" (ngSubmit)="onSubmit()">
-  <mat-form-field appearance="fill" class="full-width">
-    <mat-label>Area Type</mat-label>
-    <mat-select formControlName="areaType" required>
-      <mat-option value="Instructional Area">Instructional Area</mat-option>
-      <mat-option value="Administrative Area">Administrative Area</mat-option>
-      <mat-option value="Amenities Area">Amenities Area</mat-option>
-      <mat-option value="Access and Circulation Area">Access and Circulation Area</mat-option>
-    </mat-select>
-    <mat-error *ngIf="roomTypeForm.controls['areaType'].hasError('required')">
-      Area Type is required
-    </mat-error>
-  </mat-form-field>
+  <form [formGroup]="roomTypeForm"
+        (ngSubmit)="onSubmit()">
 
-  <mat-form-field appearance="fill" class="full-width">
-    <mat-label>Room Type</mat-label>
-    <input matInput formControlName="roomType" placeholder="Enter room type" required />
-    <mat-error *ngIf="roomTypeForm.controls['roomType'].hasError('required')">
-      Room Type is required
-    </mat-error>
-  </mat-form-field>
+    <div class="content-grid">
 
-  <button mat-raised-button color="primary" type="submit" [disabled]="roomTypeForm.invalid">
-    Create Room
-  </button>
-</form>
+      <!-- LEFT -->
+
+      <mat-card class="form-card">
+
+        <div class="section-title">
+
+          <mat-icon>edit_note</mat-icon>
+
+          Room Information
+
+        </div>
+
+        <div class="form-grid">
+
+          <!-- Area Type -->
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>Area Type</mat-label>
+
+            <mat-icon matPrefix>domain</mat-icon>
+
+            <mat-select formControlName="areaType">
+
+              <mat-option value="Instructional Area">
+                Instructional Area
+              </mat-option>
+
+              <mat-option value="Administrative Area">
+                Administrative Area
+              </mat-option>
+
+              <mat-option value="Amenities Area">
+                Amenities Area
+              </mat-option>
+
+              <mat-option value="Access and Circulation Area">
+                Access and Circulation Area
+              </mat-option>
+
+            </mat-select>
+
+            <mat-error *ngIf="roomTypeForm.controls['areaType'].hasError('required')">
+              Area Type is required
+            </mat-error>
+
+          </mat-form-field>
+
+          <!-- Room Type -->
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>Room Type</mat-label>
+
+            <mat-icon matPrefix>meeting_room</mat-icon>
+
+            <input
+              matInput
+              placeholder="Enter Room Type"
+              formControlName="roomType">
+
+            <mat-error *ngIf="roomTypeForm.controls['roomType'].hasError('required')">
+
+              Room Type is required
+
+            </mat-error>
+
+          </mat-form-field>
+
+        </div>
+
+        <div class="button-row">
+
+          <button
+            mat-raised-button
+            color="primary"
+            class="create-btn"
+            type="submit"
+            [disabled]="roomTypeForm.invalid">
+
+            <mat-icon>save</mat-icon>
+
+            Create Room Type
+
+          </button>
+
+        </div>
+
+      </mat-card>
+
+      <!-- RIGHT -->
+
+      <mat-card class="summary-card">
+
+        <div class="summary-title">
+
+          <mat-icon>analytics</mat-icon>
+
+          Live Summary
+
+        </div>
+
+        <div class="summary-box">
+
+          <span>Selected Area</span>
+
+          <h3>
+
+            {{roomTypeForm.value.areaType || '--'}}
+
+          </h3>
+
+        </div>
+
+        <div class="summary-box">
+
+          <span>Room Type</span>
+
+          <h3>
+
+            {{roomTypeForm.value.roomType || '--'}}
+
+          </h3>
+
+        </div>
+
+        <div class="summary-box">
+
+          <span>Status</span>
+
+          <h2>
+
+            {{roomTypeForm.valid ? 'Ready' : 'Incomplete'}}
+
+          </h2>
+
+        </div>
+
+        <div class="tip-box">
+
+          <mat-icon>tips_and_updates</mat-icon>
+
+          Create room categories like Lecture Hall,
+          Laboratory, Library, Seminar Hall,
+          Staff Room, Auditorium etc.
+
+        </div>
+
+      </mat-card>
+
+    </div>
+
+  </form>
+
 </div>

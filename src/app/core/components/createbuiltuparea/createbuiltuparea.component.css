@@ -1,82 +1,386 @@
-.built-up-form-container {
-  max-width: 480px;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  background-color: #fff;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  border-radius: 8px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+/* ===========================
+   PAGE
+=========================== */
+
+.page-container {
+  padding: 30px;
+  background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 100%);
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
 }
 
-.built-up-form-container h2 {
-  text-align: center;
-  margin-bottom: 1.25rem;
-  font-weight: 600;
-  color: #2c3e50;
+/* ===========================
+   HEADER
+=========================== */
+
+.header-card {
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 25px;
+  background: linear-gradient(135deg, #5b5fef, #7b82ff);
+  color: white;
+  box-shadow: 0 12px 30px rgba(91,95,239,.25);
 }
 
-.form-card {
-  padding: 1rem;
-  border-radius: 6px;
-  background-color: #f9fafb;
-  box-shadow: inset 0 0 6px rgba(0,0,0,0.05);
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
-.full-width {
-  width: 100%;
+.header-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,.18);
+}
+
+.header-icon mat-icon {
+  font-size: 42px;
+  width: 42px;
+  height: 42px;
+}
+
+.header-card h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.header-card p {
+  margin-top: 6px;
+  opacity: .9;
+}
+
+/* ===========================
+   GRID
+=========================== */
+
+.content-grid {
+
+  display: grid;
+
+  grid-template-columns: 2fr 1fr;
+
+  gap: 25px;
+
+}
+
+/* ===========================
+   CARDS
+=========================== */
+
+.form-card,
+.summary-card {
+
+  border-radius: 18px;
+
+  padding: 25px;
+
+  background: rgba(255,255,255,.95);
+
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+
+}
+
+/* ===========================
+   SECTION TITLE
+=========================== */
+
+.section-title,
+.summary-title {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 22px;
+
+  font-weight: 700;
+
+  color: #3f51b5;
+
+  margin-bottom: 25px;
+
+}
+
+/* ===========================
+   FORM GRID
+=========================== */
+
+.form-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2,1fr);
+
+  gap: 20px;
+
 }
 
 mat-form-field {
-  display: block;
-  margin-bottom: 1rem;
-}
 
-/* Success message styling */
-.success-message {
-  background-color: #e6ffed;
-  border-left: 4px solid #27ae60;
-  color: #2d7a32;
-  padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
-  font-weight: 600;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(39, 174, 96, 0.2);
-}
-
-/* Error message styling */
-.error-message {
-  background-color: #ffe6e6;
-  border-left: 4px solid #e74c3c;
-  color: #c0392b;
-  padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
-  font-weight: 600;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(231, 76, 60, 0.2);
-}
-
-button[mat-raised-button] {
   width: 100%;
-  padding: 0.6rem;
-  font-size: 1.1rem;
+
+}
+
+/* Rounded Material Field */
+
+::ng-deep .mat-mdc-text-field-wrapper {
+
+  border-radius: 14px !important;
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.button-row {
+
+  margin-top: 30px;
+
+}
+
+.create-btn {
+
+  width: 100%;
+
+  height: 52px;
+
+  font-size: 17px;
+
   font-weight: 600;
-  border-radius: 6px;
-  transition: background-color 0.3s ease;
+
+  border-radius: 14px !important;
+
+  background: linear-gradient(135deg,#5b5fef,#7b82ff) !important;
+
+  color: white !important;
+
+  transition: .3s;
+
 }
 
-button[mat-raised-button]:hover:not(:disabled) {
-  background-color: #1565c0;
+.create-btn:hover {
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 22px rgba(91,95,239,.35);
+
 }
 
-button[mat-raised-button]:disabled {
-  background-color: #b0bec5;
-  cursor: not-allowed;
+/* ===========================
+   SUMMARY
+=========================== */
+
+.summary-box {
+
+  background: #f5f8ff;
+
+  border-radius: 15px;
+
+  padding: 18px;
+
+  margin-bottom: 18px;
+
+  text-align: center;
+
 }
 
-/* Responsive adjustments */
-@media (max-width: 600px) {
-  .built-up-form-container {
-    margin: 1rem;
-    padding: 1rem;
-  }
+.summary-box span {
+
+  color: #666;
+
+  display: block;
+
+  margin-bottom: 8px;
+
+}
+
+.summary-box h2 {
+
+  margin: 0;
+
+  font-size: 30px;
+
+  color: #3f51b5;
+
+}
+
+.summary-box h3 {
+
+  margin: 0;
+
+  color: #5b5fef;
+
+}
+
+/* ===========================
+   TIP BOX
+=========================== */
+
+.tip-box {
+
+  margin-top: 25px;
+
+  background: linear-gradient(135deg,#ecfdf5,#d1fae5);
+
+  border-left: 6px solid #10b981;
+
+  padding: 18px;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  gap: 12px;
+
+  align-items: center;
+
+  color: #065f46;
+
+  font-weight: 500;
+
+}
+
+/* ===========================
+   SUCCESS
+=========================== */
+
+.success-message {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  background: #e8fff2;
+
+  color: #0b8a42;
+
+  border-left: 6px solid #16a34a;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  margin-bottom: 20px;
+
+  box-shadow: 0 5px 15px rgba(22,163,74,.15);
+
+}
+
+/* ===========================
+   ERROR
+=========================== */
+
+.error-message {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  background: #fff2f2;
+
+  color: #dc2626;
+
+  border-left: 6px solid #dc2626;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  margin-bottom: 20px;
+
+  box-shadow: 0 5px 15px rgba(220,38,38,.12);
+
+}
+
+/* ===========================
+   MATERIAL PROGRESS BAR
+=========================== */
+
+::ng-deep .mat-mdc-progress-bar {
+
+  height: 12px;
+
+  border-radius: 20px;
+
+}
+
+/* ===========================
+   CARD HOVER
+=========================== */
+
+.form-card:hover,
+.summary-card:hover {
+
+  transform: translateY(-4px);
+
+  transition: .3s;
+
+  box-shadow: 0 18px 40px rgba(0,0,0,.12);
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:1000px){
+
+.content-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.form-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.page-container{
+
+padding:15px;
+
+}
+
+.header-left{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.header-card h1{
+
+font-size:24px;
+
+}
+
+.header-icon{
+
+width:60px;
+height:60px;
+
+}
+
 }

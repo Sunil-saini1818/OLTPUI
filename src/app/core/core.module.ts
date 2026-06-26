@@ -38,7 +38,8 @@ import { ShowStudentsComponent } from './components/show-students/show-students.
 import { StudentListFormatComponent } from './components/student-list-format/student-list-format.component';
 import { BatchListComponent } from './components/batch-list/batch-list.component';
 import { SendStudentListComponent } from './components/send-student-list/send-student-list.component';
-
+import { MatDividerModule } from '@angular/material/divider';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 
 
@@ -87,6 +88,8 @@ import { SendStudentListComponent } from './components/send-student-list/send-st
     MatTableModule,
     RouterModule,
     FormsModule,
+    MatDividerModule,
+  MatProgressBarModule
 
   ]
 })

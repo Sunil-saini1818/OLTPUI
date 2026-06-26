@@ -37,33 +37,67 @@ export interface BlockWiseRoomPlan {
 export class RoomMasterPlanServiceService {
 
 
-  constructor(private http: HttpClient) {}
+constructor(private http: HttpClient) {}
 
-  getTotalArea(): Observable<number> {
-    return this.http.get<number>(`${baseUrl}/totalArea`);
-  }
+// Master Plan
 
-  getAreaDetails(): Observable<AreaDetail[]> {
-    return this.http.get<AreaDetail[]>(`${baseUrl}/areaDetails`);
-  }
+getTotalArea(collegeBaId: string): Observable<number> {
 
-  getBlockDetails(): Observable<BlockDetail[]> {
-    return this.http.get<BlockDetail[]>(`${baseUrl}/blockDetails`);
-  }
+  return this.http.get<number>(
+    `${baseUrl}/admin/masterPlan/totalArea/${collegeBaId}`
+  );
+}
 
-  getRoomPlan(): Observable<RoomPlan[]> {
-    return this.http.get<RoomPlan[]>(`${baseUrl}/roomPlan`);
-  }
+getAreaDetails(collegeBaId: string): Observable<AreaDetail[]> {
 
-  getRoomAllocation(): Observable<RoomAllocation[]> {
-    return this.http.get<RoomAllocation[]>(`${baseUrl}/roomAllocation`);
-  }
+  return this.http.get<AreaDetail[]>(
+    `${baseUrl}/admin/masterPlan/areaDetails/${collegeBaId}`
+  );
+}
 
-  getBlocks(): Observable<string[]> {
-    return this.http.get<string[]>(`${baseUrl}/blocks`);
-  }
+getBlockDetails(collegeBaId: string): Observable<BlockDetail[]> {
 
-  getBlockWiseRoomPlan(blockName: string): Observable<BlockWiseRoomPlan[]> {
-    return this.http.get<BlockWiseRoomPlan[]>(`${baseUrl}/blockWiseRoomPlan/${blockName}`);
-  }
+  return this.http.get<BlockDetail[]>(
+    `${baseUrl}/admin/masterPlan/blockDetails/${collegeBaId}`
+  );
+}
+
+// Room Plan
+
+getRoomPlan(collegeBaId: string): Observable<RoomPlan[]> {
+
+  return this.http.get<RoomPlan[]>(
+    `${baseUrl}/admin/masterPlan/roomPlan/${collegeBaId}`
+  );
+}
+
+// Room Allocation Plan
+
+getRoomAllocation(collegeBaId: string): Observable<RoomAllocation[]> {
+
+  return this.http.get<RoomAllocation[]>(
+    `${baseUrl}/admin/masterPlan/roomAllocation/${collegeBaId}`
+  );
+}
+
+// Block List
+
+getBlocks(collegeBaId: string): Observable<string[]> {
+
+  return this.http.get<string[]>(
+    `${baseUrl}/admin/masterPlan/blocks/${collegeBaId}`
+  );
+}
+
+// Block Wise Room Plan
+
+getBlockWiseRoomPlan(
+  collegeBaId: string,
+  blockName: string
+): Observable<BlockWiseRoomPlan[]> {
+
+  return this.http.get<BlockWiseRoomPlan[]>(
+    `${baseUrl}/admin/masterPlan/blockWiseRoomPlan/${collegeBaId}/${blockName}`
+  );
+}
 }

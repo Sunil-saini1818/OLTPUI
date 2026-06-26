@@ -8,6 +8,8 @@ import { BuiltupareaService, BuiltUpAreaData } from '../../services/builtuparea.
 export class CreateAreaComponent {
   collegeName = '';
 totalArea = 0; // total of all areas combined
+collegeBaId = '';
+message = '';
 typeOfAreas: string[] = [];
 carpetAreas: number[] = [];
 
@@ -16,45 +18,106 @@ collegeId = 'skit';  // example collegeId; replace with actual value
 constructor(private builtUpAreaService: BuiltupareaService) {}
 
 ngOnInit(): void {
-  this.loadBuiltUpAreaData();
+ 
 }
 
-loadBuiltUpAreaData(): void {
-  this.builtUpAreaService.getCollegeBuildAreaByCollegeId(this.collegeId).subscribe({
-    next: (data: BuiltUpAreaData[]) => {
-      if (data && data.length > 0) {
-        const firstItem = data[0];  // get the zeroth index
+loadByBaId(): void {
 
-        // Set collegeName (you may want to get it from elsewhere if available)
-        this.collegeName = this.collegeId;
+  if (!this.collegeBaId) {
+    alert('Enter COLLEGE_BA_ID');
+    return;
+  }
 
-        // Prepare arrays for display
-        this.typeOfAreas = [
-          'Instructional Area',
-          'Administrative Area',
-          'Amenities Area',
-          'Circulation Area'
-        ];
+  this.builtUpAreaService
+      .getCollegeBuildAreaByBaId(this.collegeBaId)
+      .subscribe({
 
-        this.carpetAreas = [
-          firstItem.instructionalArea,
-          firstItem.administrativeArea,
-          firstItem.amenitiesArea,
-          firstItem.circulationArea
-        ];
+    next: (data) => {
 
-        // Calculate totalArea (sum of all individual areas)
-        this.totalArea = this.carpetAreas.reduce((sum, area) => sum + area, 0);
+  if (!data) {
+    this.message = 'COLLEGE_BA_ID does not exist';
 
-        console.log('BuiltUpAreaData:', firstItem);
-      } else {
-        console.warn('No built-up area data found.');
-      }
-    },
-    error: (err) => {
-      console.error('Error loading built-up area data', err);
-    }
+    this.collegeName = '';
+    this.totalArea = 0;
+    this.typeOfAreas = [];
+    this.carpetAreas = [];
+
+    return;
+  }
+
+  this.message = '';
+
+  this.collegeName = data.collegeBaId;
+
+  this.typeOfAreas = [
+    'Instructional Area',
+    'Administrative Area',
+    'Amenities Area',
+    'Circulation Area'
+  ];
+
+  this.carpetAreas = [
+    data.instructionalArea,
+    data.administrativeArea,
+    data.amenitiesArea,
+    data.circulationArea
+  ];
+
+  this.totalArea =
+    this.carpetAreas.reduce((sum, area) => sum + area, 0);
+},
+
+
+   error: (err) => {
+
+  this.message = 'COLLEGE_BA_ID does not exist';
+
+  this.collegeName = '';
+  this.totalArea = 0;
+  this.typeOfAreas = [];
+  this.carpetAreas = [];
+
+  console.error(err);
+   }
   });
 }
+
+// loadBuiltUpAreaData(): void {
+//   this.builtUpAreaService.getCollegeBuildAreaByCollegeId(this.collegeId).subscribe({
+//     next: (data: BuiltUpAreaData[]) => {
+//       if (data && data.length > 0) {
+//         const firstItem = data[0];  // get the zeroth index
+
+//         // Set collegeName (you may want to get it from elsewhere if available)
+//         this.collegeName = this.collegeId;
+
+//         // Prepare arrays for display
+//         this.typeOfAreas = [
+//           'Instructional Area',
+//           'Administrative Area',
+//           'Amenities Area',
+//           'Circulation Area'
+//         ];
+
+//         this.carpetAreas = [
+//           firstItem.instructionalArea,
+//           firstItem.administrativeArea,
+//           firstItem.amenitiesArea,
+//           firstItem.circulationArea
+//         ];
+
+//         // Calculate totalArea (sum of all individual areas)
+//         this.totalArea = this.carpetAreas.reduce((sum, area) => sum + area, 0);
+
+//         console.log('BuiltUpAreaData:', firstItem);
+//       } else {
+//         console.warn('No built-up area data found.');
+//       }
+//     },
+//     error: (err) => {
+//       console.error('Error loading built-up area data', err);
+//     }
+//   });
+// }
 
 }

@@ -1,38 +1,194 @@
-<div class="built-up-container">
-  <h2>Create Built-Up Area</h2>
+<div class="page-container">
 
-  <mat-card class="info-card">
-    <p><strong>College:</strong> {{ collegeName }}</p>
-    <p><strong>Total Carpet Area (in Acres):</strong> {{ totalArea }}</p>
+  <!-- ================= HEADER ================= -->
+
+  <mat-card class="header-card">
+
+    <div class="header-left">
+
+      <div class="header-icon">
+        <mat-icon>domain</mat-icon>
+      </div>
+
+      <div>
+
+        <h1>Create Area</h1>
+
+        <p>
+          View and manage built-up area distribution of the selected college.
+        </p>
+
+      </div>
+
+    </div>
+
   </mat-card>
 
-  <div class="tables-wrapper">
-    <!-- Left Table: Type of Area -->
-    <mat-card class="table-card">
-      <mat-table [dataSource]="typeOfAreas" class="mat-elevation-z2">
-        <!-- Column -->
-        <ng-container matColumnDef="type">
-          <mat-header-cell *matHeaderCellDef> Type of Area </mat-header-cell>
-          <mat-cell *matCellDef="let area"> {{ area }} </mat-cell>
-        </ng-container>
+  <!-- ================= SEARCH ================= -->
 
-        <mat-header-row *matHeaderRowDef="['type']"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: ['type'];"></mat-row>
-      </mat-table>
+  <mat-card class="search-card">
+
+    <div class="section-title">
+
+      <mat-icon>search</mat-icon>
+
+      Search College Area
+
+    </div>
+
+    <div class="search-box">
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>College BA ID</mat-label>
+
+        <mat-icon matPrefix>badge</mat-icon>
+
+        <input
+          matInput
+          [(ngModel)]="collegeBaId"
+          placeholder="Enter College BA ID">
+
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        class="search-btn"
+        (click)="loadByBaId()">
+
+        <mat-icon>search</mat-icon>
+
+        Search
+
+      </button>
+
+    </div>
+
+    <div *ngIf="message" class="error-message">
+
+      <mat-icon>warning</mat-icon>
+
+      {{message}}
+
+    </div>
+
+  </mat-card>
+
+  <!-- ================= INFO ================= -->
+
+  <div class="info-grid">
+
+    <mat-card class="info-card">
+
+      <mat-icon>school</mat-icon>
+
+      <div>
+
+        <span>College Name</span>
+
+        <h2>{{collegeName || '--'}}</h2>
+
+      </div>
+
     </mat-card>
 
-    <!-- Right Table: Carpet Area -->
-    <mat-card class="table-card">
-      <mat-table [dataSource]="carpetAreas" class="mat-elevation-z2">
-        <!-- Column -->
-        <ng-container matColumnDef="area">
-          <mat-header-cell *matHeaderCellDef> Carpet Area (sqm) </mat-header-cell>
-          <mat-cell *matCellDef="let area"> {{ area }} </mat-cell>
-        </ng-container>
+    <mat-card class="info-card">
 
-        <mat-header-row *matHeaderRowDef="['area']"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: ['area'];"></mat-row>
-      </mat-table>
+      <mat-icon>square_foot</mat-icon>
+
+      <div>
+
+        <span>Total Carpet Area</span>
+
+        <h2>{{totalArea || 0}} sqm</h2>
+
+      </div>
+
     </mat-card>
+
   </div>
+
+  <!-- ================= TABLES ================= -->
+
+  <div class="table-grid">
+
+    <!-- LEFT -->
+
+    <mat-card class="table-card">
+
+      <div class="table-title">
+
+        <mat-icon>category</mat-icon>
+
+        Type of Area
+
+      </div>
+
+      <table mat-table [dataSource]="typeOfAreas">
+
+        <ng-container matColumnDef="type">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Type of Area
+
+          </th>
+
+          <td mat-cell *matCellDef="let item">
+
+            {{item}}
+
+          </td>
+
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['type']"></tr>
+
+        <tr mat-row *matRowDef="let row; columns:['type'];"></tr>
+
+      </table>
+
+    </mat-card>
+
+    <!-- RIGHT -->
+
+    <mat-card class="table-card">
+
+      <div class="table-title">
+
+        <mat-icon>straighten</mat-icon>
+
+        Carpet Area
+
+      </div>
+
+      <table mat-table [dataSource]="carpetAreas">
+
+        <ng-container matColumnDef="area">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Carpet Area (sqm)
+
+          </th>
+
+          <td mat-cell *matCellDef="let item">
+
+            {{item}}
+
+          </td>
+
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['area']"></tr>
+
+        <tr mat-row *matRowDef="let row; columns:['area'];"></tr>
+
+      </table>
+
+    </mat-card>
+
+  </div>
+
 </div>

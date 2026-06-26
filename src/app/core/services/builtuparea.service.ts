@@ -25,14 +25,14 @@ export class BuiltupareaService {
 getCollegeBuildAreaByCollegeId(collegeId: string): Observable<BuiltUpAreaData[]> {
   return this.http.get<BuiltUpAreaData[]>(`${baseUrl}/admin/collegeBuildArea/${collegeId}`);
 }
-// getCollegeBuildAreaByBaId(
-//     collegeBaId: string
-// ): Observable<BuiltUpAreaData> {
+getCollegeBuildAreaByBaId(
+    collegeBaId: string
+): Observable<BuiltUpAreaData> {
 
-//   return this.http.get<BuiltUpAreaData>(
-//     `${baseUrl}/admin/collegeBuildAreaByBaId/${collegeBaId}`
-//   );
-// }
+  return this.http.get<BuiltUpAreaData>(
+    `${baseUrl}/admin/collegeBuildAreaByBaId/${collegeBaId}`
+  );
+}
 
 
 }

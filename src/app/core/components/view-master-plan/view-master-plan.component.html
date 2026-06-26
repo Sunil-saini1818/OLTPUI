@@ -1,61 +1,557 @@
-<div class="container">
-  <h2 class="page-title">College Master Plan</h2>
+<div class="page-container">
 
-  <mat-tab-group mat-stretch-tabs>
-    <!-- Master Plan Tab -->
-    <mat-tab label="Master Plan">
-      <section class="tab-section">
-        <div class="summary-row">
-          <span class="label">Total Area in Acres:</span>
-          <span class="value">{{ totalArea }}</span>
+  <!-- ================= HERO HEADER ================= -->
+
+  <mat-card class="header-card glass-card">
+
+    <div class="header-left">
+
+      <div class="header-icon pulse">
+
+        <mat-icon>account_balance</mat-icon>
+
+      </div>
+
+      <div>
+
+        <h1 class="gradient-text">
+          College Master Plan
+        </h1>
+
+        <p>
+          Complete overview of the institutional infrastructure,
+          blocks, room planning and allocation.
+        </p>
+
+      </div>
+
+    </div>
+
+  </mat-card>
+
+  <!-- ================= DASHBOARD ================= -->
+
+  <div class="dashboard-grid">
+
+    <div class="dashboard-card hover-lift">
+
+      <mat-icon>square_foot</mat-icon>
+
+      <h4>Total Area</h4>
+
+      <h2>{{ totalArea }}</h2>
+
+      <span class="badge badge-primary">
+        Acres
+      </span>
+
+    </div>
+
+    <div class="dashboard-card hover-lift">
+
+      <mat-icon>apartment</mat-icon>
+
+      <h4>Total Blocks</h4>
+
+      <h2>{{ blockDetails.length }}</h2>
+
+      <span class="badge badge-success">
+        Active
+      </span>
+
+    </div>
+
+    <div class="dashboard-card hover-lift">
+
+      <mat-icon>meeting_room</mat-icon>
+
+      <h4>Room Types</h4>
+
+      <h2>{{ roomPlan.length }}</h2>
+
+      <span class="badge badge-warning">
+        Configured
+      </span>
+
+    </div>
+
+    <div class="dashboard-card hover-lift">
+
+      <mat-icon>dashboard_customize</mat-icon>
+
+      <h4>Room Allocation</h4>
+
+      <h2>{{ roomAllocation.length }}</h2>
+
+      <span class="badge badge-danger">
+        Planned
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- ================= SEARCH PANEL ================= -->
+
+  <mat-card class="search-section glass-card">
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>
+
+        College Build Area ID
+
+      </mat-label>
+
+      <mat-icon matPrefix>
+
+        search
+
+      </mat-icon>
+
+      <input
+
+        matInput
+
+        [(ngModel)]="collegeBaId"
+
+        placeholder="Enter College Build Area ID">
+
+    </mat-form-field>
+
+    <button
+
+      mat-raised-button
+
+      color="primary"
+
+      class="search-btn"
+
+      (click)="loadMasterPlan()">
+
+      <mat-icon>
+
+        travel_explore
+
+      </mat-icon>
+
+      Search Master Plan
+
+    </button>
+
+  </mat-card>
+
+  <!-- ================= MESSAGE ================= -->
+
+  <div
+      *ngIf="message"
+      class="error-message">
+
+      <mat-icon>
+
+        warning
+
+      </mat-icon>
+
+      {{message}}
+
+  </div>
+
+  <!-- ================= TABS ================= -->
+
+  <mat-card class="glass-card">
+
+    <mat-tab-group
+        mat-stretch-tabs
+        animationDuration="500ms">
+
+    <!-- ================= MASTER PLAN TAB ================= -->
+
+<mat-tab>
+
+  <ng-template mat-tab-label>
+
+    <mat-icon>dashboard</mat-icon>
+
+    &nbsp; Master Plan
+
+  </ng-template>
+
+  <section class="tab-section">
+
+    <!-- SUMMARY -->
+
+    <div class="summary-row">
+
+      <div>
+
+        <div class="label">
+
+          Total Campus Area
+
         </div>
 
-        <h3>Area Details</h3>
-        <table mat-table [dataSource]="areaDetails" class="mat-elevation-z1 full-width-table">
+        <div class="value">
 
-          <!-- Name Column -->
-          <ng-container matColumnDef="name">
-            <th mat-header-cell *matHeaderCellDef>Area Type</th>
-            <td mat-cell *matCellDef="let element">{{ element.name }}</td>
-          </ng-container>
+          {{ totalArea }} Acres
 
-          <!-- Value Column -->
-          <ng-container matColumnDef="valueSqM">
-            <th mat-header-cell *matHeaderCellDef>Total Area (sq. m)</th>
-            <td mat-cell *matCellDef="let element">{{ element.valueSqM }}</td>
-          </ng-container>
-
-          <tr mat-header-row *matHeaderRowDef="['name', 'valueSqM']"></tr>
-          <tr mat-row *matRowDef="let row; columns: ['name', 'valueSqM']"></tr>
-        </table>
-
-        <h3>Block Details</h3>
-        <table mat-table [dataSource]="blockDetails" class="mat-elevation-z1 full-width-table">
-
-          <ng-container matColumnDef="blockName">
-            <th mat-header-cell *matHeaderCellDef>Block Name</th>
-            <td mat-cell *matCellDef="let element">{{ element.blockName }}</td>
-          </ng-container>
-
-          <ng-container matColumnDef="location">
-            <th mat-header-cell *matHeaderCellDef>Location</th>
-            <td mat-cell *matCellDef="let element">{{ element.location }}</td>
-          </ng-container>
-
-          <ng-container matColumnDef="carpetArea">
-            <th mat-header-cell *matHeaderCellDef>Carpet Area (sq. m)</th>
-            <td mat-cell *matCellDef="let element">{{ element.carpetArea }}</td>
-          </ng-container>
-
-          <tr mat-header-row *matHeaderRowDef="['blockName', 'location', 'carpetArea']"></tr>
-          <tr mat-row *matRowDef="let row; columns: ['blockName', 'location', 'carpetArea']"></tr>
-        </table>
-
-        <div class="btn-container">
-          <button mat-raised-button color="primary" (click)="printPage()">Print</button>
         </div>
-      </section>
-    </mat-tab>
+
+      </div>
+
+      <div class="badge badge-success">
+
+        Master Plan Loaded
+
+      </div>
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard-grid">
+
+      <div class="dashboard-card">
+
+        <mat-icon>
+
+          crop_square
+
+        </mat-icon>
+
+        <h4>
+
+          Area Types
+
+        </h4>
+
+        <h2>
+
+          {{ areaDetails.length }}
+
+        </h2>
+
+      </div>
+
+      <div class="dashboard-card">
+
+        <mat-icon>
+
+          apartment
+
+        </mat-icon>
+
+        <h4>
+
+          Blocks
+
+        </h4>
+
+        <h2>
+
+          {{ blockDetails.length }}
+
+        </h2>
+
+      </div>
+
+      <div class="dashboard-card">
+
+        <mat-icon>
+
+          architecture
+
+        </mat-icon>
+
+        <h4>
+
+          Campus Size
+
+        </h4>
+
+        <h2>
+
+          {{ totalArea }}
+
+        </h2>
+
+      </div>
+
+    </div>
+
+    <!-- AREA DETAILS -->
+
+    <mat-card class="table-card hover-lift">
+
+      <h3>
+
+        <mat-icon>
+
+          analytics
+
+        </mat-icon>
+
+        Area Details
+
+      </h3>
+
+      <table
+
+          mat-table
+
+          [dataSource]="areaDetails"
+
+          class="full-width-table">
+
+        <!-- Area -->
+
+        <ng-container matColumnDef="name">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Area Type
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{element.name}}
+
+          </td>
+
+        </ng-container>
+
+        <!-- Area Size -->
+
+        <ng-container matColumnDef="valueSqM">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Total Area (Sq.m)
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{element.valueSqM}}
+
+          </td>
+
+        </ng-container>
+
+        <tr
+
+          mat-header-row
+
+          *matHeaderRowDef="['name','valueSqM']">
+
+        </tr>
+
+        <tr
+
+          mat-row
+
+          *matRowDef="let row; columns:['name','valueSqM']">
+
+        </tr>
+
+      </table>
+
+    </mat-card>
+
+    <!-- BLOCK DETAILS -->
+
+    <mat-card class="table-card hover-lift">
+
+      <h3>
+
+        <mat-icon>
+
+          apartment
+
+        </mat-icon>
+
+        Block Details
+
+      </h3>
+
+      <table
+
+        mat-table
+
+        [dataSource]="blockDetails"
+
+        class="full-width-table">
+
+        <ng-container matColumnDef="blockName">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Block Name
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{element.blockName}}
+
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="location">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Location
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{element.location}}
+
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="carpetArea">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Carpet Area
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{element.carpetArea}}
+
+          </td>
+
+        </ng-container>
+
+        <tr
+
+          mat-header-row
+
+          *matHeaderRowDef="['blockName','location','carpetArea']">
+
+        </tr>
+
+        <tr
+
+          mat-row
+
+          *matRowDef="let row; columns:['blockName','location','carpetArea']">
+
+        </tr>
+
+      </table>
+
+    </mat-card>
+
+    <!-- QUICK SUMMARY -->
+
+    <div class="stats-container">
+
+      <div class="stat-box">
+
+        <mat-icon>
+
+          business
+
+        </mat-icon>
+
+        <h1>
+
+          {{ blockDetails.length }}
+
+        </h1>
+
+        <p>
+
+          Total Blocks
+
+        </p>
+
+      </div>
+
+      <div class="stat-box">
+
+        <mat-icon>
+
+          category
+
+        </mat-icon>
+
+        <h1>
+
+          {{ areaDetails.length }}
+
+        </h1>
+
+        <p>
+
+          Area Categories
+
+        </p>
+
+      </div>
+
+      <div class="stat-box">
+
+        <mat-icon>
+
+          square_foot
+
+        </mat-icon>
+
+        <h1>
+
+          {{ totalArea }}
+
+        </h1>
+
+        <p>
+
+          Acres
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- PRINT -->
+
+    <div class="btn-container">
+
+      <button
+
+        mat-raised-button
+
+        color="primary"
+
+        class="pulse"
+
+        (click)="printPage()">
+
+        <mat-icon>
+
+          print
+
+        </mat-icon>
+
+        Print Master Plan
+
+      </button>
+
+    </div>
+
+  </section>
+
+</mat-tab>
 
     <!-- Room Plan Tab -->
     <mat-tab label="Room Plan">
@@ -87,76 +583,311 @@
       </section>
     </mat-tab>
 
-    <!-- Room Allocation Plan Tab -->
-    <mat-tab label="Room Allocation Plan">
-      <section class="tab-section">
-        <table mat-table [dataSource]="roomAllocation" class="mat-elevation-z1 full-width-table">
+    <!-- ========================================================= -->
+<!-- ROOM ALLOCATION PLAN TAB -->
+<!-- ========================================================= -->
 
-          <ng-container matColumnDef="roomNo">
-            <th mat-header-cell *matHeaderCellDef>Room No</th>
-            <td mat-cell *matCellDef="let element">{{ element.roomNo }}</td>
-          </ng-container>
+<mat-tab label="Room Allocation Plan">
 
-          <ng-container matColumnDef="roomType">
-            <th mat-header-cell *matHeaderCellDef>Room Type</th>
-            <td mat-cell *matCellDef="let element">{{ element.roomType }}</td>
-          </ng-container>
+  <section class="tab-section">
 
-          <ng-container matColumnDef="branchName">
-            <th mat-header-cell *matHeaderCellDef>Branch Name</th>
-            <td mat-cell *matCellDef="let element">{{ element.branchName }}</td>
-          </ng-container>
+    <div class="tab-header">
 
-          <ng-container matColumnDef="blockName">
-            <th mat-header-cell *matHeaderCellDef>Block Name</th>
-            <td mat-cell *matCellDef="let element">{{ element.blockName }}</td>
-          </ng-container>
+      <div class="tab-icon">
+        <mat-icon>meeting_room</mat-icon>
+      </div>
 
-          <tr mat-header-row *matHeaderRowDef="['roomNo', 'roomType', 'branchName', 'blockName']"></tr>
-          <tr mat-row *matRowDef="let row; columns: ['roomNo', 'roomType', 'branchName', 'blockName']"></tr>
-        </table>
+      <div>
+        <h2>Room Allocation Plan</h2>
+        <p>
+          View room allocation for departments and branches.
+        </p>
+      </div>
 
-        <div class="btn-container">
-          <button mat-raised-button color="primary" (click)="printPage()">Print</button>
-        </div>
-      </section>
-    </mat-tab>
+    </div>
 
-    <!-- BlockWise Room Plan Tab -->
-    <mat-tab label="BlockWise Room Plan">
-      <section class="tab-section">
-        <mat-form-field appearance="fill" class="block-select">
-          <mat-label>Select Block</mat-label>
-          <mat-select [(value)]="selectedBlockName" (selectionChange)="onBlockChange($event.value)">
-            <mat-option *ngFor="let block of blocks" [value]="block">{{ block }}</mat-option>
-          </mat-select>
-        </mat-form-field>
+    <mat-card class="table-card">
 
-        <table mat-table [dataSource]="blockWiseRoomPlan" class="mat-elevation-z1 full-width-table">
+      <table
+        mat-table
+        [dataSource]="roomAllocation"
+        class="mat-elevation-z2 full-width-table">
 
-          <ng-container matColumnDef="areaType">
-            <th mat-header-cell *matHeaderCellDef>Area Type</th>
-            <td mat-cell *matCellDef="let element">{{ element.areaType }}</td>
-          </ng-container>
+        <!-- Room Number -->
 
-          <ng-container matColumnDef="totalAvailable">
-            <th mat-header-cell *matHeaderCellDef>Total Available Room</th>
-            <td mat-cell *matCellDef="let element">{{ element.totalAvailable }}</td>
-          </ng-container>
+        <ng-container matColumnDef="roomNo">
 
-          <ng-container matColumnDef="noOfAvailableRooms">
-            <th mat-header-cell *matHeaderCellDef>No. Of Available Room</th>
-            <td mat-cell *matCellDef="let element">{{ element.noOfAvailableRooms }}</td>
-          </ng-container>
+          <th mat-header-cell *matHeaderCellDef>
 
-          <tr mat-header-row *matHeaderRowDef="['areaType', 'totalAvailable', 'noOfAvailableRooms']"></tr>
-          <tr mat-row *matRowDef="let row; columns: ['areaType', 'totalAvailable', 'noOfAvailableRooms']"></tr>
-        </table>
+            Room No
 
-        <div class="btn-container">
-          <button mat-raised-button color="primary" (click)="printPage()">Print</button>
-        </div>
-      </section>
-    </mat-tab>
-  </mat-tab-group>
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{ element.roomNo }}
+
+          </td>
+
+        </ng-container>
+
+        <!-- Room Type -->
+
+        <ng-container matColumnDef="roomType">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Room Type
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{ element.roomType }}
+
+          </td>
+
+        </ng-container>
+
+        <!-- Branch -->
+
+        <ng-container matColumnDef="branchName">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Branch
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{ element.branchName }}
+
+          </td>
+
+        </ng-container>
+
+        <!-- Block -->
+
+        <ng-container matColumnDef="blockName">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Block
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{ element.blockName }}
+
+          </td>
+
+        </ng-container>
+
+        <tr
+          mat-header-row
+          *matHeaderRowDef="[
+            'roomNo',
+            'roomType',
+            'branchName',
+            'blockName'
+          ]">
+        </tr>
+
+        <tr
+          mat-row
+          *matRowDef="
+            let row;
+            columns: [
+              'roomNo',
+              'roomType',
+              'branchName',
+              'blockName'
+            ];
+          ">
+        </tr>
+
+      </table>
+
+    </mat-card>
+
+    <div class="btn-container">
+
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="printPage()">
+
+        <mat-icon>print</mat-icon>
+
+        Print Room Allocation
+
+      </button>
+
+    </div>
+
+  </section>
+
+</mat-tab>
+
+    <!-- ========================================================= -->
+<!-- BLOCKWISE ROOM PLAN TAB -->
+<!-- ========================================================= -->
+
+<mat-tab label="BlockWise Room Plan">
+
+  <section class="tab-section">
+
+    <div class="tab-header">
+
+      <div class="tab-icon">
+
+        <mat-icon>domain</mat-icon>
+
+      </div>
+
+      <div>
+
+        <h2>BlockWise Room Plan</h2>
+
+        <p>
+          Select a block to view the number of available rooms by area type.
+        </p>
+
+      </div>
+
+    </div>
+
+    <mat-card class="search-card">
+
+      <mat-form-field appearance="outline" class="block-select">
+
+        <mat-label>Select Block</mat-label>
+
+        <mat-select
+          [(value)]="selectedBlockName"
+          (selectionChange)="onBlockChange($event.value)">
+
+          <mat-option
+            *ngFor="let block of blocks"
+            [value]="block">
+
+            {{ block }}
+
+          </mat-option>
+
+        </mat-select>
+
+      </mat-form-field>
+
+    </mat-card>
+
+    <mat-card class="table-card">
+
+      <table
+        mat-table
+        [dataSource]="blockWiseRoomPlan"
+        class="mat-elevation-z2 full-width-table">
+
+        <!-- Area Type -->
+
+        <ng-container matColumnDef="areaType">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Area Type
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{ element.areaType }}
+
+          </td>
+
+        </ng-container>
+
+        <!-- Total Rooms -->
+
+        <ng-container matColumnDef="totalAvailable">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Total Rooms
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{ element.totalAvailable }}
+
+          </td>
+
+        </ng-container>
+
+        <!-- Available Rooms -->
+
+        <ng-container matColumnDef="noOfAvailableRooms">
+
+          <th mat-header-cell *matHeaderCellDef>
+
+            Available Rooms
+
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+
+            {{ element.noOfAvailableRooms }}
+
+          </td>
+
+        </ng-container>
+
+        <tr
+          mat-header-row
+          *matHeaderRowDef="[
+            'areaType',
+            'totalAvailable',
+            'noOfAvailableRooms'
+          ]">
+        </tr>
+
+        <tr
+          mat-row
+          *matRowDef="
+            let row;
+            columns: [
+              'areaType',
+              'totalAvailable',
+              'noOfAvailableRooms'
+            ];
+          ">
+        </tr>
+
+      </table>
+
+    </mat-card>
+
+    <div class="btn-container">
+
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="printPage()">
+
+        <mat-icon>print</mat-icon>
+
+        Print BlockWise Plan
+
+      </button>
+
+    </div>
+
+  </section>
+
+</mat-tab>
+
+</mat-tab-group>
+</mat-card>
 </div>

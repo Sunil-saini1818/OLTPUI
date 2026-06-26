@@ -7,4 +7,27 @@ import { Component } from '@angular/core';
 })
 export class CollegeAdminTreeComponent {
 
+  instituteMenus = [
+    {
+      title: 'Create College Area',
+      route: '/homeMainConsole/core/createbuiltarea'
+    },
+    {
+      title: 'Create Blocks',
+      route: '/homeMainConsole/core/createblock'
+    },
+    {
+      title: 'Create Rooms',
+      route: '/homeMainConsole/core/roomtype'
+    },
+    {
+      title: 'Create Area',
+      route: '/homeMainConsole/core/createarea'
+    },
+    {
+      title: 'Master Plan',
+      route: '/homeMainConsole/core/viewMasterPlan'
+    }
+  ];
+
 }

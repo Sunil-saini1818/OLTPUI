@@ -66,6 +66,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { StudentLedgerComponent } from './homeComponents/student-ledger/student-ledger.component';
 import { MatTabsModule } from '@angular/material/tabs';
 
+import { MatDividerModule } from '@angular/material/divider';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 
 @NgModule({
@@ -139,7 +141,9 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatNativeDateModule,
     MatRadioModule,
     RouterModule.forRoot([]),
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatDividerModule,
+    MatProgressBarModule
   ],
   providers: [],
   bootstrap: [AppComponent]

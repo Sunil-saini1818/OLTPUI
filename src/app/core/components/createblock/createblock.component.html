@@ -1,45 +1,235 @@
-<div class="create-block-container">
-  <h2>Create Block</h2>
-   <div *ngIf="statusMessage" class="success-message">
+<div class="page-container">
+
+  <!-- Header -->
+
+  <mat-card class="header-card">
+
+    <div class="header-left">
+
+      <div class="header-icon">
+        <mat-icon>apartment</mat-icon>
+      </div>
+
+      <div>
+        <h1>Create Block</h1>
+        <p>Create and manage college building blocks.</p>
+      </div>
+
+    </div>
+
+  </mat-card>
+
+  <!-- Success Message -->
+
+  <div *ngIf="statusMessage" class="success-message">
+
+    <mat-icon>check_circle</mat-icon>
+
     {{ statusMessage }}
+
   </div>
-  <form [formGroup]="blockForm" (ngSubmit)="onSubmit()">
-    <mat-card class="form-card">
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Block Name</mat-label>
-        <input matInput formControlName="blockName" required />
-      </mat-form-field>
+  <form [formGroup]="blockForm"
+        (ngSubmit)="onSubmit()">
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Block Location</mat-label>
-        <mat-select formControlName="blockLocation" required>
-          <mat-option *ngFor="let location of locations" [value]="location">
-            {{ location }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+    <div class="content-grid">
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Carpet Area (sqm)</mat-label>
-        <input matInput type="number" formControlName="carpetArea" required />
-      </mat-form-field>
+      <!-- LEFT -->
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>No. of Floors</mat-label>
-        <input matInput type="number" formControlName="noOfFloor" required />
-      </mat-form-field>
+      <mat-card class="form-card">
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>No. of Rooms on Each Floor</mat-label>
-        <input matInput type="number" formControlName="roomsPerFloor" required />
-      </mat-form-field>
+        <div class="section-title">
 
-      <button mat-raised-button color="primary" type="submit" [disabled]="blockForm.invalid">
-        Create Block
-      </button>
+          <mat-icon>business</mat-icon>
 
-    
-    </mat-card>
+          Block Information
+
+        </div>
+
+        <div class="form-grid">
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>Block Name</mat-label>
+
+            <mat-icon matPrefix>apartment</mat-icon>
+
+            <input
+              matInput
+              formControlName="blockName">
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>Block Location</mat-label>
+
+            <mat-icon matPrefix>location_on</mat-icon>
+
+            <mat-select formControlName="blockLocation">
+
+              <mat-option
+                *ngFor="let location of locations"
+                [value]="location">
+
+                {{location}}
+
+              </mat-option>
+
+            </mat-select>
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>Carpet Area (sqm)</mat-label>
+
+            <mat-icon matPrefix>square_foot</mat-icon>
+
+            <input
+              matInput
+              type="number"
+              formControlName="carpetArea">
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>No. of Floors</mat-label>
+
+            <mat-icon matPrefix>stairs</mat-icon>
+
+            <input
+              matInput
+              type="number"
+              formControlName="noOfFloor">
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>Rooms Per Floor</mat-label>
+
+            <mat-icon matPrefix>meeting_room</mat-icon>
+
+            <input
+              matInput
+              type="number"
+              formControlName="roomsPerFloor">
+
+          </mat-form-field>
+
+        </div>
+
+        <div class="button-row">
+
+          <button
+            mat-raised-button
+            color="primary"
+            class="create-btn"
+            type="submit"
+            [disabled]="blockForm.invalid">
+
+            <mat-icon>add_business</mat-icon>
+
+            Create Block
+
+          </button>
+
+        </div>
+
+      </mat-card>
+
+      <!-- RIGHT -->
+
+      <mat-card class="summary-card">
+
+        <div class="summary-title">
+
+          <mat-icon>analytics</mat-icon>
+
+          Summary
+
+        </div>
+
+        <div class="summary-box">
+
+          <span>Block Name</span>
+
+          <h3>
+
+            {{ blockForm.value.blockName || '--' }}
+
+          </h3>
+
+        </div>
+
+        <div class="summary-box">
+
+          <span>Location</span>
+
+          <h3>
+
+            {{ blockForm.value.blockLocation || '--' }}
+
+          </h3>
+
+        </div>
+
+        <div class="summary-box">
+
+          <span>Total Floors</span>
+
+          <h2>
+
+            {{ blockForm.value.noOfFloor || 0 }}
+
+          </h2>
+
+        </div>
+
+        <div class="summary-box">
+
+          <span>Total Rooms</span>
+
+          <h2>
+
+            {{
+            (blockForm.value.noOfFloor || 0)
+            *
+            (blockForm.value.roomsPerFloor || 0)
+            }}
+
+          </h2>
+
+        </div>
+
+        <div class="summary-box">
+
+          <span>Carpet Area</span>
+
+          <h2>
+
+            {{ blockForm.value.carpetArea || 0 }}
+
+            sqm
+
+          </h2>
+
+        </div>
+
+        <div class="tip-box">
+
+          <mat-icon>tips_and_updates</mat-icon>
+
+          The total rooms are calculated automatically using Floors × Rooms/Floor.
+
+        </div>
+
+      </mat-card>
+
+    </div>
+
   </form>
+
 </div>
